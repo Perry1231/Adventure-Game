@@ -46,6 +46,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/AdventureGame.dir/src/Saver.cpp.obj.d"
   "CMakeFiles/AdventureGame.dir/src/Task_Generator_For_Character.cpp.obj"
   "CMakeFiles/AdventureGame.dir/src/Task_Generator_For_Character.cpp.obj.d"
+  "CMakeFiles/AdventureGame.dir/src/Things_Appereance_Random.cpp.obj"
+  "CMakeFiles/AdventureGame.dir/src/Things_Appereance_Random.cpp.obj.d"
   "CMakeFiles/AdventureGame.dir/src/Weapon.cpp.obj"
   "CMakeFiles/AdventureGame.dir/src/Weapon.cpp.obj.d"
   "libAdventureGame.dll.a"

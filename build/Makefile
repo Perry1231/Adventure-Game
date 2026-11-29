@@ -656,6 +656,30 @@ src/Task_Generator_For_Character.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\AdventureGame.dir\build.make CMakeFiles/AdventureGame.dir/src/Task_Generator_For_Character.cpp.s
 .PHONY : src/Task_Generator_For_Character.cpp.s
 
+src/Things_Appereance_Random.obj: src/Things_Appereance_Random.cpp.obj
+.PHONY : src/Things_Appereance_Random.obj
+
+# target to build an object file
+src/Things_Appereance_Random.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\AdventureGame.dir\build.make CMakeFiles/AdventureGame.dir/src/Things_Appereance_Random.cpp.obj
+.PHONY : src/Things_Appereance_Random.cpp.obj
+
+src/Things_Appereance_Random.i: src/Things_Appereance_Random.cpp.i
+.PHONY : src/Things_Appereance_Random.i
+
+# target to preprocess a source file
+src/Things_Appereance_Random.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\AdventureGame.dir\build.make CMakeFiles/AdventureGame.dir/src/Things_Appereance_Random.cpp.i
+.PHONY : src/Things_Appereance_Random.cpp.i
+
+src/Things_Appereance_Random.s: src/Things_Appereance_Random.cpp.s
+.PHONY : src/Things_Appereance_Random.s
+
+# target to generate assembly for a file
+src/Things_Appereance_Random.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\AdventureGame.dir\build.make CMakeFiles/AdventureGame.dir/src/Things_Appereance_Random.cpp.s
+.PHONY : src/Things_Appereance_Random.cpp.s
+
 src/Weapon.obj: src/Weapon.cpp.obj
 .PHONY : src/Weapon.obj
 
@@ -755,6 +779,9 @@ help:
 	@echo ... src/Task_Generator_For_Character.obj
 	@echo ... src/Task_Generator_For_Character.i
 	@echo ... src/Task_Generator_For_Character.s
+	@echo ... src/Things_Appereance_Random.obj
+	@echo ... src/Things_Appereance_Random.i
+	@echo ... src/Things_Appereance_Random.s
 	@echo ... src/Weapon.obj
 	@echo ... src/Weapon.i
 	@echo ... src/Weapon.s

@@ -136,5 +136,11 @@
   "command": "C:\\msys64\\ucrt64\\bin\\c++.exe  @CMakeFiles\\AdventureGame.dir\\includes_CXX.rsp  -static -static-libgcc -static-libstdc++ -g -std=gnu++17 -o CMakeFiles\\AdventureGame.dir\\src\\Weapon.cpp.obj -c \"C:\\Users\\Dell\\Desktop\\projetcs\\GitHub Projects\\AdventureGame\\Adventure-Game\\src\\Weapon.cpp\"",
   "file": "C:/Users/Dell/Desktop/projetcs/GitHub Projects/AdventureGame/Adventure-Game/src/Weapon.cpp",
   "output": "CMakeFiles/AdventureGame.dir/src/Weapon.cpp.obj"
+},
+{
+  "directory": "C:/Users/Dell/Desktop/projetcs/GitHub Projects/AdventureGame/Adventure-Game/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe  @CMakeFiles\\AdventureGame.dir\\includes_CXX.rsp  -static -static-libgcc -static-libstdc++ -g -std=gnu++17 -o CMakeFiles\\AdventureGame.dir\\src\\Things_Appereance_Random.cpp.obj -c \"C:\\Users\\Dell\\Desktop\\projetcs\\GitHub Projects\\AdventureGame\\Adventure-Game\\src\\Things_Appereance_Random.cpp\"",
+  "file": "C:/Users/Dell/Desktop/projetcs/GitHub Projects/AdventureGame/Adventure-Game/src/Things_Appereance_Random.cpp",
+  "output": "CMakeFiles/AdventureGame.dir/src/Things_Appereance_Random.cpp.obj"
 }
 ]

@@ -28,6 +28,7 @@ add_executable(AdventureGame
     src/Saver.cpp                 
     src/Task_Generator_For_Character.cpp 
     src/Weapon.cpp
+    src/Things_Appereance_Random.cpp
 )
 
 if(WIN32)

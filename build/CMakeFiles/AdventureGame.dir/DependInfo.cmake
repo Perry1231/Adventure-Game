@@ -30,6 +30,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/Users/Dell/Desktop/projetcs/GitHub Projects/AdventureGame/Adventure-Game/src/Potion.cpp" "CMakeFiles/AdventureGame.dir/src/Potion.cpp.obj" "gcc" "CMakeFiles/AdventureGame.dir/src/Potion.cpp.obj.d"
   "C:/Users/Dell/Desktop/projetcs/GitHub Projects/AdventureGame/Adventure-Game/src/Saver.cpp" "CMakeFiles/AdventureGame.dir/src/Saver.cpp.obj" "gcc" "CMakeFiles/AdventureGame.dir/src/Saver.cpp.obj.d"
   "C:/Users/Dell/Desktop/projetcs/GitHub Projects/AdventureGame/Adventure-Game/src/Task_Generator_For_Character.cpp" "CMakeFiles/AdventureGame.dir/src/Task_Generator_For_Character.cpp.obj" "gcc" "CMakeFiles/AdventureGame.dir/src/Task_Generator_For_Character.cpp.obj.d"
+  "C:/Users/Dell/Desktop/projetcs/GitHub Projects/AdventureGame/Adventure-Game/src/Things_Appereance_Random.cpp" "CMakeFiles/AdventureGame.dir/src/Things_Appereance_Random.cpp.obj" "gcc" "CMakeFiles/AdventureGame.dir/src/Things_Appereance_Random.cpp.obj.d"
   "C:/Users/Dell/Desktop/projetcs/GitHub Projects/AdventureGame/Adventure-Game/src/Weapon.cpp" "CMakeFiles/AdventureGame.dir/src/Weapon.cpp.obj" "gcc" "CMakeFiles/AdventureGame.dir/src/Weapon.cpp.obj.d"
   )
 
