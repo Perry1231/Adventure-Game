@@ -10,5 +10,18 @@ if(random_thing_appeare <= 10)
 {
 std::cout << "You found something ..." << std::endl;
 //Object appereance
+
+
 }
+}
+
+
+void Stash()    //For secret objects in place
+{
+
+}
+
+void MagicWater()
+{
+    
 }
