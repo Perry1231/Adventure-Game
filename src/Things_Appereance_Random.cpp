@@ -1,2 +1,14 @@
 #include <iostream>
+#include <string>
 #include "Header.h"
+
+void ApperRandomThing()
+{
+int random_thing_appeare = rand() % 100 +1;
+
+if(random_thing_appeare <= 10)
+{
+std::cout << "You found something ..." << std::endl;
+//Object appereance
+}
+}

@@ -774,6 +774,7 @@ void Turn(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInv
 void BugReportFunction();           //Addition.cpp
 //==================================================================Additional_functions================================================================================
 void HowToPlayRollDiceFunction();
+void ApperRandomThing();
 //==================================================================Error_catcher==================================================
 void ManageGameSaves(Character& hero, MyInventory& inv, GameHard& levelDificulty); //ManageGamesaves.cpp
 void ListSaveFiles(); 

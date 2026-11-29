@@ -11,6 +11,12 @@ Add end functional for Chest
 Ceck properly all functions
 
 
+
+Things_Appereance_Random===============================
+Finish it
+
+
+
 Header.h==================(Task.class)=================
 Fix creator for Task_Generator_For_Character
 
