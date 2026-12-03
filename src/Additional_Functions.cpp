@@ -17,9 +17,14 @@ T ChoiceFunction(T inputVariable1 = T{}) {
         catch (const std::ios_base::failure& e) {
             std::cerr << "Invalid input: " << e.what() << '\n';
             
-            // Обов'язково чистимо потік, інакше цикл буде вічним
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         }
     }
+}
+
+
+void TesterFunction()
+{
+    
 }
