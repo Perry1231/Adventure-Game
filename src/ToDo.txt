@@ -6,6 +6,11 @@ Perfect Character::DmageSystem(function)     +-
 
 
 
+Exception==============================================
+Add exceptions for functions
+
+
+
 Chest.cpp==============================================
 Add end functional for Chest
 Ceck properly all functions

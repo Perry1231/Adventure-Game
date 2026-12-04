@@ -712,7 +712,7 @@ T ChoiceFunction() {
             std::cin >> inputVariable1;
             return inputVariable1;
         }
-        catch (const std::ios_base::failure& e) {
+        catch (const std::ios_base::failure& e) {  
             std::cerr << "Invalid input: " << e.what() << '\n';
             
             std::cin.clear();

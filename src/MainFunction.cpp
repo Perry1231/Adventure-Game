@@ -57,7 +57,7 @@ void MainFunction() {
     object1->SetOwner(&hero);
     
 //====================================================================
-  int mainChoice =0;
+  int mainChoiceInventoryManagment = ChoiceFunction();
     while (true) {
     std::cout << "\n┌───────────────────────────────────────────────────┐\n";
     std::cout << "│                     MAIN MENU                     │\n";
@@ -72,15 +72,15 @@ void MainFunction() {
     std::cout << "│  0. Exit                                          │\n";
     std::cout << "└───────────────────────────────────────────────────┘\n";
     std::cout << "Choice: ";
-    std::cin >> mainChoice;                                                                                             
+    std::cin >> mainChoiceInventoryManagment;                                                                                             
 
-    if (mainChoice == 1) {
+    if (mainChoiceInventoryManagment == 1) {
         StartGame(enemy, hero, difficultyLevelObj, gameEvent, inv1);                                                                                                 //Start game
-    } else if (mainChoice == 2) {
+    } else if (mainChoiceInventoryManagment == 2) {
         ManageGameSaves(hero, inv1, difficultyLevelObj);                                                                                                 //Load game                                                                                                //Save game
-    } else if (mainChoice == 3) {
+    } else if (mainChoiceInventoryManagment == 3) {
         hero.DisplayStats();                                                                                               //Display stats
-    } else if (mainChoice == 4) {
+    } else if (mainChoiceInventoryManagment == 4) {
         std::cout << "\n┌───────────────────────────────────────────────────┐\n";
         std::cout << "│                INVENTORY MANAGEMENT               │\n";
         std::cout << "├───────────────────────────────────────────────────┤\n";
@@ -93,35 +93,37 @@ void MainFunction() {
         std::cout << "│  7. Unequip armor                                 │\n";
         std::cout << "│  0. Back to main menu                             │\n";
         std::cout << "└───────────────────────────────────────────────────┘\n";
-        std::cout << "Choice: ";
-        std::cin >> mainChoice;
-
-        if (mainChoice == 1) {
+        
+        
+        switch (mainChoiceInventoryManagment) {
+        if (mainChoiceInventoryManagment == 1) {
             inv1.DisplayInventory();
-        } else if (mainChoice == 2) {
+        } else if (mainChoiceInventoryManagment == 2) {
             weapon_1->ShowInfo();
-        } else if (mainChoice == 3) {
+        } else if (mainChoiceInventoryManagment == 3) {
             weapon_1->Use();
-        } else if (mainChoice == 4) {
+        } else if (mainChoiceInventoryManagment == 4) {
             weapon_1->Reset();
-        } else if (mainChoice == 5) {
+        } else if (mainChoiceInventoryManagment == 5) {
             armor_1->ShowInfo();
-        } else if (mainChoice == 6) {
+        } else if (mainChoiceInventoryManagment == 6) {
             armor_1->Use();
-        } else if (mainChoice == 7) {
+        } else if (mainChoiceInventoryManagment == 7) {
             armor_1->Reset();
-        } else if (mainChoice == 0) {
+        } else if (mainChoiceInventoryManagment == 0) {
             break;
         } else {
             std::cout << "\n[!] Invalid choice!\n";
         }
-    } else if (mainChoice == 5) {
+        }
+        
+    } else if (mainChoiceInventoryManagment == 5) {
         Settings(hero , inv1, enemy, difficultyLevelObj);                                                                                             //Settings
-    } else if (mainChoice == 6) {
+    } else if (mainChoiceInventoryManagment == 6) {
         Help();                                                                                                            //Help
-    } else if (mainChoice == 7) {
+    } else if (mainChoiceInventoryManagment == 7) {
         BugReportFunction();
-    } else if (mainChoice == 0) {
+    } else if (mainChoiceInventoryManagment == 0) {
         break;
     } else {
         std::cout << "\n[!] Invalid choice!\n";
