@@ -4,6 +4,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <vector>
+#include <limits>
 
 class Weapon;
 class Armory;
@@ -698,8 +699,28 @@ void SetObjectDescribtion(std::string describtion_object1) { describtion_object=
 };
 
 //==================================================================Additional_Functions================================================
-char ChoiceInput_YN();
-int ChoiceInput_Number();
+template <typename T = int>
+T ChoiceFunction() {
+    std::cout << "Please enter your choice: ";
+     T inputVariable1{};
+    std::cin >> inputVariable1;
+    std::cin.exceptions(std::ios::failbit | std::ios::badbit);
+
+    while (true) {
+        try {
+            std::cout << "Enter your choice: ";
+            std::cin >> inputVariable1;
+            return inputVariable1;
+        }
+        catch (const std::ios_base::failure& e) {
+            std::cerr << "Invalid input: " << e.what() << '\n';
+            
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        }
+    }
+}
+
 
 //===============================================================================Additional_Events_Games======================================================
 std::string GetEffectName(int type);
@@ -722,11 +743,11 @@ void FlashFlood(Character& hero, GameHard& levelDificulty);
 void Mudslide(Character& hero, GameHard& levelDificulty);
 void HumidHot(Character& hero, GameHard& levelDificulty);
 
-void ConstrictorVines(Character& hero, GameHard& levelDificulty);     //Events.cpp and all down
+void ConstrictorVines(Character& hero, GameHard& levelDificulty, Chest& chest);     //Events.cpp and all down
 void QuickFreezingGlad(Character& hero, GameHard& levelDificulty);
-void WillWispAttraction(Character& hero, GameHard& levelDificulty, Enemy& enemy);
-void PollenHallucinations (Character& hero, GameHard& levelDificulty);
-void EnemyPatrol(Character& hero, GameHard& levelDificulty, Enemy& enemy, MyInventory& inv1);
+void WillWispAttraction(Character& hero, GameHard& levelDificulty, Chest& chest,Enemy& enemy);
+void PollenHallucinations (Character& hero, GameHard& levelDificulty, Chest& chest);
+void EnemyPatrol(Character& hero, GameHard& levelDificulty, Enemy& enemy, MyInventory& inv1, Chest& chest);
 void MonsterAmbush(Character& hero, GameHard& levelDificulty, Enemy& enemy);
 void CunningScavengers(Character& hero, GameHard& levelDificulty);
 void StagedAccident(Character& hero, GameHard& levelDificulty);

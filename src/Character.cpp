@@ -406,7 +406,8 @@ void Character::Take() {
     }
     std::cout << "0. Cancel\n";
     std::cout << "Select item to take: ";
-    int choice = ChoiceInput_Number();
+    int choice = 0;
+    choice = ChoiceFunction();
     if (choice == 0) return;
     if (choice < 1 || choice > itemCount) {
         std::cout << "Invalid choice!\n";
@@ -616,7 +617,7 @@ std::cout << "||\t\t\t\t\t\t\t\t||" << std::endl;
 std::cout << "||"  << "Attack - 1" << std::endl;
 std::cout << "||"  << "Look in your inventory" << std::endl;
 std::cout << "||"  << "Leave battle - 2" << std::endl;
-int choice = ChoiceInput_Number();
+int choice = ChoiceFunction();
 switch (choice)
 {
     case 1:
@@ -718,7 +719,7 @@ for(int i = 0; i < inv2.GetCount(); ++i) {
     inv2.GetItem(i)->ShowInfo();
 }
 std::cout << "Select an item to trade (1-" << inv2.GetCount() << ") or 0 to cancel: ";
-int choice = ChoiceInput_Number();
+int choice = ChoiceFunction();
 if (choice == 0) {
     std::cout << "Trade canceled." << std::endl;
     return 0;
@@ -732,7 +733,7 @@ else {
 std::cout << "You selected: ";
 selectedItem->ShowInfo();
 std::cout << "Do you want to trade this item? (1 - Yes, 2 - No): ";
-int tradeChoice = ChoiceInput_Number();
+int tradeChoice = ChoiceFunction();
 if (tradeChoice == 1) {
     inv1.AddItem(selectedItem);
     inv2.DelItem(choice - 1); 
@@ -756,7 +757,7 @@ int Character::Talk(Enemy& enemy, Quest& quest, GameHard& difficulty)
     {
         std::cout << "`Do what you want` ---->" << std::endl;
         std::cout << "1 - Take task \n2 - Talk about life \n 3 - Leave" << std::endl;
-        int choice=ChoiceInput_Number();
+        int choice=ChoiceFunction();
         switch(choice)
         {
             case 1:
@@ -813,7 +814,7 @@ std::cout << "If you want to succeed, you must be brave and persistent." << std:
 std::cout << "And always remember, the journey is just as important as the destination." << std::endl;
 
 std::cout << "1-What about locals, 2-What about your profession, 3-What about your life, 4-Leave" << std::endl;
-int choice=ChoiceInput_Number();
+int choice=ChoiceFunction();
 if (choice ==1)
 {
     std::cout << "Locals are the heart of any community. They have their own stories, traditions, and ways of life." << std::endl;

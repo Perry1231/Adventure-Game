@@ -47,11 +47,11 @@ void RandomizerEvent(Character& hero, GameHard& levelDificulty, GameEvent& gameE
         case FLASH_FLOOD: FlashFlood(hero, levelDificulty); break;
         case MUDSLIDE: Mudslide(hero, levelDificulty); break;
         case HUMID_HOT: HumidHot(hero, levelDificulty); break;
-        case CONSTRICTOR_VINES: ConstrictorVines(hero, levelDificulty); break;
+        case CONSTRICTOR_VINES: ConstrictorVines(hero, levelDificulty, chest); break;
         case QUICK_FREEZING_GLAD: QuickFreezingGlad(hero, levelDificulty); break;
-        case WILL_WISP_ATTRACTION: WillWispAttraction(hero, levelDificulty, enemy); break;
-        case POLLEN_HALLUCINATIONS: PollenHallucinations(hero, levelDificulty); break;
-        case ENEMY_PATROL: EnemyPatrol(hero, levelDificulty, enemy, inv1); break;
+        case WILL_WISP_ATTRACTION: WillWispAttraction(hero, levelDificulty, chest, enemy); break;
+        case POLLEN_HALLUCINATIONS: PollenHallucinations(hero, levelDificulty, chest); break;
+        case ENEMY_PATROL: EnemyPatrol(hero, levelDificulty, enemy, inv1, chest); break;
         case MONSTER_AMBUSH: MonsterAmbush(hero, levelDificulty, enemy); break;
         case CUNNING_SCAVENGERS: CunningScavengers(hero, levelDificulty); break;
         case STAGED_ACCIDENT: StagedAccident(hero, levelDificulty); break;
@@ -341,7 +341,7 @@ void EnemyPatrol(Character& hero, GameHard& levelDificulty, Enemy& enemy, MyInve
     PrintEventCard("⚔️", "ENEMY PATROL", "You spot an armed patrol marching nearby!", Color::YELLOW); 
     std::cout << "What will you do? (1: Hide, 2: Confront, 3: Flee)" << std::endl;
     std::cout << "Enter your choice: ";
-    int choice = ChoiceInput_Number();
+    int choice = ChoiceFunction();
     if(choice == 1) {
         std::cout << "You hide and avoid detection. You gain some experience." << std::endl;
         hero.SetLevel(hero.GetLevel() + 0.02);
@@ -395,7 +395,7 @@ void TheTurncoatGuide(Character& hero, GameHard& levelDificulty)
 
 void FakeDistressCal(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1) {                                       //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     std::cout << "If want to check -- 1 \nIf you want pass --- 2" << std::endl;
-    int choice =ChoiceInput_Number();
+    int choice =ChoiceFunction();
 
     if(choice == 1)
     {
@@ -505,7 +505,7 @@ std::cout << "2. Talk to the locals" << std::endl;
 std::cout << "3. Play a game of chance" << std::endl;
 std::cout << "4. Leave the tavern" << std::endl;
 
-int choice =ChoiceInput_Number();
+int choice =ChoiceFunction();
 int gameChoice;
 int gameChoice2;
 
@@ -583,7 +583,7 @@ void Hostel(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory
     std::cout << Color::DARK_GRAY << "----------------------------------------\n" << Color::RESET;
     
     std::cout << Color::BOLD << " Choice > " << Color::RESET;
-    int choice = ChoiceInput_Number();
+    int choice = ChoiceFunction();
     
     std::cout << "\n";
 
@@ -653,7 +653,7 @@ std::cout << "1. Rest in the royal chambers" << std::endl;
 std::cout << "2. Search for hidden treasures" << std::endl;
 std::cout << "3. Look around for quests or tasks" << std::endl;
 std::cout << "4. Leave the castle" << std::endl;
-int choice = ChoiceInput_Number();
+int choice = ChoiceFunction();
 
 switch (choice) {
     case 1:
@@ -783,7 +783,7 @@ void FishingChallenge(Character& hero, GameHard& levelDificulty, Chest& chest, M
 
     
     std::cout << "Enter your choice: ";
-    int choice = ChoiceInput_Number();
+    int choice = ChoiceFunction();
     switch (choice) {
         case 1:
         {
@@ -842,7 +842,7 @@ void ArcheryContest(Character& hero, GameHard& levelDificulty, Chest& chest, MyI
     std::cout << "2. Try to aim for the highest score" << std::endl;
     std::cout << "3. Leave the archery contest" << std::endl;
     std::cout << "Enter your choice: ";
-    int choice = ChoiceInput_Number();
+    int choice = ChoiceFunction();
 
     switch(choice)
     {
@@ -897,7 +897,7 @@ void StrangeStone(Character& hero, GameHard& levelDificulty, Chest& chest, MyInv
     std::cout << "You can try to decipher the markings or leave it alone." << std::endl;
     chest.AppereanceForEvents(ChestType::COMMON, hero, chest);
     std::cout << "Enter your choice:\n1. Decipher the markings\n2. Leave it alone\n";
-    int choice= ChoiceInput_Number();
+    int choice= ChoiceFunction();
 
     switch(choice)
     {
@@ -1158,6 +1158,6 @@ void FakeDistressCall(Character& hero, GameHard& levelDificulty, Chest& chest, M
     
 }
 
-void WillWispAttraction(Character& hero, GameHard& levelDificulty, Enemy& enemy) {
+void WillWispAttraction(Character& hero, GameHard& levelDificulty, Chest& chest, Enemy& enemy) {
     
 }

@@ -80,8 +80,8 @@ void MyInventory::InventoryFunctions()                                          
 {
     while(true)
     {
-        ChoiceInput_Number();
-    int choice =ChoiceInput_Number();
+        ChoiceFunction();
+    int choice =ChoiceFunction();
     std::cout << "\n\n" << std::endl;
     std::cout <<"==================Inventory================="<< std::endl;
     std::cout << "Size: " << count << std::endl;
@@ -101,7 +101,7 @@ void MyInventory::InventoryFunctions()                                          
         {//Display all items
             
             std::cout << "Eneter id of item to delete : " ;
-            int choice_2= ChoiceInput_Number();
+            int choice_2= ChoiceFunction();
             if (DelItem(choice_2) == -1) {
                 std::cout << "Error: Item not found! Cannot delete." << std::endl;
             }

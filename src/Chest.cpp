@@ -33,7 +33,13 @@ void Chest::Open(Character* target, Chest& chest, Item* item)
     isOpen = true;
     std::cout << "Chest opened!\n";
     
+    if(target->GetInventory() == nullptr) {
+        std::cout << "Character's inventory is not linked!\n";
+        return;
+    }
+    else{
     ShowItems(*target, *target->GetInventory(), chest);
+    }
 }
 
 void Chest::Close()
@@ -86,11 +92,11 @@ void Chest::ShowItems(Character& hero, MyInventory& inv1, Chest& chest) const
 
     std::cout << CYAN << "====================================================\n\n" << RESET;
     std::cout << "If you want to take an item, press 1 , if you want to close the chest, press 2\n";
-    int choice = ChoiceInput_Number();
+    int choice = ChoiceFunction();
     if(choice == 1)
     {
         std::cout << "Enter the item number you want to take: ";
-        int itemIndex = ChoiceInput_Number() - 1; // Convert to 0-based index
+        int itemIndex = ChoiceFunction() - 1; // Convert to 0-based index
         if (itemIndex >= 0 && itemIndex < (int)items.size())
         {
             std::cout << "You have taken: " << items[itemIndex]->GetName() << "\n";
@@ -115,7 +121,7 @@ void Chest::ShowItems(Character& hero, MyInventory& inv1, Chest& chest) const
 
 
 void Chest::ChestRemoveItem(int index) {
-    if (index < 0 || index >= capacity) {
+    if (index < 0 || index >= items.size()) {
         std::cout << "Invalid item index!\n";
         return;
     }
@@ -132,12 +138,10 @@ void Chest::TakeFromChest(Character& hero, int itemIndex, MyInventory& inv1) {
     }
     
     Item* item = items[itemIndex];
-    if (inv1.AddItem(item)) {
+   
+        inv1.AddItem(item);
         std::cout << "You took " << item->GetName() << " from the chest.\n";
         ChestRemoveItem(itemIndex);
-    } else {
-        std::cout << "Your inventory is full! Cannot take the item.\n";
-    }
 }
 
 void Chest::AppereanceForEvents(ChestType chestType, Character& hero, Chest& chest)
@@ -150,7 +154,7 @@ void Chest::AppereanceForEvents(ChestType chestType, Character& hero, Chest& che
 
     std::cout << "You found a chest! You can open it to find treasures." << std::endl;
     std::cout << "Do you want to open the chest? (1 for Yes, 2 for No)" << std::endl;
-    int choice = ChoiceInput_Number();
+    int choice = ChoiceFunction();
     if (choice == 1) {
         chest.Open(&hero, chest, nullptr);
     } else if (choice == 2) {
