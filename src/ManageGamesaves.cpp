@@ -11,7 +11,7 @@ void ManageGamesaves(Character& hero, MyInventory& inv, GameHard& difficultyLeve
     std::cout << "└───────────────────────────────────────────────────┘\n";
     std::cout << "Choice: ";
     
-    int choice = ChoiceInput_Number();
+    int choice = ChoiceFunction();
     
     switch (choice) {
         case 1:
