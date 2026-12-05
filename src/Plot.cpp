@@ -5,7 +5,7 @@
 void Turn(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1, Quest& quest1, Chest& chest, Enemy& enemy)
 {
     
-    
+    int choice = 0;
     do {
         std::cout << "\n┌───────────────────────────────────────────────────┐\n";
         std::cout << "│                       TURN                        │\n";
@@ -37,6 +37,7 @@ void Turn(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInv
                 break;
             case 4:
                 std::cout << "\nReturning to main menu.\n";
+                MainFunction();
                 break;
             default:
                 std::cout << "\nInvalid choice. Please select a valid option.\n";
