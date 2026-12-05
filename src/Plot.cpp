@@ -5,7 +5,7 @@
 void Turn(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1, Quest& quest1, Chest& chest, Enemy& enemy)
 {
     
-    int choice = 0;
+    
     do {
         std::cout << "\n┌───────────────────────────────────────────────────┐\n";
         std::cout << "│                       TURN                        │\n";
@@ -16,8 +16,7 @@ void Turn(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInv
         std::cout << "│  4. Go to main menu                               │\n";
         std::cout << "└───────────────────────────────────────────────────┘\n";
 
-        std::cout << "Enter choice : ";
-        std::cin >> choice;
+        int choice = ChoiceFunction();
 
         switch(choice)
         {

@@ -246,8 +246,6 @@ void StartGame(Enemy& enemy, Character& hero, GameHard& levelDificulty, GameEven
     std::cout << "[START GAME] - Function not yet implemented.\n";
     std::cout << "Game starting logic would go here.\n";
     std::cout << "Current difficulty: " << levelDificulty.GetDifficultyLevel() << "\n";
-    std::cout << "Press Enter to continue...\n";
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     Turn(hero, levelDificulty, gameEvent, inv1, quest1, chest, enemy);
 }
 
