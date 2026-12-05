@@ -75,7 +75,7 @@ void MainFunction() {
     std::cin >> mainChoiceInventoryManagment;                                                                                             
 
     if (mainChoiceInventoryManagment == 1) {
-        StartGame(enemy, hero, difficultyLevelObj, gameEvent, inv1);                                                                                                 //Start game
+        StartGame(enemy, hero, difficultyLevelObj, gameEvent, inv1, quest1, *chest);                                                                                                 //Start game
     } else if (mainChoiceInventoryManagment == 2) {
         ManageGameSaves(hero, inv1, difficultyLevelObj);                                                                                                 //Load game                                                                                                //Save game
     } else if (mainChoiceInventoryManagment == 3) {

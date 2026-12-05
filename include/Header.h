@@ -726,10 +726,10 @@ T ChoiceFunction() {
 std::string GetEffectName(int type);
 void MainFunction();
 
-void StartGame(Enemy& enemy, Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1);
+void StartGame(Enemy& enemy, Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1, Quest& quest1, Chest& chest);
 void Help();
 void GetInfo();
-void Menu(Enemy& enemy, Character& hero, MyInventory& inv1, GameHard& levelDificulty, Quest& quest, Objects& object, Item& item);
+void Menu(Enemy& enemy, Character& hero, MyInventory& inv1, GameHard& difficulty, Quest& quest, Objects* object, Item* item, Object* object_enemy);
 //==================================================================Main_Menu_Functions=========================================================================
 void Settings(Character& hero, MyInventory& inv, Enemy& enemy, GameHard& levelDificulty);
 void Reseter(Character& hero, MyInventory& inv, GameHard& levelDificulty);

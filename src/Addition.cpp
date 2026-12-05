@@ -241,13 +241,14 @@ void BugReportFunction()
     std::cout << CYAN << "└───────────────────────────────────────────────────┘" << RESET << "\n\n";
 }
 
-void StartGame(Enemy& enemy, Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1)
+void StartGame(Enemy& enemy, Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1, Quest& quest1, Chest& chest)
 {
     std::cout << "[START GAME] - Function not yet implemented.\n";
     std::cout << "Game starting logic would go here.\n";
     std::cout << "Current difficulty: " << levelDificulty.GetDifficultyLevel() << "\n";
     std::cout << "Press Enter to continue...\n";
-    std::cin.ignore();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    Turn(hero, levelDificulty, gameEvent, inv1, quest1, chest, enemy);
 }
 
 

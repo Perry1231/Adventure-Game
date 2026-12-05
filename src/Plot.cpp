@@ -4,6 +4,7 @@
 
 void Turn(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1, Quest& quest1, Chest& chest, Enemy& enemy)
 {
+    
     int choice = 0;
     do {
         std::cout << "\n┌───────────────────────────────────────────────────┐\n";
