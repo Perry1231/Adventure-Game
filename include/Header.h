@@ -700,10 +700,8 @@ void SetObjectDescribtion(std::string describtion_object1) { describtion_object=
 
 //==================================================================Additional_Functions================================================
 template <typename T = int>
-T ChoiceFunction() {
-    std::cout << "Please enter your choice: ";
-     T inputVariable1{};
-    std::cin >> inputVariable1;
+T ChoiceFunction() { 
+    T inputVariable1{};
     std::cin.exceptions(std::ios::failbit | std::ios::badbit);
 
     while (true) {
