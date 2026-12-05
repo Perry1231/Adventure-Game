@@ -80,7 +80,7 @@ void MyInventory::InventoryFunctions()                                          
 {
     while(true)
     {
-        ChoiceFunction();
+    
     int choice =ChoiceFunction();
     std::cout << "\n\n" << std::endl;
     std::cout <<"==================Inventory================="<< std::endl;

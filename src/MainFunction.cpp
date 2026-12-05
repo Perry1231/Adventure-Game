@@ -57,7 +57,6 @@ void MainFunction() {
     object1->SetOwner(&hero);
     
 //====================================================================
-  int mainChoiceInventoryManagment = ChoiceFunction();
     while (true) {
     std::cout << "\n┌───────────────────────────────────────────────────┐\n";
     std::cout << "│                     MAIN MENU                     │\n";
@@ -70,10 +69,8 @@ void MainFunction() {
     std::cout << "│  6. Help                                          │\n";
     std::cout << "│  7. Report bug                                    │\n";
     std::cout << "│  0. Exit                                          │\n";
-    std::cout << "└───────────────────────────────────────────────────┘\n";
-    std::cout << "Choice: ";
-    std::cin >> mainChoiceInventoryManagment;                                                                                             
-
+    std::cout << "└───────────────────────────────────────────────────┘\n";                                                                                           
+int mainChoiceInventoryManagment = ChoiceFunction();
     if (mainChoiceInventoryManagment == 1) {
         StartGame(enemy, hero, difficultyLevelObj, gameEvent, inv1, quest1, *chest);                                                                                                 //Start game
     } else if (mainChoiceInventoryManagment == 2) {
@@ -94,7 +91,7 @@ void MainFunction() {
         std::cout << "│  0. Back to main menu                             │\n";
         std::cout << "└───────────────────────────────────────────────────┘\n";
         
-        
+    mainChoiceInventoryManagment = ChoiceFunction();   
         switch (mainChoiceInventoryManagment) {
         if (mainChoiceInventoryManagment == 1) {
             inv1.DisplayInventory();
