@@ -700,24 +700,17 @@ void SetObjectDescribtion(std::string describtion_object1) { describtion_object=
 };
 
 //==================================================================Additional_Functions================================================
-#include <iostream>
-#include <exception>
-#include <limits>
-
-class InputException : public std::exception {};
-
-class InvalidTypeException : public InputException {
-public:
-    const char* what() const noexcept override { return "Put invalid input type."; }
+class SimpleException : public std::exception
+{
+    public:
+    const char* what() const noexcept override {
+        return "Put invalid input type.";
+    }
 };
 
-class OutOfRangeException : public InputException {
-public:
-    const char* what() const noexcept override { return "Choice is out of range."; }
-};
 
 template <typename T = int>
-T ChoiceFunction(T minVal, T maxVal) { 
+T ChoiceFunction() { 
     T inputVariable1{};
     std::cin.exceptions(std::ios::failbit | std::ios::badbit);
 
@@ -725,34 +718,17 @@ T ChoiceFunction(T minVal, T maxVal) {
         try {
             std::cout << "Enter your choice: ";
             std::cin >> inputVariable1;
-
-            if (std::cin.peek() != '\n' && std::cin.peek() != EOF) {
-                throw InputException(InputException::ErrorType::TrailingCharacters);
-            }
-
-            if (inputVariable1 < minVal || inputVariable1 > maxVal) {
-                throw InputException(InputException::ErrorType::OutOfRange);
-            }
-
-            return inputVariable1;
+            throw SimpleException();
         }
-        catch (const std::ios_base::failure&) {
-            // Convert stream failure into your custom exception
-            InputException err(InputException::ErrorType::InvalidType);
-            std::cerr << "Invalid input: " << err.what() << '\n';
-
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        }
-        catch (const InputException& err) {
-            // Handles TrailingCharacters, OutOfRange, etc. in one place
-            std::cerr << "Invalid input: " << err.what() << '\n';
-
+        catch (const std::exception& BadInputVariable) {  
+            std::cerr << "Invalid input: " << BadInputVariable.what() << '\n';
+            
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         }
     }
-}
+};
+
 
 //===============================================================================Additional_Events_Games======================================================
 std::string GetEffectName(int type);
