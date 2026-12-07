@@ -1,7 +1,7 @@
 #include "Header.h"
 
 
-void Chest::RandomizeChest(Character& hero)
+void Chest::RandomizeChest(Character& hero, Item* item)
 {
     int randType = rand() % 4;
     ChestType types[] = {COMMON, RARE, EPIC, LEGENDARY};
@@ -12,14 +12,29 @@ void Chest::RandomizeChest(Character& hero)
     for(int i=0; i<capacity; i++)
     {
         Item* newItem = nullptr;
-        switch(chestType)
-        {
+        
             int randomIndex = rand() % 4;
-            newItem = new Weapon;
-            newItem->RandomizeArmor();
-
-                break;
-        }
+            if(randomIndex == 0) {
+                if (auto* weapon = dynamic_cast<Weapon*>(item)) 
+                {
+                weapon->RandomizeWeapon(); 
+                }
+            } else if(randomIndex == 1) {
+                if (auto* armor = dynamic_cast<Armory*>(item)) 
+                {
+                armor->RandomizeArmor(); 
+                }
+            } else if(randomIndex == 2) {
+                if (auto* potion = dynamic_cast<Potion*>(item)) 
+                {
+                potion->RandomizePotion(); 
+                }
+            } else if(randomIndex == 3) {
+                if (auto* artifact = dynamic_cast<Artifact*>(item)) 
+                {
+                artifact->RandomizeArtifact(); 
+                }
+            }
         if(newItem)
         {
             items.push_back(newItem);
@@ -151,12 +166,12 @@ void Chest::TakeFromChest(Character& hero, int itemIndex, MyInventory& inv1) {
         ChestRemoveItem(itemIndex);
 }
 
-void Chest::AppereanceForEvents(ChestType chestType, Character& hero, Chest& chest)
+void Chest::AppereanceForEvents(ChestType chestType, Character& hero, Chest& chest, Item* item)
 {
     int chance = rand() % 100;
     if (chance < 10) { // 30% chance to find a chest
         std::cout << "You stumble upon a mysterious chest!\n"; 
-    chest.RandomizeChest(hero);
+    chest.RandomizeChest(hero, item);
 
     std::cout << "You found a chest! You can open it to find treasures." << std::endl;
     std::cout << "Do you want to open the chest? (1 for Yes, 2 for No)" << std::endl;

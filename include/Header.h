@@ -6,6 +6,7 @@
 #include <vector>
 #include <limits>
 #include <exception>
+#include <vector>
 
 class Weapon;
 class Armory;
@@ -36,7 +37,7 @@ public:
     virtual std::string GetType() const = 0;
     int GetItemId() const { return itemId; }
     void SetItemId(int id) { itemId = id; }
-
+    virtual void Randomize() {} 
     virtual void Use() = 0;
     virtual void Reset() = 0;
 
@@ -222,7 +223,7 @@ Weapon(std::string name_, int attack_, int defend_, float durability_, int value
 
     void Use() override;
     void Reset() override;
-
+    void Randomize() override { RandomizeWeapon(); }
     
     int GetAttack() const { return attack_w; };                                                      
     int GetDurability() const{ return durability_w; };  
@@ -300,7 +301,7 @@ int GetDurability() const { return durability_a;}
 int GetValue() const { return value_a; }
 bool IsBroken() const { return isBroken_a; }
 bool IsEnchanted() const { return isEnchanted_a; }
- 
+void Randomize() override { RandomizeArmor(); }
 
 bool IsUsable() const { return !isBroken_a && durability_a > 0; }
 void BrokenArmory();
@@ -442,6 +443,7 @@ Artifact() : name(""), description(""),effectType(0) ,value(0) ,power(0), isEqui
     Artifact (std::string name_, std::string description_,int EffectType_ ,int value_, int power_, bool isEquipped, ArtifactRarity rarityType_)
 : name(name_), description(description_), effectType(EffectType_),value(value_), power(power_), isEquipped(isEquipped), rarityType(rarityType_) {}
 
+    void Randomize() override { RandomizeArtifact(); }
     int GetArtifactValue() const { return value; }
     int GetArtifactPower() const { return power; }
     std::string GetName() const override { return name; }
@@ -479,14 +481,14 @@ protected :
 
 public:
     Chest() : isOpen(false),  chestType(COMMON) , capacity(0){}
-    void RandomizeChest(Character& hero);
+    void RandomizeChest(Character& hero, Item* item);
     void Open(Character* target, Chest& chest, Item* item);
     bool IsOpen() const{ return isOpen && capacity > 0; };
     void Close();
     void ShowInfo() const;
     void ShowItems(Character& hero, MyInventory& inv1, Chest& chest) const;
     void TakeFromChest(Character& hero, int itemIndex, MyInventory& inv1);
-    void AppereanceForEvents(ChestType chestType, Character& hero, Chest& chest);
+    void AppereanceForEvents(ChestType chestType, Character& hero, Chest& chest, Item* item);
 
     
     int GetItemCount() const { return items.size(); }
@@ -661,6 +663,7 @@ Object(int price_object1, std::string name_object1, std::string describtion_obje
 
 
 //Main functions
+//void Randomize() override { RandomizeObject(); }
 int AddObject(MyInventory& inv1, Item* item);
 void CreateObjectConstructor();
 void DisplayObjectStats();
@@ -729,68 +732,72 @@ T ChoiceFunction() {
 };
 
 
+//==================================================================Unification_function======================================================
+struct GameContext {
+    Character& hero;
+    GameHard& levelDificulty;
+    GameEvent& gameEvent;
+    MyInventory& inv1;
+    Chest& chest;
+    Enemy& enemy;
+    Quest& quest;
+    ChestType defaultChestType = ChestType::COMMON;
+};
 //===============================================================================Additional_Events_Games======================================================
 std::string GetEffectName(int type);
 void MainFunction();
-
-void StartGame(Enemy& enemy, Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1, Quest& quest1, Chest& chest);
-void Help();
-void GetInfo();
-void Menu(Enemy& enemy, Character& hero, MyInventory& inv1, GameHard& difficulty, Quest& quest, Objects* object, Item* item, Object* object_enemy);
-//==================================================================Main_Menu_Functions=========================================================================
-void Settings(Character& hero, MyInventory& inv, Enemy& enemy, GameHard& levelDificulty);
-void Reseter(Character& hero, MyInventory& inv, GameHard& levelDificulty);
-void Saver(Character& hero, MyInventory& inv, GameHard& levelDificulty);
-void Loader(Character& hero, MyInventory& inv);
+void StartGame(GameContext& ctx);
+void Settings(GameContext& ctx);
+void Help(GameContext& ctx);
 //==================================================================Events_functions============================================================================
-void ToxicRain(Character& hero, GameHard& levelDificulty);
-void Rain(Character& hero, GameHard& levelDificulty);
-void VolcanicEruption(Character& hero, GameHard& levelDificulty);
-void FlashFlood(Character& hero, GameHard& levelDificulty);
-void Mudslide(Character& hero, GameHard& levelDificulty);
-void HumidHot(Character& hero, GameHard& levelDificulty);
+void ToxicRain(GameContext& ctx);
+void Rain(GameContext& ctx);
+void VolcanicEruption(GameContext& ctx);
+void FlashFlood(GameContext& ctx);
+void Mudslide(GameContext& ctx);
+void HumidHot(GameContext& ctx);
 
-void ConstrictorVines(Character& hero, GameHard& levelDificulty, Chest& chest);     //Events.cpp and all down
-void QuickFreezingGlad(Character& hero, GameHard& levelDificulty);
-void WillWispAttraction(Character& hero, GameHard& levelDificulty, Chest& chest,Enemy& enemy);
-void PollenHallucinations (Character& hero, GameHard& levelDificulty, Chest& chest);
-void EnemyPatrol(Character& hero, GameHard& levelDificulty, Enemy& enemy, MyInventory& inv1, Chest& chest);
-void MonsterAmbush(Character& hero, GameHard& levelDificulty, Enemy& enemy);
-void CunningScavengers(Character& hero, GameHard& levelDificulty);
-void StagedAccident(Character& hero, GameHard& levelDificulty);
-void FalseHospitableHost(Character& hero, GameHard& levelDificulty);
-void ThePropheticBeggar(Character& hero, GameHard& levelDificulty);
-void TheShadowingKid(Character& hero, GameHard& levelDificulty);
-void Extortion(Character& hero, GameHard& levelDificulty);
-void TheTurncoatGuide(Character& hero, GameHard& levelDificulty);
-void PoacherTrapTrigger(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void FakeDistressCall(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1, Enemy& enemy);
-void Earthquake(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void MoneyFind(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void GoodStranger(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void GoodWeather(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void RandomizerEvent(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1, Chest& chest, Enemy& enemy);
-void GoodRest(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void Tavern(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void Hostel(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void Castle(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void Dungeon(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void Cave(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void Forest(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void Desert(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void Village(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void Bastion(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void TowerPlace(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void SimpleHouse(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void GoodPlace(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void FishingChallenge(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void ArcheryContest(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void StrangeStone(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void Tired_Granny_Event(Character& hero, GameHard& levelDificulty);
-void Wendigo_Encounter_Event(Character& hero, GameHard& levelDificulty);
-void TalkToLocals(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void LostCity(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
-void TalkStrangers(Character& hero, GameHard& levelDificulty, Chest& chest, MyInventory& inv1);
+void ConstrictorVines(GameContext& ctx);
+void QuickFreezingGlad(GameContext& ctx);
+void WillWispAttraction(GameContext& ctx);
+void PollenHallucinations(GameContext& ctx);
+void EnemyPatrol(GameContext& ctx);
+void MonsterAmbush(GameContext& ctx);
+void CunningScavengers(GameContext& ctx);
+void StagedAccident(GameContext& ctx);
+void FalseHospitableHost(GameContext& ctx);
+void ThePropheticBeggar(GameContext& ctx);
+void TheShadowingKid(GameContext& ctx);
+void Extortion(GameContext& ctx);
+void TheTurncoatGuide(GameContext& ctx);
+void PoacherTrapTrigger(GameContext& ctx);
+void FakeDistressCall(GameContext& ctx);
+void Earthquake(GameContext& ctx);
+void MoneyFind(GameContext& ctx);
+void GoodStranger(GameContext& ctx);
+void GoodWeather(GameContext& ctx);
+void RandomizerEvent(GameContext& ctx);
+void GoodRest(GameContext& ctx);
+void Tavern(GameContext& ctx);
+void Hostel(GameContext& ctx);
+void Castle(GameContext& ctx);
+void Dungeon(GameContext& ctx);
+void Cave(GameContext& ctx);
+void Forest(GameContext& ctx);
+void Desert(GameContext& ctx);
+void Village(GameContext& ctx);
+void Bastion(GameContext& ctx);
+void TowerPlace(GameContext& ctx);
+void SimpleHouse(GameContext& ctx);
+void GoodPlace(GameContext& ctx);
+void FishingChallenge(GameContext& ctx);
+void ArcheryContest(GameContext& ctx);
+void StrangeStone(GameContext& ctx);
+void Tired_Granny_Event(GameContext& ctx);
+void Wendigo_Encounter_Event(GameContext& ctx);
+void TalkToLocals(GameContext& ctx);
+void LostCity(GameContext& ctx);
+void TalkStrangers(GameContext& ctx);
 //==================================================================GameIn_Functions============================================================================
 void DiceRoll(Character& hero); //OtherRandomizer.cpp
 void MusicChallenge(Character& hero);
