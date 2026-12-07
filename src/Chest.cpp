@@ -1,14 +1,5 @@
 #include "Header.h"
 
-void Chest::ChestCreate(ChestType type, Character& hero)
-{
-    chestType = type;
-    capacity = 5; // Default capacity
-    isOpen = false;
-    
-    // TODO: Add items based on chest type
-    std::cout << "Chest created with type: " << type << "\n";
-}
 
 void Chest::RandomizeChest(Character& hero)
 {
@@ -16,8 +7,24 @@ void Chest::RandomizeChest(Character& hero)
     ChestType types[] = {COMMON, RARE, EPIC, LEGENDARY};
     chestType = types[randType];
     
-    // TODO: Add items based on chest type
+    
     capacity = 5 + randType; // Higher rarity = more capacity
+    for(int i=0; i<capacity; i++)
+    {
+        Item* newItem = nullptr;
+        switch(chestType)
+        {
+            int randomIndex = rand() % 4;
+            newItem = new Weapon;
+            newItem->RandomizeArmor();
+
+                break;
+        }
+        if(newItem)
+        {
+            items.push_back(newItem);
+        }
+    }
     isOpen = false;
     
     std::cout << "Chest randomized with type: " << chestType << "\n";
@@ -149,7 +156,6 @@ void Chest::AppereanceForEvents(ChestType chestType, Character& hero, Chest& che
     int chance = rand() % 100;
     if (chance < 10) { // 30% chance to find a chest
         std::cout << "You stumble upon a mysterious chest!\n"; 
-    chest.ChestCreate(chestType, hero);
     chest.RandomizeChest(hero);
 
     std::cout << "You found a chest! You can open it to find treasures." << std::endl;

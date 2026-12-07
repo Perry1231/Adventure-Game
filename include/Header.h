@@ -479,7 +479,6 @@ protected :
 
 public:
     Chest() : isOpen(false),  chestType(COMMON) , capacity(0){}
-    void ChestCreate(ChestType type, Character& hero);
     void RandomizeChest(Character& hero);
     void Open(Character* target, Chest& chest, Item* item);
     bool IsOpen() const{ return isOpen && capacity > 0; };
