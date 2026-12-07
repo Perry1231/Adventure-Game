@@ -115,7 +115,7 @@ void MainFunction() {
         } else if (mainChoice == 5) {
             Settings(ctx);
         } else if (mainChoice == 6) {
-            Help(ctx);
+            Help();
         } else if (mainChoice == 7) {
             BugReportFunction();
         } else if (mainChoice == 0) {

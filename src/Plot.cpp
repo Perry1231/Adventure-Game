@@ -2,7 +2,8 @@
 #include <iostream>
 //For main events and plot
 
-void Turn(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1, Quest& quest1, Chest& chest, Enemy& enemy)
+void Turn(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, 
+    MyInventory& inv1, Quest& quest1, Chest& chest, Enemy& enemy, GameContext& ctx)
 {
     
     int choice = 0;
@@ -22,7 +23,7 @@ void Turn(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInv
         {
             case 1:
                 std::cout << "\nYou make a turn.\n";
-                RandomizerEvent(hero, levelDificulty, gameEvent,inv1, chest, enemy);
+                RandomizerEvent(ctx);
                 break;
             case 2:
                 std::cout << "\nYou have chosen to look in your inventory.\n";

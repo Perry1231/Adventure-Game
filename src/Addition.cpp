@@ -148,9 +148,9 @@ void ManageGameSaves(Character& hero, MyInventory& inv, GameHard& levelDificulty
 }
 
 
-void Settings(Character& hero, MyInventory& inv, Enemy& enemy, GameHard& difficultyLevel)
+void Settings(GameContext& ctx)
 {
-    difficultyLevel.ChoiceHard(enemy);
+    ctx.levelDificulty.ChoiceHard(ctx.enemy);
 
     const std::string RESET   = "\033[0m";
     const std::string BOLD    = "\033[1m";
@@ -185,7 +185,7 @@ void Settings(Character& hero, MyInventory& inv, Enemy& enemy, GameHard& difficu
         switch (choice)
         {
             case 1:
-                difficultyLevel.ChoiceHard(enemy);
+                ctx.levelDificulty.ChoiceHard(ctx.enemy);
                 break;
 
             case 2: {
@@ -197,7 +197,7 @@ void Settings(Character& hero, MyInventory& inv, Enemy& enemy, GameHard& difficu
 
                 if (confirm == 'y' || confirm == 'Y') {
                     
-                    Reseter(hero, inv, difficultyLevel);
+                    Reseter(ctx.hero, ctx.inv1, ctx.levelDificulty);
                     std::cout << GREEN << "[SUCCESS] Game progress reset to defaults." << RESET << "\n";
                 } else {
                     std::cout << YELLOW << "[CANCELLED] Action aborted." << RESET << "\n";
@@ -241,12 +241,12 @@ void BugReportFunction()
     std::cout << CYAN << "└───────────────────────────────────────────────────┘" << RESET << "\n\n";
 }
 
-void StartGame(Enemy& enemy, Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, MyInventory& inv1, Quest& quest1, Chest& chest)
+void StartGame(GameContext& ctx)
 {
     std::cout << "[START GAME] - Function not yet implemented.\n";
     std::cout << "Game starting logic would go here.\n";
-    std::cout << "Current difficulty: " << levelDificulty.GetDifficultyLevel() << "\n";
-    Turn(hero, levelDificulty, gameEvent, inv1, quest1, chest, enemy);
+    std::cout << "Current difficulty: " << ctx.levelDificulty.GetDifficultyLevel() << "\n";
+    Turn(ctx.hero, ctx.levelDificulty, ctx.gameEvent, ctx.inv1, ctx.quest, ctx.chest, ctx.enemy, ctx);
 }
 
 

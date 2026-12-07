@@ -748,7 +748,16 @@ std::string GetEffectName(int type);
 void MainFunction();
 void StartGame(GameContext& ctx);
 void Settings(GameContext& ctx);
-void Help(GameContext& ctx);
+void Help();
+
+void Turn(Character& hero, GameHard& levelDificulty, GameEvent& gameEvent, 
+    MyInventory& inv1, Quest& quest1, Chest& chest, Enemy& enemy, GameContext& ctx);
+void Loader(Character& hero, MyInventory& inv);
+void Saver(Character& hero, MyInventory& inv, GameHard& levelDificulty);
+void Reseter(Character& hero, MyInventory& inv, GameHard& levelDificulty);
+void SaveGame(Character& hero, MyInventory& inv, GameHard& levelDificulty);
+void LoadGame(Character& hero, MyInventory& inv, GameHard& levelDificulty);
+void Deleter();
 //==================================================================Events_functions============================================================================
 void ToxicRain(GameContext& ctx);
 void Rain(GameContext& ctx);
@@ -814,7 +823,6 @@ void ApperRandomThing();
 void ManageGameSaves(Character& hero, MyInventory& inv, GameHard& levelDificulty); //ManageGamesaves.cpp
 void ListSaveFiles(); 
 void ListSaveFilesLoader();
-void Deleter();
 void Fail_To_Open_File(std::ifstream& fs);
 void Fail_To_Close_File(std::ifstream& fs);
 void Fail_To_Open_File(std::ofstream& fs);
