@@ -720,7 +720,9 @@ T ChoiceFunction() {
         try {
             std::cout << "Enter your choice: ";
             std::cin >> inputVariable1;
+            if (std::cin.fail()) {
             throw SimpleException();
+            }
         }
         catch (const std::exception& BadInputVariable) {  
             std::cerr << "Invalid input: " << BadInputVariable.what() << '\n';
