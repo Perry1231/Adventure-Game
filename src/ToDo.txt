@@ -6,10 +6,6 @@ Perfect Character::DmageSystem(function)     +-
 
 
 
-Exception==============================================
-Add exceptions for functions
-
-
 
 Chest.cpp==============================================
 Add end functional for Chest
@@ -22,13 +18,17 @@ Finish it
 
 
 
+
 Header.h==================(Task.class)=================
 Fix creator for Task_Generator_For_Character
 
 
 
+
 //Plot===============================================
 Add creates appearance!!!!! and other things (objects , artifacts...)
+
+
 
 
 Task_Generator_For_Character========================
