@@ -10,8 +10,7 @@ void Deleter()
     // TODO: List available save files
     
     std::cout << "\nEnter save name to delete: ";
-    std::string saveName;
-    std::cin >> saveName;
+    std::string saveName = ChoiceFunction<std::string>();
     
     // TODO: Delete save file
     

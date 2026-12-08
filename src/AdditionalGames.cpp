@@ -19,7 +19,7 @@ std::cout << "Choose option "<<
              "2 - How to play" <<
              "3 - Quit" << std::endl; 
              std::cout <<"Your choice :" ;
-             std::cin>> choice;
+             choice = ChoiceFunction<int>();
 switch(choice)
 {
 case 1:{
@@ -60,7 +60,7 @@ void MusicChallenge(Character& hero)
     
     std::cout << "Choose a music challenge:\n1. Singing Contest\n2. Instrumental Performance\n3. Dance Off\n";
     int musicChoice;
-    std::cin >> musicChoice;
+    musicChoice = ChoiceFunction<int>();
     switch (musicChoice) {
         case 1:
             std::cout << "You participate in a singing contest." << std::endl;
@@ -106,12 +106,12 @@ void FistFight(Character& hero)
     std::cout << "You engage in a fist fight with the tavern patrons." << std::endl;
     std::cout << "Choose action:\n1. Play fist fight\n2. Leave the game\n";
     int actionChoice=0;
-    std::cin >> actionChoice;
+    actionChoice = ChoiceFunction<int>();
     if(actionChoice == 1) 
     {
     std::cout << "Choose an opponent:\n1. Weak Opponent\n2. Average Opponent\n3. Strong Opponent\n";
     int opponentChoice=0;
-    std::cin >> opponentChoice;
+    opponentChoice = ChoiceFunction<int>();
     switch(opponentChoice) {
         case 1:
             std::cout << "You fight a weak opponent." << std::endl;
@@ -171,13 +171,13 @@ void DrinkingContest(Character& hero, GameHard& levelDificulty)
     std::cout << "You participate in a drinking contest with the tavern patrons." << std::endl;
     std::cout << "Choose action:\n1. Drink \n2. Leave the game\n";
     int actionChoice=0 ;
-    std::cin >> actionChoice;
+    actionChoice = ChoiceFunction<int>();
     if (actionChoice == 1) 
     {    
     
     std::cout << "Choose a drinking opponent:\n1. Light Drinker\n2. Average Drinker\n3. Heavy Drinker\n";
     int opponentChoice=0;
-    std::cin >> opponentChoice;
+    opponentChoice = ChoiceFunction<int>();
     switch(opponentChoice) 
     {
         case 1:
@@ -260,8 +260,7 @@ void CardDraw(Character& hero)
     std::cout << "----------------------------------------\n";
     std::cout << "Your choice: ";
     
-    int actionChoice;
-    std::cin >> actionChoice;
+    int actionChoice = ChoiceFunction<int>();
 
     int randomCardWeight = rand() % 11 + 1;
     
@@ -269,8 +268,7 @@ void CardDraw(Character& hero)
     {
         std::cout << "\nHow much gold are you willing to bet?\n";
         std::cout << "Your bet: ";
-        int betAmount;
-        std::cin >> betAmount;
+        int betAmount = ChoiceFunction<int>();
 
         if (betAmount > hero.GetGold()) {
             std::cout << "\nYou don't have enough gold for that bet!\n";
@@ -288,8 +286,7 @@ void CardDraw(Character& hero)
         std::cout << "2. Discard the card\n";
         std::cout << "Your choice: ";
         
-        int actionChoice2;
-        std::cin >> actionChoice2;
+        int actionChoice2 = ChoiceFunction<int>();
 
         switch(actionChoice2) {
             case 1:
@@ -319,8 +316,7 @@ void CardDraw(Character& hero)
                     std::cout << "2. Discard the cards\n";
                     std::cout << "Your choice: ";
                     
-                    int finalChoice;
-                    std::cin >> finalChoice;
+                    int finalChoice = ChoiceFunction<int>();  
                     
                     if(finalChoice == 1) {
                         std::cout << "\nYou keep all cards on the table.\n";

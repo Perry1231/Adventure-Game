@@ -11,8 +11,7 @@ void Saver(Character& hero, MyInventory& inv, GameHard& difficultyLevel)
     std::cout << "├───────────────────────────────────────────────────┤\n";
 
     std::cout << "Enter save name (without extension): ";
-    std::string saveName;
-    std::cin >> saveName;
+    std::string saveName = ChoiceFunction<std::string>();
 
     std::ofstream saveFile("saves/" + saveName + ".txt");
     if (!saveFile) {

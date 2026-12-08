@@ -94,7 +94,7 @@ void MyInventory::InventoryFunctions()                                          
     while (true)
     {//Show inventory
         std::cout << "Choice: ";
-        std::cin >>choice;
+        choice = ChoiceFunction();
         if (choice == 1) DisplayInventory();
 
         else if (choice == 2)
@@ -111,7 +111,7 @@ void MyInventory::InventoryFunctions()                                          
 {//Equip item
     int itemId;
     std::cout << "Enter item ID to equip: ";
-    std::cin >> itemId;
+    itemId = ChoiceFunction();
     
     //Search items in inventory
     for (int i = 0; i < count; i++)
@@ -138,7 +138,7 @@ void MyInventory::InventoryFunctions()                                          
 else if (choice == 4) {
     int itemId;
     std::cout << "Enter item ID to use: ";
-    std::cin >> itemId;
+    itemId = ChoiceFunction();
     bool found = false;
     for (int i = 0; i < count; i++) {
         if (items[i]->GetItemId() == itemId) {

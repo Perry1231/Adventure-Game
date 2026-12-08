@@ -192,8 +192,8 @@ void Settings(GameContext& ctx)
                 std::cout << "\n" << RED << "=== RESET GAME PROGRESS ===" << RESET << "\n";
                 std::cout << "All current progress will be lost. Confirm? (y/n): ";
 
-                char confirm;
-                std::cin >> confirm;
+                char confirm = ChoiceFunction<char>();
+                
 
                 if (confirm == 'y' || confirm == 'Y') {
                     

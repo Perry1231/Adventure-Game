@@ -534,12 +534,12 @@ void Tavern(GameContext& ctx) {
         case 3:
             std::cout << "You play a game of chance with the tavern patrons." << std::endl;
             std::cout << "Choose a game to play:\n1. Dice Roll\n2. Card Draw\n3. Coin Flip\n";
-            std::cin >> gameChoice;
+            gameChoice = ChoiceFunction();
             switch (gameChoice) {
                 case 1:
                     std::cout << "You choose to play Dice Roll." << std::endl;
                     std::cout << "1. Roll the dice\n2. Leave the game\nEnter your choice: ";
-                    std::cin >> gameChoice2;
+                    gameChoice2 = ChoiceFunction();
                     if (gameChoice2 == 1) {
                         std::cout << "Rolling the dice..." << std::endl;
                         DiceRoll(ctx.hero);
@@ -605,8 +605,7 @@ void Hostel(GameContext& ctx) {
             std::cout << Color::DARK_GRAY << "----------------------------------------\n" << Color::RESET;
 
             std::cout << Color::BOLD << " Dialogue Choice > " << Color::RESET;
-            int subChoice;
-            std::cin >> subChoice;
+            int subChoice = ChoiceFunction();
             std::cout << "\n";
 
             switch (subChoice) {

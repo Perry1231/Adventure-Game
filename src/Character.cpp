@@ -573,10 +573,10 @@ else if (damage >= GetTotalDefense())
     std::cout << "Too much damage! You take " << damage << ")\n";
     std::cout << "You are dead! Game over!" << std::endl;
 
-    int ch=0;
+    int restartGameVariable=0;
     std::cout << "Do you want to restart the game? (1 - Yes, 2 - No): ";
-    std::cin >> ch;
-    if(ch == 1) {
+    restartGameVariable = ChoiceFunction();
+    if(restartGameVariable == 1) {
         std::cout << "Restarting the game..." << std::endl;
         Reseter(hero, inv1, difficultyLevel); // Exit the program to allow for a restart
     } else {

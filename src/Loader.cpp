@@ -8,8 +8,7 @@ void Loader(Character& hero, MyInventory& inv)
     std::cout << "├───────────────────────────────────────────────────┤\n";
     
     std::cout << "Enter save name (without extension): ";
-    std::string saveName;
-    std::cin >> saveName;
+    std::string saveName = ChoiceFunction<std::string>();
     
     std::ifstream loadFile("saves/" + saveName + ".txt");
     if (!loadFile) {
