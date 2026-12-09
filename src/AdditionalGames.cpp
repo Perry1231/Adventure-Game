@@ -176,8 +176,7 @@ void DrinkingContest(Character& hero, GameHard& levelDificulty)
     {    
     
     std::cout << "Choose a drinking opponent:\n1. Light Drinker\n2. Average Drinker\n3. Heavy Drinker\n";
-    int opponentChoice=0;
-    opponentChoice = ChoiceFunction<int>();
+    int opponentChoice = ChoiceFunction<int>();
     switch(opponentChoice) 
     {
         case 1:
