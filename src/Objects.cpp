@@ -41,7 +41,31 @@ static std::map<std::string, ObjectStructBasic>& GetObjectDB() {
             {"Orrange", {"Simple orange", "A simple orange from warm counties", 4, 1, 6, 0, 0, 0}},
             {"Sausage", {"Simple sausage", "A simple sausage.", 5, 1, 3, 0, 0, 0}},
             {"Meat of deer", {"Meat of deer", "A simple meat from a deer.", 10, 1, 10, 0, 0, 0}},
-            {"Meat of boar", {"Meat of boar", "A simple meat from a boar.", 15, 1, 15, 0, 0, 0}}
+            {"Meat of boar", {"Meat of boar", "A simple meat from a boar.", 15, 1, 15, 0, 0, 0}},
+
+            {"Magic grass", {"Magic grass", "A rare grass with magical properties.", 20, 2, 0, 0, 0, 0}},
+            {"Magic flower", {"Magic flower", "A rare flower with magical properties.", 25, 2, 0, 0, 0, 0}},
+            {"Magic stone", {"Magic stone", "A rare stone with magical properties.", 30, 2, 0, 0, 0, 0}},
+            {"Magic stick", {"Magic stick", "A rare stick with magical properties.", 35, 2, 0, 0, 0, 0}},
+            {"Rare ore", {"Rare ore", "A rare ore used for crafting.", 40, 2, 0, 0, 0, 0}},
+            {"Broken portal fragment", {"Broken portal fragment", "A fragment of a broken portal.", 45, 2, 0, 0, 0, 0}},
+            {"Festival ingredient", {"Festival ingredient", "An ingredient used in festivals.", 50, 2, 0, 0, 0, 0}},
+
+            {"Ancient relic", {"Ancient relic", "A relic from ancient times.", 100, 3, 0, 0, 0, 0}},
+            {"Enchanted amulet", {"Enchanted amulet", "An amulet with enchantments.", 150, 3, 0, 0, 0, 0}},
+            {"Mystic orb", {"Mystic orb", "An orb with mystical powers.", 200, 3, 0, 0, 0, 0}},
+            {"Legendary sword", {"Legendary sword", "A sword of legendary status.", 250, 3, 0, 0, 0, 0}},
+            {"Dragon scale", {"Dragon scale", "A scale from a dragon.", 300, 3, 0, 0, 0, 0}},
+            {"Phoenix feather", {"Phoenix feather", "A feather from a phoenix.", 350, 3, 0, 0, 0, 0}},
+            {"Celestial crystal", {"Celestial crystal", "A crystal with celestial energy.", 400, 3, 0, 0, 0, 0}},
+
+            {"Ancient tome", {"Ancient tome", "A tome containing ancient knowledge.", 500, 4, 0, 0, 0, 0}},
+            {"Mythical artifact", {"Mythical artifact", "An artifact of mythical origin.", 600, 4, 0, 0, 0, 0}},
+            {"Divine relic", {"Divine relic", "A relic with divine power.", 700, 4, 0, 0, 0, 0}},
+            {"Legendary crown", {"Legendary crown", "A crown of legendary kings.", 800, 4, 0, 0, 0, 0}},
+            {"Ethereal essence", {"Ethereal essence", "An essence from the ethereal plane.", 900, 4, 0, 0, 0, 0}},
+            {"Celestial blade", {"Celestial blade", "A blade forged in celestial fires.", 1000, 4, 0, 0, 0, 0}},
+            {"Time-worn relic", {"Time-worn relic", "A relic that has withstood the test of time.", 1100, 4, 0, 0, 0, 0}}
         };
     }
      return gtodb;
