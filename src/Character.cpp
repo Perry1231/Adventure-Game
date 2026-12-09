@@ -6,7 +6,6 @@
 #include <map>
 #include <limits>
 
-void Task_Generator();
 void Talk_About_Life(Quest& quest);
 //=============================Main functions=============================
 void Character::DisplayStats() 
@@ -813,8 +812,8 @@ std::cout << "Remember to cherish the people around you and the experiences you 
 std::cout << "If you want to succeed, you must be brave and persistent." << std::endl;
 std::cout << "And always remember, the journey is just as important as the destination." << std::endl;
 
-std::cout << "1-What about locals, 2-What about your profession, 3-What about your life, 4-Leave" << std::endl;
-int choice=ChoiceFunction();
+std::cout << "1-What about locals,\n 2-What about your profession,\n 3-What about your life,\n 4-Leave\n 5-Ask about the quest" << std::endl;
+int choice=ChoiceFunction<int>();
 if (choice ==1)
 {
     std::cout << "Locals are the heart of any community. They have their own stories, traditions, and ways of life." << std::endl;
@@ -833,5 +832,47 @@ else if (choice ==3)
 else if (choice ==4)
 {
     std::cout << "Farewell, traveler. May your journey be safe and your adventures grand." << std::endl;
+}
+else if (choice ==5)
+{
+
+    {
+    quest.RandomizeQuest(difficulty);
+
+    std::cout << "\n========================================\n";
+    std::cout << "           AVAILABLE QUEST              \n";
+    std::cout << "========================================\n";
+    
+    quest.DisplayQuestInfo();
+    
+    std::cout << "----------------------------------------\n";
+    std::cout << "Would you like to take this quest?\n";
+    std::cout << "  [1] Yes, accept quest\n";
+    std::cout << "  [2] No, decline\n";
+    std::cout << "  [0] Exit conversation\n";
+    std::cout << "----------------------------------------\n";
+    std::cout << "Your choice: ";
+
+    int questChoice = ChoiceFunction<int>();
+    std::cout << "\n";
+
+    switch (questChoice) {
+        case 1:
+            std::cout << "[+] You have accepted the quest!\n";
+            quest.AddQuest(&quest);
+            break;
+        case 2:
+            std::cout << "[-] You declined the quest.\n";
+            break;
+        case 0:
+            std::cout << "[*] You chose to exit conversation.\n";
+            return;
+        default:
+            std::cout << "[!] Invalid choice.\n";
+            break;
+    }
+    
+    std::cout << "========================================\n\n";
+}
 }
 }
