@@ -9,23 +9,27 @@ int random_thing_appeare = rand() % 100 +1;
 if(random_thing_appeare <= 10)
 {
 std::cout << "You found something ..." << std::endl;
+Stash(random_thing_appeare, difficulty);
+}
+else if(random_thing_appeare > 10 && random_thing_appeare <= 20)
+{
+BasicRandomThing(hero, difficulty);
+}
+}
+
+
+void Stash(int random_thing_appeare_in_stash, GameHard& difficulty)    //For secret objects in place
+{
+if(random_thing_appeare_in_stash <= 5)
+{
 Object random_object;
 random_object.RandomizeObject(difficulty);
 }
-else
-{
-
-
-}
 }
 
-
-void Stash()    //For secret objects in place
+void BasicRandomThing(Character& hero, GameHard& difficulty)
 {
-
-}
-
-void MagicWater()
-{
-    
+    std::cout << "You found something ..." << std::endl;
+    Object random_object;
+random_object.RandomizeObject(difficulty);
 }
