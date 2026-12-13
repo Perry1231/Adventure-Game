@@ -5,165 +5,243 @@
 #include <cstdlib>
 #include <map>
 #include <limits>
+#include <sstream>
+#include <exception>
 
 void Talk_About_Life(Quest& quest);
+
+//=============================UI Helpers & ANSI Colors=============================
+namespace UI {
+    const std::string RESET   = "\033[0m";
+    const std::string BOLD    = "\033[1m";
+    const std::string DIM     = "\033[2m";
+    const std::string RED     = "\033[31m";
+    const std::string GREEN   = "\033[32m";
+    const std::string YELLOW  = "\033[33m";
+    const std::string BLUE    = "\033[34m";
+    const std::string MAGENTA = "\033[35m";
+    const std::string CYAN    = "\033[36m";
+    const std::string WHITE   = "\033[37m";
+
+    std::string Repeat(const std::string& s, int count) {
+        std::string res;
+        for (int i = 0; i < count; ++i) res += s;
+        return res;
+    }
+
+    void PrintBoxLine(const std::string& content, int visibleLen, int boxWidth, const std::string& borderColor = CYAN) {
+        int padding = boxWidth - 4 - visibleLen;
+        if (padding < 0) padding = 0;
+        std::cout << borderColor << "│ " << RESET << content << std::string(padding, ' ') << borderColor << " │" << RESET << "\n";
+    }
+}
+
+//=============================Input Validation=============================
+class SimpleException : public std::exception {
+public:
+    const char* what() const noexcept override {
+        return "Put invalid input type.";
+    }
+};
+
+template <typename T = int>
+T ChoiceFunction() { 
+    T inputVariable1{};
+    while (true) {
+        try {
+            std::cout << UI::CYAN << "❯ " << UI::RESET << "Enter your choice: ";
+            std::cin >> inputVariable1;
+
+            if (std::cin.fail() || std::cin.peek() != '\n') {
+                throw SimpleException();
+            }
+
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            return inputVariable1;
+        }
+        catch (const std::exception& BadInputVariable) {  
+            std::cerr << UI::RED << "[!] Invalid input: " << BadInputVariable.what() << UI::RESET << '\n';
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        }
+    }
+}
+
 //=============================Main functions=============================
 void Character::DisplayStats() 
 {
-    const int width = 45;
+    const int width = 54;
+    using namespace UI;
 
-    std::cout << "\n";
-    // Замість '─' використайте рядок "─":
-    std::cout << "┌" << std::string(width - 2, '─') << "┐\n";
-    std::cout << "│ " << std::left << std::setw(width - 4) << "CHARACTER PROFILE" << " │\n";
-    std::cout << "├" << std::string(width - 2, '─') << "┤\n";
+    std::cout << "\n" << CYAN << "╔" << Repeat("═", width - 2) << "╗\n";
+    std::string title = "CHARACTER PROFILE";
+    int padLeft = (width - 2 - static_cast<int>(title.length())) / 2;
+    int padRight = width - 2 - static_cast<int>(title.length()) - padLeft;
+    std::cout << "║" << std::string(padLeft, ' ') << BOLD << YELLOW << title << RESET << CYAN << std::string(padRight, ' ') << "║\n";
+    std::cout << "╠" << Repeat("═", width - 2) << "╣" << RESET << "\n";
 
-    // Basic Info
-    std::cout << "│ " << std::left << std::setw(15) << "Name:"        << std::setw(width - 19) << name        << " │\n";
-    std::cout << "│ " << std::left << std::setw(15) << "Age:"         << std::setw(width - 19) << age         << " │\n";
-    std::cout << "│ " << std::left << std::setw(15) << "Race:"        << std::setw(width - 19) << race        << " │\n";
-    std::cout << "│ " << std::left << std::setw(15) << "Profession:"  << std::setw(width - 19) << profession  << " │\n";
-    std::cout << "│ " << std::left << std::setw(15) << "Level:"       << std::setw(width - 19) << level       << " │\n";
-    std::cout << "│ " << std::left << std::setw(15) << "Description:" << std::setw(width - 19) << description << " │\n";
+    auto printRow = [&](const std::string& label, const std::string& val, const std::string& valColor = WHITE) {
+        std::string text = DIM + label + RESET + valColor + val + RESET;
+        PrintBoxLine(text, static_cast<int>(label.length() + val.length()), width);
+    };
 
-    std::cout << "├" << std::string(width - 2, '─') << "┤\n";
-    std::cout << "│ " << std::left << std::setw(width - 4) << "ATTRIBUTES & STATS" << " │\n";
-    std::cout << "├" << std::string(width - 2, '─') << "┤\n";
+    printRow("Name:        ", name, BOLD + WHITE);
+    printRow("Age:         ", std::to_string(age));
+    printRow("Race:        ", race, CYAN);
+    printRow("Profession:  ", profession, YELLOW);
+    printRow("Level:       ", std::to_string(level), GREEN);
 
-    // Stats
-    std::cout << "│ " << std::left << std::setw(15) << "Health:"       << std::setw(width - 19) << health       << " │\n";
-    std::cout << "│ " << std::left << std::setw(15) << "Strength:"     << std::setw(width - 19) << strength     << " │\n";
-    std::cout << "│ " << std::left << std::setw(15) << "Agility:"      << std::setw(width - 19) << agility      << " │\n";
-    std::cout << "│ " << std::left << std::setw(15) << "Intelligence:" << std::setw(width - 19) << intelligence << " │\n";
-    std::cout << "│ " << std::left << std::setw(15) << "Defense:"      << std::setw(width - 19) << defense      << " │\n";
-    std::cout << "│ " << std::left << std::setw(15) << "Gold:"         << std::setw(width - 19) << gold         << " │\n";
+    // Перенос довгого опису по словах
+    std::istringstream words(description);
+    std::string word, line;
+    int maxDescWidth = width - 17;
+    bool firstLine = true;
+    while (words >> word) {
+        if (line.length() + word.length() + (line.empty() ? 0 : 1) > static_cast<size_t>(maxDescWidth)) {
+            printRow(firstLine ? "Description: " : "             ", line, DIM);
+            line = word;
+            firstLine = false;
+        } else {
+            line += (line.empty() ? "" : " ") + word;
+        }
+    }
+    if (!line.empty()) {
+        printRow(firstLine ? "Description: " : "             ", line, DIM);
+    }
 
-    std::cout << "└" << std::string(width - 2, '─') << "┘\n\n";
+    std::cout << CYAN << "╟" << Repeat("─", width - 2) << "╢" << RESET << "\n";
+    PrintBoxLine(BOLD + CYAN + "ATTRIBUTES & STATS" + RESET, 18, width);
+    std::cout << CYAN << "╟" << Repeat("─", width - 2) << "╢" << RESET << "\n";
+
+    printRow("Health:      ", std::to_string(health) + " / " + std::to_string(Shealth) + " HP", GREEN);
+    printRow("Strength:    ", std::to_string(strength), RED);
+    printRow("Agility:     ", std::to_string(agility), CYAN);
+    printRow("Intelligence:", " " + std::to_string(intelligence), BLUE);
+    printRow("Defense:     ", std::to_string(defense), WHITE);
+    printRow("Gold:        ", std::to_string(gold) + " G", YELLOW);
+
+    std::cout << CYAN << "╚" << Repeat("═", width - 2) << "╝" << RESET << "\n\n";
 }
-
 
 void Character::RandomizeStats()
 {
-    race = (rand() % 5 == 0) ? "Human" : (rand() % 4 == 0) ? "Elf" : (rand() % 3 == 0) ? "Dwarf" : (rand() % 2 == 0) ? "Orc" : "Goblin";        // Random race
+    race = (rand() % 5 == 0) ? "Human" : (rand() % 4 == 0) ? "Elf" : (rand() % 3 == 0) ? "Dwarf" : (rand() % 2 == 0) ? "Orc" : "Goblin";
+
+    //=============================Professions base===============================================
+    std::string professions_h[] = {"Warrior", "Mage", "Rogue", "Peasant"};
+    std::string professions_e[] = {"Archer", "Druid", "Ranger"};
+    std::string professions_d[] = {"Blacksmith", "Miner", "Berserker"};
+    std::string professions_o[] = {"Shaman", "Warlord", "Berserker"};
+    std::string professions_g[] = {"Thief", "Assassin", "Scavenger"};
+
+    //=============================Randomize profession===========================================
+    if (race == "Human") profession = professions_h[rand() % 4];
+    else if (race == "Elf") profession = professions_e[rand() % 3];
+    else if (race == "Dwarf") profession = professions_d[rand() % 3];
+    else if (race == "Orc") profession = professions_o[rand() % 3];
+    else if (race == "Goblin") profession = professions_g[rand() % 3];
     
+    //=============================Health & description===========================================
+    if (profession == "Warrior") {
+        health = 120;
+        Shealth = health;
+        level = 1;
+        description = "A strong and resilient fighter, skilled in melee combat.";
+    }
+    else if (profession == "Mage") {
+        health = 70;
+        Shealth = health;
+        level = 1;
+        description = "A master of arcane arts, capable of casting powerful spells.";
+    }
+    else if (profession == "Rogue") {
+        health = 80;
+        Shealth = health;
+        level = 1;
+        description = "A stealthy and agile character, excelling in sneaking and critical strikes.";
+    }
+    else if (profession == "Peasant") {
+        health = 70;
+        Shealth = health;
+        level = 1;
+        description = "A simple villager with basic survival skills, but untapped potential.";
+    }
+    else if (profession == "Archer") {
+        health = 100;
+        Shealth = health;
+        level = 1;
+        description = "A skilled marksman, proficient with bows and ranged attacks.";
+    }
+    else if (profession == "Druid") {
+        health = 110;
+        Shealth = health;
+        level = 1;
+        description = "A nature-based spellcaster, able to heal allies and summon creatures.";
+    }
+    else if (profession == "Ranger") {
+        health = 100;
+        Shealth = health;
+        level = 1;
+        description = "A versatile hunter, adept at tracking and surviving in the wilderness.";
+    }
+    else if (profession == "Blacksmith") {
+        health = 120;
+        Shealth = health;
+        level = 1;
+        description = "A master craftsman, able to forge powerful weapons and armor.";
+    }
+    else if (profession == "Miner") {
+        health = 140;
+        Shealth = health;
+        level = 1;
+        description = "A hardy worker, skilled in extracting valuable resources from the earth.";
+    }
+    else if (profession == "Berserker") {
+        health = 130;
+        Shealth = health;
+        level = 1;
+        description = "A fierce warrior who thrives in the heat of battle, gaining strength as they fight.";
+    }
+    else if (profession == "Shaman") {
+        health = 120;
+        Shealth = health;
+        level = 1;
+        description = "A spiritual guide, able to commune with spirits and harness elemental powers.";
+    }
+    else if (profession == "Warlord") {
+        health = 140;
+        Shealth = health;
+        level = 1;
+        description = "A strategic leader, commanding troops and inspiring allies on the battlefield.";
+    }
+    else if (profession == "Thief") {
+        health = 80;
+        Shealth = health;
+        level = 1;
+        description = "A cunning and resourceful character, skilled in stealing and deception.";
+    }
+    else if (profession == "Assassin") {
+        health = 90;
+        Shealth = health;
+        level = 1;
+        description = "A deadly and silent killer, specializing in eliminating targets quickly and efficiently.";
+    }
+    else if (profession == "Scavenger") {
+        health = 100;
+        Shealth = health;
+        level = 1;
+        description = "A resourceful survivor, adept at finding valuable items and making the most of limited resources.";
+    }
 
-//=============================Professions base===============================================
-std::string professions_h[] = {"Warrior", "Mage", "Rogue", "Peasant"}; //For_Human
-std::string professions_e[] = { "Archer", "Druid", "Ranger"}; //For_Elf
-std::string professions_d[] = {"Blacksmith", "Miner", "Berserker"}; //For_Dwarf
-std::string professions_o[] = {"Shaman", "Warlord", "Berserker"}; //For_Orc
-std::string professions_g[] = {"Thief", "Assassin", "Scavenger"}; //For_Goblin
-
-//=============================Randomize stats based on profession=============================
-   if(race == "Human") profession = professions_h[rand() % 4];
-   else if (race == "Elf") profession = professions_e[rand() % 3];
-   else if (race == "Dwarf") profession = professions_d[rand() % 3];
-   else if (race == "Orc") profession = professions_o[rand() % 3];
-   else if (race == "Goblin") profession = professions_g[rand() % 3];
-    
-//=============================Stats randomizer================================================
-if(profession == "Warrior") {
-    health = 120;
-    Shealth = health;
-    level = 1;
-    description = "A strong and resilient fighter, skilled in melee combat.";
-}
-else if (profession == "Mage") {
-    health = 70;
-    Shealth = health;
-    level = 1;
-    description = "A master of arcane arts, capable of casting powerful spells.";
-}
-else if (profession == "Rogue") {
-    health = 80;
-    Shealth = health;
-    level = 1;
-    description = "A stealthy and agile character, excelling in sneaking and critical strikes.";
-}
-else if (profession == "Peasant") {
-    health = 70;
-    Shealth = health;
-    level = 1;
-    description = "A simple villager with basic survival skills, but untapped potential.";
-}
-else if (profession == "Archer") {
-    health = 100;
-    Shealth = health;
-    level = 1;
-    description = "A skilled marksman, proficient with bows and ranged attacks.";
-}
-else if (profession == "Druid") {
-    health = 110;
-    Shealth = health;
-    level = 1;
-    description = "A nature-based spellcaster, able to heal allies and summon creatures.";
-}
-else if (profession == "Ranger") {
-    health = 100;
-    Shealth = health;
-    level = 1;
-    description = "A versatile hunter, adept at tracking and surviving in the wilderness.";
-}
-else if (profession == "Blacksmith") {
-    health = 120;
-    Shealth = health;
-    level = 1;
-    description = "A master craftsman, able to forge powerful weapons and armor.";
-}
-else if (profession == "Miner") {
-    health = 140;
-    Shealth = health;
-    level = 1;
-    description = "A hardy worker, skilled in extracting valuable resources from the earth.";
-}
-else if (profession == "Berserker") {
-    health = 130;
-    Shealth = health;
-    level = 1;
-    description = "A fierce warrior who thrives in the heat of battle, gaining strength as they fight.";
-}
-else if (profession == "Shaman") {
-    health = 120;
-    Shealth = health;
-    level = 1;
-    description = "A spiritual guide, able to commune with spirits and harness elemental powers.";
-}
-else if (profession == "Warlord") {
-    health = 140;
-    Shealth = health;
-    level = 1;
-    description = "A strategic leader, commanding troops and inspiring allies on the battlefield.";
-}
-else if (profession == "Thief") {
-    health = 80;
-    Shealth = health;
-    level = 1;
-    description = "A cunning and resourceful character, skilled in stealing and deception.";
-}
-else if (profession == "Assassin") {
-    health = 90;
-    Shealth = health;
-    level = 1;
-    description = "A deadly and silent killer, specializing in eliminating targets quickly and efficiently.";
-}
-else if (profession == "Scavenger") {
-    health = 100;
-    Shealth = health;
-    level = 1;
-    description = "A resourceful survivor, adept at finding valuable items and making the most of limited resources.";
-}
-
-//=============================Name randomizer=================================================
-
+    //=============================Name randomizer=================================================
     std::string firstNames_h[] = {"Arin", "Bryn", "Cora", "Dain", "Eira", "Finn", "Gwen", "Hale", "Iris", "Jax"};
     std::string lastNames_h[] = {"Stormwind", "Shadowbane", "Ironfist", "Silverleaf", "Darkwood", "Brightblade", "Stoneheart", "Moonshadow", "Fireforge", "Duskwhisper"};
    
-   std::string firstNames_e[] = {"Elara", "Thalion", "Lirael", "Eldrin", "Sylvara", "Faelar", "Aeris", "Galadriel", "Riven", "Nimriel"};
-   std::string lastNames_e[] = {"Starweaver", "Moonwhisper", "Sunblade", "Duskbloom", "Silvermoon", "Shadowdancer", "Windrider", "Nightshade", "Frostfall", "Lightbringer"};
+    std::string firstNames_e[] = {"Elara", "Thalion", "Lirael", "Eldrin", "Sylvara", "Faelar", "Aeris", "Galadriel", "Riven", "Nimriel"};
+    std::string lastNames_e[] = {"Starweaver", "Moonwhisper", "Sunblade", "Duskbloom", "Silvermoon", "Shadowdancer", "Windrider", "Nightshade", "Frostfall", "Lightbringer"};
     
-   std::string firstNames_d[] = {"Thorin", "Balin", "Dwalin", "Gimli", "Oin", "Gloin", "Dori", "Nori", "Ori", "Bifur"};
-   std::string lastNames_d[] = {"Ironforge", "Stonehelm", "Goldbeard", "Hammerfall", "Deepdelve", "Anvilmar", "Bronzebeard", "Fireforge", "Stormhammer", "Frostbeard"};
-   
+    std::string firstNames_d[] = {"Thorin", "Balin", "Dwalin", "Gimli", "Oin", "Gloin", "Dori", "Nori", "Ori", "Bifur"};
+    std::string lastNames_d[] = {"Ironforge", "Stonehelm", "Goldbeard", "Hammerfall", "Deepdelve", "Anvilmar", "Bronzebeard", "Fireforge", "Stormhammer", "Frostbeard"};
 
     std::string firstNames_o[] = {"Grommash", "Garrosh", "Thrall", "Durotan", "Orgrim", "Kargathia", "Zul'jin", "Kilrogg", "Nazgrel", "Mok'Nathal"};
     std::string lastNames_o[] = {"Hellscream", "Doomhammer", "Shadowmoon", "Warsong", "Blackrock", "Frostwolf", "Bleeding Hollow", "Shattered Hand", "Burning Blade", "Skullcrusher"};
@@ -171,147 +249,133 @@ else if (profession == "Scavenger") {
     std::string firstNames_g[] = {"Grimtooth", "Snaggletooth", "Gobblesnort", "Snotgoblin", "Fizzlefink", "Muckwump", "Raggleflap", "Zogmug", "Blightfang", "Wartnose"};
     std::string lastNames_g[] = {"Rotfang", "Snotlicker", "Guttergrin", "Pusface", "Filthsnout", "Mucknose", "Raggleflap", "Zogmug", "Blightfang", "Wartnose"};
   
-    if (race == "Human") {
-        name = firstNames_h[rand() % 10] + " " + lastNames_h[rand() % 10];
-    } 
-    else if (race == "Elf") {
-        name = firstNames_e[rand() % 10] + " " + lastNames_e[rand() % 10];
-    }
-    else if (race == "Dwarf") {
-        name = firstNames_d[rand() % 10] + " " + lastNames_d[rand() % 10];
-    }
-    else if (race == "Orc") {
-        name = firstNames_o[rand() % 10] + " " + lastNames_o[rand() % 10];
-    }
-    else if (race == "Goblin") {
-        name = firstNames_g[rand() % 10] + " " + lastNames_g[rand() % 10];
-    }
-//=============================Age randomizer=================================================             
-    age = 18 + rand() % 83; // Random age between 18 and 100  
+    if (race == "Human") name = firstNames_h[rand() % 10] + " " + lastNames_h[rand() % 10];
+    else if (race == "Elf") name = firstNames_e[rand() % 10] + " " + lastNames_e[rand() % 10];
+    else if (race == "Dwarf") name = firstNames_d[rand() % 10] + " " + lastNames_d[rand() % 10];
+    else if (race == "Orc") name = firstNames_o[rand() % 10] + " " + lastNames_o[rand() % 10];
+    else if (race == "Goblin") name = firstNames_g[rand() % 10] + " " + lastNames_g[rand() % 10];
 
+    //=============================Age randomizer=================================================             
+    age = 18 + rand() % 83;
 
-
-//=============================Stats randomizer based on profession=============================
-    if(profession == "Warrior") {
-        strength = 25+ rand() % 11; // Random strength between 25 and 35
-        agility = 15 + rand() % 11; // Random agility between 15 and 25
-        intelligence = 5 + rand() % 6; // Random intelligence between 5 and 10
-        defense = 20 + rand() %11; // Random defense between 20 and 28
-        gold = 40 + rand() % 21; // Random gold between 40 and 60
+    //=============================Stats randomizer based on profession=============================
+    if (profession == "Warrior") {
+        strength = 25 + rand() % 11;
+        agility = 15 + rand() % 11;
+        intelligence = 5 + rand() % 6;
+        defense = 20 + rand() % 11;
+        gold = 40 + rand() % 21;
     }
     else if (profession == "Mage") {
-        strength = 15 + rand() % 6; // Random strength between 15 and 20
-        agility = 10 + rand() % 6; // Random agility between 10 and 15
-        intelligence =20 + rand() %11; // Random intelligence between 20 and 30
-        defense = 8 + rand() % 7; // Random defense between 8 and 15
-        gold = 25 + rand() % 21; // Random gold between 25 and 45
+        strength = 15 + rand() % 6;
+        agility = 10 + rand() % 6;
+        intelligence = 20 + rand() % 11;
+        defense = 8 + rand() % 7;
+        gold = 25 + rand() % 21;
     }
     else if (profession == "Rogue") {
-        strength = 10 + rand() % 11; // Random strength between 10 and 15
-        agility = 15 + rand() % 6; // Random agility between 15 and 20
-        intelligence = 10 + rand() % 6; // Random intelligence between 10 and 15
-        defense = 10 + rand() % 6; // Random defense between 10 and 15
-        gold = 80 + rand() % 21; // Random gold between 80 and 100
+        strength = 10 + rand() % 11;
+        agility = 15 + rand() % 6;
+        intelligence = 10 + rand() % 6;
+        defense = 10 + rand() % 6;
+        gold = 80 + rand() % 21;
     }
     else if (profession == "Peasant") {
-        strength = 5 + rand() % 6; // Random strength between 5 and 10
-        agility = 8 + rand() % 8; // Random agility between 8 and 15
-        intelligence = 8 + rand() % 8; // Random intelligence between 8 and 15
-        defense = 5 + rand() % 6; // Random defense between 5 and 10
-        gold = 20 + rand() % 11; // Random gold between 20 and 30
+        strength = 5 + rand() % 6;
+        agility = 8 + rand() % 8;
+        intelligence = 8 + rand() % 8;
+        defense = 5 + rand() % 6;
+        gold = 20 + rand() % 11;
     }
     else if (profession == "Archer") {
-        strength = 15 + rand() % 11; // Random strength between 15 and 25
-        agility = 20 + rand() % 11; // Random agility between 20 and 30
-        intelligence = 20 + rand() % 6; // Random intelligence between 20 and 25
-        defense = 10 + rand() % 6; // Random defense between 10 and 15
-        gold = 50 + rand() % 21; // Random gold between 50 and 70
+        strength = 15 + rand() % 11;
+        agility = 20 + rand() % 11;
+        intelligence = 20 + rand() % 6;
+        defense = 10 + rand() % 6;
+        gold = 50 + rand() % 21;
     }
     else if (profession == "Druid") {
-        strength = 5 + rand() % 6; // Random strength between 5 and 10
-        agility = 5 + rand() % 5; // Random agility between 5 and 10
-        intelligence = 30 + rand() %11; // Random intelligence between 30 and 40
-        defense = 12 + rand() % 4; // Random defense between 12 and 15
-        gold = 50 + rand() % 21; // Random gold between 50 and 70
+        strength = 5 + rand() % 6;
+        agility = 5 + rand() % 5;
+        intelligence = 30 + rand() % 11;
+        defense = 12 + rand() % 4;
+        gold = 50 + rand() % 21;
     }
-
     else if (profession == "Ranger") {
-        strength = rand() % 15 + 10; // Random strength between 10 and 25
-        agility = 20 + rand() % 11; // Random agility between 20 and 30
-        intelligence = 15 + rand() % 11; // Random intelligence between 15 and 25
-        defense = 15 + rand() % 11; // Random defense between 15 and 25
-        gold = 50 + rand() % 21; // Random gold between 50 and 70
+        strength = rand() % 15 + 10;
+        agility = 20 + rand() % 11;
+        intelligence = 15 + rand() % 11;
+        defense = 15 + rand() % 11;
+        gold = 50 + rand() % 21;
     }
     else if (profession == "Blacksmith") {
-        strength = 15 + rand() % 11; // Random strength between 15 and 25
-        agility = 8 + rand() % 6; // Random agility between 8 and 14
-        intelligence = 20 + rand() % 6; // Random intelligence between 20 and 25
-        defense = 10 + rand() % 11; // Random defense between 10 and 20
-        gold =50 + rand() % 21; // Random gold between 50 and 70
+        strength = 15 + rand() % 11;
+        agility = 8 + rand() % 6;
+        intelligence = 20 + rand() % 6;
+        defense = 10 + rand() % 11;
+        gold = 50 + rand() % 21;
     }
     else if (profession == "Miner") {
-        strength = 20 + rand() % 11; // Random strength between 20 and 30
-        agility = 5 + rand() % 6; // Random agility between 5 and 10
-        intelligence = 15 + rand() % 6; // Random intelligence between 10 and 15
-        defense = 15 + rand() % 11; // Random defense between 15 and 25
-        gold = 70 + rand() % 21; // Random gold between 70 and 90
+        strength = 20 + rand() % 11;
+        agility = 5 + rand() % 6;
+        intelligence = 15 + rand() % 6;
+        defense = 15 + rand() % 11;
+        gold = 70 + rand() % 21;
     }
     else if (profession == "Berserker") {
-        strength = 20 + rand() % 11; // Increased strength for Berserker
-        agility = 10 + rand() % 6; // Balanced agility
-        intelligence = 5 + rand() % 11; // Lower intelligence for Berserker
-        defense = 15 + rand() % 11; // Increased defense for Berserker
-        gold = 30 + rand() % 21; // Starting gold for Berserker
+        strength = 20 + rand() % 11;
+        agility = 10 + rand() % 6;
+        intelligence = 5 + rand() % 11;
+        defense = 15 + rand() % 11;
+        gold = 30 + rand() % 21;
     }
     else if (profession == "Shaman") {
-        strength = 10 + rand() % 6; // Random strength between 10 and 15
-        agility = 8 + rand() % 7; // Random agility between 8 and 15
-        intelligence = 25 + rand() % 6; // Random intelligence between 25 and 30
-        defense = 12 + rand() % 4; // Random defense between 12 and 15
-        gold = 50 + rand() % 21; // Random gold between 50 and 70
+        strength = 10 + rand() % 6;
+        agility = 8 + rand() % 7;
+        intelligence = 25 + rand() % 6;
+        defense = 12 + rand() % 4;
+        gold = 50 + rand() % 21;
     }
     else if (profession == "Warlord") {
-        strength = 20 + rand() % 11; // Random strength between 20 and 30
-        agility = 15 + rand() % 6; // Random agility between 15 and 20
-        intelligence = 15 + rand() % 11; // Random intelligence between 15 and 20
-        defense = 15 + rand() % 11; // Random defense between 15 and 25
-        gold = 20 + rand() % 21; // Random gold between 20 and 40
+        strength = 20 + rand() % 11;
+        agility = 15 + rand() % 6;
+        intelligence = 15 + rand() % 11;
+        defense = 15 + rand() % 11;
+        gold = 20 + rand() % 21;
     }
     else if (profession == "Thief") {
-        strength = 10+ rand() % 6; // Random strength between 10 and 15
-        agility = 15 + rand() % 11; // Random agility between 15 and 25
-        intelligence = 10 + rand() % 6; // Random intelligence between 10 and 15
-        defense = 8 + rand() % 8; // Random defense between 8 and 15
-        gold = 80 + rand() % 21; // Random gold between 80 and 100
+        strength = 10 + rand() % 6;
+        agility = 15 + rand() % 11;
+        intelligence = 10 + rand() % 6;
+        defense = 8 + rand() % 8;
+        gold = 80 + rand() % 21;
     }
     else if (profession == "Assassin") {
-        strength = 15 + rand() % 6; // Random strength between 12 and 20
-        agility = 18 + rand() % 7; // Random agility between 18 and 24
-        intelligence = 8 + rand() % 6; // Random intelligence between 8 and 13
-        defense = 15 + rand() % 6; // Random defense between 10 and 15
-        gold = 70 + rand() % 21; // Random gold between 70 and 90
-        age = 18 + rand() % 27; // Random age between 18 and 45 for Assassin
+        strength = 15 + rand() % 6;
+        agility = 18 + rand() % 7;
+        intelligence = 8 + rand() % 6;
+        defense = 15 + rand() % 6;
+        gold = 70 + rand() % 21;
+        age = 18 + rand() % 27;
     }
     else if (profession == "Scavenger") {
-        strength = 10 + rand() % 6; // Random strength between 10 and 15
-        agility = 12 + rand() % 6; // Random agility between 12 and 17
-        intelligence = 8 + rand() % 6; // Random intelligence between 8 and 13
-        defense = 10 + rand() % 6; // Random defense between 10 and 15
-        gold = 80 + rand() % 21; // Random gold between 80 and 100
+        strength = 10 + rand() % 6;
+        agility = 12 + rand() % 6;
+        intelligence = 8 + rand() % 6;
+        defense = 10 + rand() % 6;
+        gold = 80 + rand() % 21;
     }
-
-    //=============================End of randomization=============================
 }
 
 std::string GetEffectName(int type) {
     switch (type) {
-        case 0: return "Health";break;
-        case 1: return "Defense";break;
-        case 2: return "Agility";break;
-        case 3: return "Intelligence";break;
-        case 4: return "Gold";break;
-        case 5: return "Strength";break;
-        default: return "Unknown";break;
+        case 0: return "Health";
+        case 1: return "Defense";
+        case 2: return "Agility";
+        case 3: return "Intelligence";
+        case 4: return "Gold";
+        case 5: return "Strength";
+        default: return "Unknown";
     }
 }
 
@@ -323,7 +387,7 @@ void Character::EquipWeapon(Weapon* w)
     equipped_weapon = w;
     if (equipped_weapon) {
         equipped_weapon->Use(); 
-         GetTotalAttack();
+        GetTotalAttack();
         GetTotalDefense();  
     }
 }
@@ -339,12 +403,11 @@ void Character::EquipArmor(Armory* a)
         GetTotalAttack();
         GetTotalDefense();  
     }
-    
 }
 
 void Character::UnequipWeapon()
 {
- if (equipped_weapon) {
+    if (equipped_weapon) {
         equipped_weapon->Reset();
         equipped_weapon = nullptr;
     }
@@ -352,160 +415,178 @@ void Character::UnequipWeapon()
 
 void Character::UnequipArmor()
 {
- if (equipped_armor) {
+    if (equipped_armor) {
         equipped_armor->Reset();
         equipped_armor = nullptr;
     }
 }
 
-
 void Character::Usage()
 {
-    std::cout << "\n" << this->name << " is using their equipment...\n";
-    std::cout << "=== Equipped Gear ===\n";
-    if (equipped_weapon) {
-        std::cout << "Weapon: " << equipped_weapon->GetName() << std::endl;
-        equipped_weapon->ShowInfo();
-    } else {
-        std::cout << "Weapon: None\n";
-    }
-    if (equipped_armor) {
-        std::cout << "Armor: " << equipped_armor->GetName() << std::endl;
-        equipped_armor->ShowInfo();
-    } else {
-        std::cout << "Armor: None\n";
-    }
-    std::cout << "=== Total Stats ===\n";
-    std::cout << "Total Attack: " << GetTotalAttack() << std::endl;
-    std::cout << "Total Defense: " << GetTotalDefense() << std::endl;
+    const int width = 54;
+    using namespace UI;
+
+    std::cout << "\n" << MAGENTA << "┌" << Repeat("─", width - 2) << "┐" << RESET << "\n";
+    PrintBoxLine(BOLD + WHITE + name + "'s Equipment & Status" + RESET, static_cast<int>(name.length()) + 21, width, MAGENTA);
+    std::cout << MAGENTA << "├" << Repeat("─", width - 2) << "┤" << RESET << "\n";
+
+    std::string wName = equipped_weapon ? equipped_weapon->GetName() : "None";
+    std::string aName = equipped_armor  ? equipped_armor->GetName()  : "None";
+
+    PrintBoxLine(DIM + "Weapon: " + RESET + (equipped_weapon ? YELLOW + wName : DIM + wName) + RESET, 8 + static_cast<int>(wName.length()), width, MAGENTA);
+    if (equipped_weapon) equipped_weapon->ShowInfo();
+
+    PrintBoxLine(DIM + "Armor:  " + RESET + (equipped_armor ? CYAN + aName : DIM + aName) + RESET, 8 + static_cast<int>(aName.length()), width, MAGENTA);
+    if (equipped_armor) equipped_armor->ShowInfo();
+
+    std::cout << MAGENTA << "├" << Repeat("─", width - 2) << "┤" << RESET << "\n";
+    std::string atkStr = std::to_string(GetTotalAttack());
+    std::string defStr = std::to_string(GetTotalDefense());
+    PrintBoxLine(BOLD + "Total Attack:  " + RED + atkStr + RESET, 15 + static_cast<int>(atkStr.length()), width, MAGENTA);
+    PrintBoxLine(BOLD + "Total Defense: " + BLUE + defStr + RESET, 15 + static_cast<int>(defStr.length()), width, MAGENTA);
+
     if (!activeEffects.empty()) {
-        std::cout << "Active Effects:\n";
+        std::cout << MAGENTA << "├" << Repeat("─", width - 2) << "┤" << RESET << "\n";
+        PrintBoxLine(BOLD + YELLOW + "Active Effects:" + RESET, 15, width, MAGENTA);
         for (const auto& eff : activeEffects) {
-            std::cout << "- " << GetEffectName(eff.type) << (eff.isDebuff ? " (Debuff)" : " (Buff)") << ": " << eff.potency << std::endl;
+            std::string eName = GetEffectName(eff.type);
+            std::string tag = eff.isDebuff ? " [Debuff]" : " [Buff]";
+            std::string val = ": " + std::to_string(eff.potency);
+            std::string color = eff.isDebuff ? RED : GREEN;
+            PrintBoxLine(color + "• " + eName + tag + val + RESET, 2 + static_cast<int>(eName.length() + tag.length() + val.length()), width, MAGENTA);
         }
     }
-    std::cout << "=====================\n";
+
+    std::cout << MAGENTA << "└" << Repeat("─", width - 2) << "┘" << RESET << "\n\n";
 }
 
-
 void Character::Take() {
+    using namespace UI;
     if (!currentChest) {
-        std::cout << "No chest selected!\n";
+        std::cout << RED << "[!] No chest selected!" << RESET << "\n";
         return;
     }
     int itemCount = currentChest->GetItemCount();
     if (itemCount == 0) {
-        std::cout << "Chest is empty!\n";
+        std::cout << DIM << "[*] Chest is empty!" << RESET << "\n";
         return;
     }
-    std::cout << "\n=== Items in chest ===\n";
+
+    const int width = 46;
+    std::cout << "\n" << YELLOW << "╔" << Repeat("═", width - 2) << "╗\n";
+    PrintBoxLine(BOLD + YELLOW + "CHEST CONTENTS" + RESET, 14, width, YELLOW);
+    std::cout << YELLOW << "╠" << Repeat("═", width - 2) << "╣" << RESET << "\n";
     for (int i = 0; i < itemCount; ++i) {
-        std::cout << i + 1 << ". ";
+        std::cout << YELLOW << "  [" << (i + 1) << "] " << RESET;
         currentChest->GetItem(i)->ShowInfo();
     }
-    std::cout << "0. Cancel\n";
-    std::cout << "Select item to take: ";
-    int choice = 0;
-    choice = ChoiceFunction();
+    std::cout << DIM << "  [0] Cancel" << RESET << "\n";
+    std::cout << YELLOW << "╚" << Repeat("═", width - 2) << "╝" << RESET << "\n";
+
+    int choice = ChoiceFunction();
     if (choice == 0) return;
     if (choice < 1 || choice > itemCount) {
-        std::cout << "Invalid choice!\n";
+        std::cout << RED << "[!] Invalid choice!" << RESET << "\n";
         return;
     }
     Item* selectedItem = currentChest->GetItem(choice - 1);
     if (inventory) {
-        inventory->AddItem(selectedItem);  // <-- ТУТ inventory->, а не inventory.
+        inventory->AddItem(selectedItem);
         currentChest->ChestRemoveItem(choice - 1);
-        std::cout << "Successfully taken " << selectedItem->GetName() << "!\n";
+        std::cout << GREEN << "[+] Successfully taken " << selectedItem->GetName() << "!" << RESET << "\n";
     } else {
-        std::cout << "Inventory not linked to character!\n";
+        std::cout << RED << "[!] Inventory not linked to character!" << RESET << "\n";
     }
 }
 
 void Character::TakeAll() {
+    using namespace UI;
     if (!currentChest) {
-        std::cout << "No chest selected!\n";
+        std::cout << RED << "[!] No chest selected!" << RESET << "\n";
         return;
     }
     int itemCount = currentChest->GetItemCount();
     if (itemCount == 0) {
-        std::cout << "Chest is already empty!\n";
+        std::cout << DIM << "[*] Chest is already empty!" << RESET << "\n";
         return;
     }
-    std::cout << "\nTaking all items from chest...\n";
     if (!inventory) {
-        std::cout << "Inventory not linked to character!\n";
+        std::cout << RED << "[!] Inventory not linked to character!" << RESET << "\n";
         return;
     }
+
+    std::cout << "\n" << YELLOW << "📦 Looting all items from chest..." << RESET << "\n";
     for (int i = itemCount - 1; i >= 0; --i) {
         Item* item = currentChest->GetItem(i);
-        inventory->AddItem(item);  // <-- ТУТ теж inventory->
+        inventory->AddItem(item);
         currentChest->ChestRemoveItem(i);
-        std::cout << "- Taken " << item->GetName() << std::endl;
+        std::cout << GREEN << "  + " << RESET << item->GetName() << "\n";
     }
-    std::cout << "All items transferred to inventory!\n";
+    std::cout << GREEN << "[✓] All items transferred to inventory!" << RESET << "\n\n";
 }
 
 void Character::ApplyPotionEffect(int effectType, int potency) {
+    using namespace UI;
     switch (effectType) {
-        case 0: // HEALTH
+        case 0:
             health += potency;
-            std::cout << name << " restored " << potency << " HP!" << std::endl;
+            std::cout << GREEN << "[+] " << name << " restored " << potency << " HP!" << RESET << "\n";
             break;
-        case 1: // DEFENSE
+        case 1:
             defense += potency;
-            std::cout << name << " defense increased by " << potency << std::endl;
+            std::cout << BLUE << "[+] " << name << " defense increased by " << potency << RESET << "\n";
             break;
-        case 2: // AGILITY
+        case 2:
             agility += potency;
-            std::cout << name << " agility increased by " << potency << std::endl;
+            std::cout << CYAN << "[+] " << name << " agility increased by " << potency << RESET << "\n";
             break;
-        case 3: // INTELLIGENCE
+        case 3:
             intelligence += potency;
-            std::cout << name << " intelligence increased by " << potency << std::endl;
+            std::cout << MAGENTA << "[+] " << name << " intelligence increased by " << potency << RESET << "\n";
             break;
-        case 4: // GOLD
+        case 4:
             gold += potency;
-            std::cout << name << " got " << potency << " gold!" << std::endl;
-              break;
-             case 5: // STRENGTH
-        strength += potency;
-        std::cout << name << " strength increased by " << potency << std::endl;
-        break;
+            std::cout << YELLOW << "[+] " << name << " got " << potency << " gold!" << RESET << "\n";
+            break;
+        case 5:
+            strength += potency;
+            std::cout << RED << "[+] " << name << " strength increased by " << potency << RESET << "\n";
+            break;
         default:
-            std::cout << "Unknown potion effect!" << std::endl;
+            std::cout << DIM << "[!] Unknown potion effect!" << RESET << "\n";
     }
 }
 
 void Character::ApplyArtifactEffect(int effectType, int power)
 {
- switch (effectType) {
-        case 0: // HEALTH
+    using namespace UI;
+    switch (effectType) {
+        case 0:
             health += power;
-            std::cout << name << " restored " << power << " HP!" << std::endl;
+            std::cout << GREEN << "[★] " << name << " restored " << power << " HP!" << RESET << "\n";
             break;
-        case 1: // DEFENSE
+        case 1:
             defense += power;
-            std::cout << name << " defense increased by " << power << std::endl;
+            std::cout << BLUE << "[★] " << name << " defense increased by " << power << RESET << "\n";
             break;
-        case 2: // AGILITY
+        case 2:
             agility += power;
-            std::cout << name << " agility increased by " << power << std::endl;
+            std::cout << CYAN << "[★] " << name << " agility increased by " << power << RESET << "\n";
             break;
-        case 3: // INTELLIGENCE
+        case 3:
             intelligence += power;
-            std::cout << name << " intelligence increased by " << power << std::endl;
+            std::cout << MAGENTA << "[★] " << name << " intelligence increased by " << power << RESET << "\n";
             break;
-        case 4: // GOLD
+        case 4:
             gold += power;
-            std::cout << name << " got " << power << " gold!" << std::endl;
-              break;
-             case 5: // STRENGTH
-        strength += power;
-        std::cout << name << " strength increased by " << power << std::endl;
-        break;
+            std::cout << YELLOW << "[★] " << name << " got " << power << " gold!" << RESET << "\n";
+            break;
+        case 5:
+            strength += power;
+            std::cout << RED << "[★] " << name << " strength increased by " << power << RESET << "\n";
+            break;
         default:
-            std::cout << "Unknown artifact effect!" << std::endl;
+            std::cout << DIM << "[!] Unknown artifact effect!" << RESET << "\n";
     }
 }
 
@@ -515,32 +596,33 @@ int Character::GetTotalAttack() const { return strength + (equipped_weapon ? equ
 int Character::GetTotalDefense() const { return defense + (equipped_armor ? equipped_armor->GetDefense() : 0); }
 
 void Character::AddEffect(int type, int potency, bool debuff) {
+    using namespace UI;
     ActiveEffect eff;
     eff.type = type;
     eff.potency = potency;
     eff.isDebuff = debuff;
     activeEffects.push_back(eff);
-    std::cout << name << " gained effect: " << GetEffectName(type);
+    std::cout << (debuff ? RED : GREEN) << "[*] " << name << " gained effect: " << GetEffectName(type) << RESET << "\n";
 }
 
 void Character::ProcessEffects()
 {
+    using namespace UI;
     for (auto it = activeEffects.begin(); it != activeEffects.end(); )
     {
         switch (it->type)
         {
-        case 0: // HEALTH
+        case 0:
             if (it->isDebuff)
             {
                 if (health != Shealth)
                 {
                     health += it->potency;
-                    std::cout << name << " takes " << (-it->potency) << " poison damage! (HP: " << health << ")\n";
+                    std::cout << RED << "[!] " << name << " takes " << (-it->potency) << " poison damage! (HP: " << health << ")" << RESET << "\n";
                 }
                 else
-                    std::cout << name << " is at full health.\n";
+                    std::cout << DIM << name << " is at full health." << RESET << "\n";
             }
-            // Для HEALTH баффа нічого не робимо, бо зілля миттєві
             break;
         case 1: defense += it->potency; break;
         case 2: agility += it->potency; break;
@@ -552,153 +634,156 @@ void Character::ProcessEffects()
     }
 }
 
-
 char Character::GetType(AuraType type)
 {
-this->auraType = type;
-std::cout << "Aura: " << auraType << std::endl;
-return auraType;
+    this->auraType = type;
+    std::cout << UI::MAGENTA << "[✦] Aura: " << auraType << UI::RESET << "\n";
+    return auraType;
 }
 
 int Character::GetDamage(Character& hero, int damage, MyInventory& inv1, GameHard& difficultyLevel) const
 {
-damage = hero.GetTotalDefense() - damage;  
-if (damage < GetTotalDefense())
-{
-    std::cout << "You take " << damage << " damage! (HP: " << health << ")\n";
-}
-else if (damage >= GetTotalDefense())
-{
-    std::cout << "Too much damage! You take " << damage << ")\n";
-    std::cout << "You are dead! Game over!" << std::endl;
-
-    int restartGameVariable=0;
-    std::cout << "Do you want to restart the game? (1 - Yes, 2 - No): ";
-    restartGameVariable = ChoiceFunction();
-    if(restartGameVariable == 1) {
-        std::cout << "Restarting the game..." << std::endl;
-        Reseter(hero, inv1, difficultyLevel); // Exit the program to allow for a restart
-    } else {
-        std::cout << "Exiting the game. Goodbye!" << std::endl;
-        std::exit(0);
+    using namespace UI;
+    damage = hero.GetTotalDefense() - damage;  
+    if (damage < GetTotalDefense())
+    {
+        std::cout << RED << "[-] You take " << damage << " damage! (HP: " << health << ")" << RESET << "\n";
     }
-}
-  return damage;
+    else if (damage >= GetTotalDefense())
+    {
+        std::cout << "\n" << RED << "╔══════════════════════════════════════════╗\n"
+                  << "║           " << BOLD << "💀 YOU ARE DEAD! 💀" << RESET << RED << "            ║\n"
+                  << "║               GAME OVER                  ║\n"
+                  << "╚══════════════════════════════════════════╝" << RESET << "\n";
+        std::cout << YELLOW << "Do you want to restart the game? ([1] Yes, [2] No)" << RESET << "\n";
+        int restartGameVariable = ChoiceFunction();
+        if (restartGameVariable == 1) {
+            std::cout << GREEN << "[*] Restarting the game..." << RESET << "\n";
+            Reseter(hero, inv1, difficultyLevel);
+        } else {
+            std::cout << DIM << "Exiting the game. Goodbye!" << RESET << "\n";
+            std::exit(0);
+        }
+    }
+    return damage;
 }
 
 int Character::GetTotalHealth() const
 {
     return health;
 }
+
 //============================================================Actions_with_others================================================================================
 
 void Character::Attack(Character& hero, Enemy& enemy)
 {
+    using namespace UI;
     enemy.SetAttitude(-1);
 
- std::cout << "You attack the " << enemy.GetName() << "!" << std::endl;
-        {
-            int damage =  enemy.GetTotalDefense()- hero.GetTotalAttack();
-            if (damage < 0) damage = 0;
-            enemy.ApplyPotionEffect(0, -damage);
-            std::cout << enemy.GetName() << " takes " << damage << " damage! (HP: " << enemy.GetHealth() << ")\n";
-        }
+    std::cout << YELLOW << "⚔  You attack the " << enemy.GetName() << "!" << RESET << "\n";
+    int damage = enemy.GetTotalDefense() - hero.GetTotalAttack();
+    if (damage < 0) damage = 0;
+    enemy.ApplyPotionEffect(0, -damage);
+    std::cout << RED << "💥 " << enemy.GetName() << " takes " << damage << " damage! (HP: " << enemy.GetHealth() << ")" << RESET << "\n";
 }
 
 void Character::DamageSystem(Enemy& enemy)
 {
+    using namespace UI;
+    const int colW = 26;
 
-std::cout << "---------------------------------------------------------" << std::endl;
-std::cout << "|| " << name << "           ||            " << enemy.GetName() << " ||" << std::endl;
-std::cout << "|| " << "Your total attack = " << GetTotalAttack() << "  ||  " << "Enemy total defense = " << enemy.GetTotalDefense() << " ||" << std::endl;
-std::cout << "|| " << "Your total defense = " << GetTotalDefense() << "  ||  " << "Enemy total attack = " << enemy.GetTotalAttack() << " ||" << std::endl;
-std::cout << "||\t\t\t\t\t\t\t\t||" << std::endl;
-std::cout << "||"  << "Attack - 1" << std::endl;
-std::cout << "||"  << "Look in your inventory - 2" << std::endl;
-std::cout << "||"  << "Leave battle - 3" << std::endl;
-int choice = ChoiceFunction();
-switch (choice)
-{
-    case 1:
-        std::cout << "You are going to attack enemy" << std::endl;
-        Attack(*this, enemy);
-        break;
-    case 3:
-        std::cout << "You left the battle!" << std::endl;
-        break;
-    case 2:
-        if (inventory) {
-            inventory->DisplayInventory();
-        } else {
-            std::cout << "Inventory is empty or not linked." << std::endl;
-        }
-        break;
-    default:
-        std::cout << "Invalid choice" << std::endl;
-        break;
+    std::cout << "\n" << RED << "╔" << Repeat("═", colW) << "╦" << Repeat("═", colW) << "╗\n";
+    std::cout << "║ " << BOLD << GREEN << std::left << std::setw(colW - 1) << name << RESET
+              << RED << "║ " << BOLD << RED << std::left << std::setw(colW - 1) << enemy.GetName() << RESET << RED << "║\n";
+    std::cout << "╠" << Repeat("═", colW) << "╬" << Repeat("═", colW) << "╣\n";
+
+    std::string pHP  = "HP:      " + std::to_string(health);
+    std::string eHP  = "HP:      " + std::to_string(enemy.GetHealth());
+    std::string pAtk = "Attack:  " + std::to_string(GetTotalAttack());
+    std::string eAtk = "Attack:  " + std::to_string(enemy.GetTotalAttack());
+    std::string pDef = "Defense: " + std::to_string(GetTotalDefense());
+    std::string eDef = "Defense: " + std::to_string(enemy.GetTotalDefense());
+
+    std::cout << "║ " << GREEN  << std::left << std::setw(colW - 1) << pHP  << RED << "║ " << YELLOW << std::left << std::setw(colW - 1) << eHP  << RED << "║\n";
+    std::cout << "║ " << YELLOW << std::left << std::setw(colW - 1) << pAtk << RED << "║ " << YELLOW << std::left << std::setw(colW - 1) << eAtk << RED << "║\n";
+    std::cout << "║ " << CYAN   << std::left << std::setw(colW - 1) << pDef << RED << "║ " << CYAN   << std::left << std::setw(colW - 1) << eDef << RED << "║\n";
+
+    std::cout << "╠" << Repeat("═", colW) << "╩" << Repeat("═", colW) << "╣\n";
+    std::cout << "║ " << BOLD << WHITE << "[1]" << RESET << " Attack enemy"   << std::string(colW * 2 - 17, ' ') << RED << "║\n";
+    std::cout << "║ " << BOLD << WHITE << "[2]" << RESET << " Open inventory" << std::string(colW * 2 - 19, ' ') << RED << "║\n";
+    std::cout << "║ " << BOLD << WHITE << "[3]" << RESET << " Leave battle"   << std::string(colW * 2 - 17, ' ') << RED << "║\n";
+    std::cout << "╚" << Repeat("═", colW * 2 + 1) << "╝" << RESET << "\n";
+
+    int choice = ChoiceFunction();
+    switch (choice)
+    {
+        case 1:
+            Attack(*this, enemy);
+            break;
+        case 2:
+            if (inventory) {
+                inventory->DisplayInventory();
+            } else {
+                std::cout << DIM << "[!] Inventory is empty or not linked." << RESET << "\n";
+            }
+            break;
+        case 3:
+            std::cout << CYAN << "🏃 You left the battle!" << RESET << "\n";
+            break;
+        default:
+            std::cout << RED << "[!] Invalid choice." << RESET << "\n";
+            break;
+    }
 }
-
-
-}
-
-
 
 void Menu(Enemy& enemy, Character& hero, MyInventory& inv1, GameHard& difficulty, Quest& quest, Objects* object, Item* item, Object* object_enemy)
 {
-    int choice = 0;
+    using namespace UI;
+    const int width = 42;
 
-    std::cout << "\n┌──────────────────────────────────────┐\n"
-              << "│            INTERACTION               │\n"
-              << "├──────────────────────────────────────┤\n"
-              << "│  [1] Talk                            │\n"
-              << "│  [2] Attack                          │\n"
-              << "│  [3] Trade                           │\n"
-              << "│  [4] Leave                           │\n"
-              << "└──────────────────────────────────────┘\n"
-              << "Select an action: ";
+    std::cout << "\n" << YELLOW << "┌" << Repeat("─", width - 2) << "┐\n";
+    PrintBoxLine(BOLD + WHITE + "INTERACTION: " + YELLOW + enemy.GetName() + RESET, 13 + static_cast<int>(enemy.GetName().length()), width, YELLOW);
+    std::cout << YELLOW << "├" << Repeat("─", width - 2) << "┤" << RESET << "\n";
+    PrintBoxLine(CYAN  + "[1]" + RESET + " Talk",   8, width, YELLOW);
+    PrintBoxLine(RED   + "[2]" + RESET + " Attack", 10, width, YELLOW);
+    PrintBoxLine(GREEN + "[3]" + RESET + " Trade",  9, width, YELLOW);
+    PrintBoxLine(DIM   + "[4]" + RESET + " Leave",  9, width, YELLOW);
+    std::cout << YELLOW << "└" << Repeat("─", width - 2) << "┘" << RESET << "\n";
 
-    // Handle non-integer inputs gracefully to prevent infinite loops
-    if (!(std::cin >> choice)) 
-    {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "\n[!] Invalid input. Please enter a valid number.\n";
-        return;
-    }
-
+    int choice = ChoiceFunction();
     std::cout << "\n";
 
     switch (choice)
     {
         case 1:
-            std::cout << "💬 You talk to the " << enemy.GetName() << ".\n";
+            std::cout << CYAN << "💬 You talk to the " << enemy.GetName() << "." << RESET << "\n";
             hero.Talk(enemy, quest, difficulty);
             break;
         case 2:
-            std::cout << "⚔️ You attack the " << enemy.GetName() << "!\n";
+            std::cout << RED << "⚔  You attack the " << enemy.GetName() << "!" << RESET << "\n";
             hero.DamageSystem(enemy);
             break;
         case 3:
-            std::cout << "🪙 You start trading with the " << enemy.GetName() << ".\n";
+            std::cout << GREEN << "🪙 You start trading with the " << enemy.GetName() << "." << RESET << "\n";
             hero.Trade(enemy, inv1, difficulty, object, item);
             break;
         case 4:
-            std::cout << "🚪 You leave the area.\n";
+            std::cout << DIM << "🚪 You leave the area." << RESET << "\n";
             break;
         default:
-            std::cout << "❌ Invalid choice. Please select an option between 1 and 4.\n";
+            std::cout << RED << "[!] Invalid choice. Please select an option between 1 and 4." << RESET << "\n";
             break;
     }
 }
 
-
-
-
 int Character::Trade(Enemy& enemy, MyInventory& inv1, GameHard& difficulty, Objects* object, Item* item)
 {
-    if(enemy.GetAttitude() < 1)
+    using namespace UI;
+    if (enemy.GetAttitude() < 1)
     {
-        std::cout << "You have bad attitude to your opponent !!! \n You can't talk and trade " << std::endl;
+        std::cout << RED << "┌──────────────────────────────────────────────────┐\n"
+                  << "│ [!] Hostile attitude! You can't talk or trade.   │\n"
+                  << "└──────────────────────────────────────────────────┘" << RESET << "\n";
         return 0;
     }
 
@@ -707,172 +792,184 @@ int Character::Trade(Enemy& enemy, MyInventory& inv1, GameHard& difficulty, Obje
     enemy.SetInventory(&inv2);
 
     int randomNumber = rand() % 11 + 1;
-    for(int i = 0; i < randomNumber; ++i) {
+    for (int i = 0; i < randomNumber; ++i) {
         Object* object_enemy = new Object();
         object_enemy->CreateObjectConstructor();
         inv2.AddItem(object_enemy);
     }
 
-for(int i = 0; i < inv2.GetCount(); ++i) {
-    std::cout << "Item " << i + 1 << ": ";
-    inv2.GetItem(i)->ShowInfo();
-}
-std::cout << "Select an item to trade (1-" << inv2.GetCount() << ") or 0 to cancel: ";
-int choice = ChoiceFunction();
-if (choice == 0) {
-    std::cout << "Trade canceled." << std::endl;
-    return 0;
-}
-else if(choice < 0|| (choice <1 && choice != 0) || choice > inv2.GetCount()) {
-    std::cout << "Invalid choice." << std::endl;
-    return 0;
-}
-else {
-    Item* selectedItem = inv2.GetItem(choice - 1);
-std::cout << "You selected: ";
-selectedItem->ShowInfo();
-std::cout << "Do you want to trade this item? (1 - Yes, 2 - No): ";
-int tradeChoice = ChoiceFunction();
-if (tradeChoice == 1) {
-    inv1.AddItem(selectedItem);
-    inv2.DelItem(choice - 1); 
-        std::cout << "Trade successful!" << std::endl;
-    } else {
-        std::cout << "Trade canceled." << std::endl;
-    }
-}
-return 0;
-}
+    const int width = 48;
+    std::cout << "\n" << GREEN << "╔" << Repeat("═", width - 2) << "╗\n";
+    PrintBoxLine(BOLD + GREEN + enemy.GetName() + "'s MERCHANDISE" + RESET, static_cast<int>(enemy.GetName().length()) + 14, width, GREEN);
+    std::cout << GREEN << "╠" << Repeat("═", width - 2) << "╣" << RESET << "\n";
 
+    for (int i = 0; i < inv2.GetCount(); ++i) {
+        std::cout << GREEN << "  [" << (i + 1) << "] " << RESET;
+        inv2.GetItem(i)->ShowInfo();
+    }
+    std::cout << DIM << "  [0] Cancel trade" << RESET << "\n";
+    std::cout << GREEN << "╚" << Repeat("═", width - 2) << "╝" << RESET << "\n";
+
+    int choice = ChoiceFunction();
+    if (choice == 0) {
+        std::cout << DIM << "[*] Trade canceled." << RESET << "\n";
+        return 0;
+    }
+    else if (choice < 1 || choice > inv2.GetCount()) {
+        std::cout << RED << "[!] Invalid choice." << RESET << "\n";
+        return 0;
+    }
+    else {
+        Item* selectedItem = inv2.GetItem(choice - 1);
+        std::cout << YELLOW << "\nSelected item: " << RESET;
+        selectedItem->ShowInfo();
+        std::cout << CYAN << "Do you want to trade this item? ([1] Yes, [2] No)" << RESET << "\n";
+        int tradeChoice = ChoiceFunction();
+        if (tradeChoice == 1) {
+            inv1.AddItem(selectedItem);
+            inv2.DelItem(choice - 1); 
+            std::cout << GREEN << "[✓] Trade successful!" << RESET << "\n";
+        } else {
+            std::cout << DIM << "[*] Trade canceled." << RESET << "\n";
+        }
+    }
+    return 0;
+}
 
 int Character::Talk(Enemy& enemy, Quest& quest, GameHard& difficulty)
 {
-    if(enemy.GetAttitude() < 1)
+    using namespace UI;
+    if (enemy.GetAttitude() < 1)
     {
-        std::cout << "You have bad attitude to your opponent !!! \n You can't talk and trade " << std::endl;
+        std::cout << RED << "┌──────────────────────────────────────────────────┐\n"
+                  << "│ [!] Hostile attitude! You can't talk or trade.   │\n"
+                  << "└──────────────────────────────────────────────────┘" << RESET << "\n";
         return 0;
     }
-    else if(enemy.GetAttitude() >= 1)
+
+    const int width = 40;
+    std::cout << "\n" << CYAN << "┌" << Repeat("─", width - 2) << "┐\n";
+    PrintBoxLine(BOLD + WHITE + "DIALOGUE OPTIONS" + RESET, 16, width, CYAN);
+    std::cout << CYAN << "├" << Repeat("─", width - 2) << "┤" << RESET << "\n";
+    PrintBoxLine(YELLOW + "[1]" + RESET + " Take a task",     15, width, CYAN);
+    PrintBoxLine(GREEN  + "[2]" + RESET + " Talk about life", 19, width, CYAN);
+    PrintBoxLine(DIM    + "[3]" + RESET + " Leave",           9, width, CYAN);
+    std::cout << CYAN << "└" << Repeat("─", width - 2) << "┘" << RESET << "\n";
+
+    int choice = ChoiceFunction();
+    switch (choice)
     {
-        std::cout << "`Do what you want` ---->" << std::endl;
-        std::cout << "1 - Take task \n2 - Talk about life \n 3 - Leave" << std::endl;
-        int choice=ChoiceFunction();
-        switch(choice)
-        {
-            case 1:
-            quest.RandomizeQuest(difficulty);
-            quest.DisplayQuestInfo();
-            quest.RandomizeQuest(difficulty);
-            quest.DisplayQuestInfo();
-            quest.RandomizeQuest(difficulty);
-            quest.DisplayQuestInfo();
+        case 1:
+            for (int i = 0; i < 3; ++i) {
+                std::cout << YELLOW << "\n--- Task #" << (i + 1) << " ---" << RESET << "\n";
+                quest.RandomizeQuest(difficulty);
+                quest.DisplayQuestInfo();
+            }
             break;
-            case 2:
+        case 2:
             Character::Talk_About_Life(quest, difficulty);
             break;
-            case 3:
-
+        case 3:
+            std::cout << DIM << "You ended the conversation." << RESET << "\n";
             break;
-            default: std::cout << "Wrong choice !" << std::endl;
-        }
-        return 0;
+        default:
+            std::cout << RED << "[!] Wrong choice!" << RESET << "\n";
+            break;
     }
-    std::cout << "\n" << name << " says: 'Hello there! I'm ready for adventure.'\n";
-return 0;
+    return 0;
 }
-
 
 void Character::Fight(Enemy& enemy)
 {
-    std::cout << "You engage in combat with " << enemy.GetName() << "!" << std::endl;
+    using namespace UI;
+    std::cout << "\n" << RED << "⚔  You engage in combat with " << BOLD << enemy.GetName() << RESET << RED << "!" << RESET << "\n";
     while (health > 0 && enemy.GetHealth() > 0) {
         DamageSystem(enemy);
         if (enemy.GetHealth() <= 0) {
-            std::cout << "You have defeated " << enemy.GetName() << "!" << std::endl;
+            std::cout << "\n" << GREEN << "🏆 You have defeated " << enemy.GetName() << "!" << RESET << "\n";
             break;
         }
-        // Enemy's turn to attack
         int damage = GetTotalAttack() - enemy.GetTotalDefense();
         if (damage < 0) damage = 0;
         health -= damage;
-        std::cout << enemy.GetName() << " attacks you for " << damage << " damage! (HP: " << health << ")\n";
+        std::cout << RED << "💥 " << enemy.GetName() << " attacks you for " << damage << " damage! (HP: " << health << ")" << RESET << "\n";
         if (health <= 0) {
-            std::cout << "You have been defeated by " << enemy.GetName() << "! Game over!" << std::endl;
+            std::cout << RED << "\n💀 You have been defeated by " << enemy.GetName() << "! Game over!" << RESET << "\n";
             std::exit(0);
         }
     }
 }
 
-
 void Character::Talk_About_Life(Quest& quest, GameHard& difficulty)
 {
-std::cout << "I've lived a long time and seen many things." << std::endl;
-std::cout << "Life is full of challenges, but also moments of joy." << std::endl;
-std::cout << "Remember to cherish the people around you and the experiences you have." << std::endl;
-std::cout << "If you want to succeed, you must be brave and persistent." << std::endl;
-std::cout << "And always remember, the journey is just as important as the destination." << std::endl;
+    using namespace UI;
+    std::cout << "\n" << DIM << "┃ " << RESET << WHITE << "\"I've lived a long time and seen many things.\n"
+              << DIM << "┃ " << RESET << WHITE << " Life is full of challenges, but also moments of joy.\n"
+              << DIM << "┃ " << RESET << WHITE << " Remember to cherish the people around you and the experiences you have.\n"
+              << DIM << "┃ " << RESET << WHITE << " If you want to succeed, you must be brave and persistent.\n"
+              << DIM << "┃ " << RESET << WHITE << " And always remember, the journey is just as important as the destination.\"" << RESET << "\n\n";
 
-std::cout << "1-What about locals,\n 2-What about your profession,\n 3-What about your life,\n 4-Leave\n 5-Ask about the quest" << std::endl;
-int choice=ChoiceFunction<int>();
-if (choice ==1)
-{
-    std::cout << "Locals are the heart of any community. They have their own stories, traditions, and ways of life." << std::endl;
-    std::cout << "It's important to respect and understand them, as they can offer valuable insights and assistance." << std::endl;
-}
-else if (choice ==2)
-{
-    std::cout << "My profession has taught me discipline, skill, and the importance of continuous learning." << std::endl;
-    std::cout << "No matter what path you choose, dedication and passion will lead to mastery." << std::endl;
-}
-else if (choice ==3)
-{
-    std::cout << "Life is a series of choices and experiences. Embrace both the good and the bad, for they shape who you are." << std::endl;
-    std::cout << "Always strive to be better than you were yesterday." << std::endl;
-}
-else if (choice ==4)
-{
-    std::cout << "Farewell, traveler. May your journey be safe and your adventures grand." << std::endl;
-}
-else if (choice ==5)
-{
+    const int width = 42;
+    std::cout << CYAN << "┌" << Repeat("─", width - 2) << "┐\n";
+    PrintBoxLine(YELLOW + "[1]" + RESET + " What about locals",          21, width, CYAN);
+    PrintBoxLine(YELLOW + "[2]" + RESET + " What about your profession", 28, width, CYAN);
+    PrintBoxLine(YELLOW + "[3]" + RESET + " What about your life",       24, width, CYAN);
+    PrintBoxLine(DIM    + "[4]" + RESET + " Leave",                      9, width, CYAN);
+    PrintBoxLine(GREEN  + "[5]" + RESET + " Ask about the quest",        23, width, CYAN);
+    std::cout << CYAN << "└" << Repeat("─", width - 2) << "┘" << RESET << "\n";
 
-    {
-    quest.RandomizeQuest(difficulty);
-
-    std::cout << "\n========================================\n";
-    std::cout << "           AVAILABLE QUEST              \n";
-    std::cout << "========================================\n";
-    
-    quest.DisplayQuestInfo();
-    
-    std::cout << "----------------------------------------\n";
-    std::cout << "Would you like to take this quest?\n";
-    std::cout << "  [1] Yes, accept quest\n";
-    std::cout << "  [2] No, decline\n";
-    std::cout << "  [0] Exit conversation\n";
-    std::cout << "----------------------------------------\n";
-    std::cout << "Your choice: ";
-
-    int questChoice = ChoiceFunction<int>();
+    int choice = ChoiceFunction<int>();
     std::cout << "\n";
 
-    switch (questChoice) {
-        case 1:
-            std::cout << "[+] You have accepted the quest!\n";
-            quest.AddQuest(&quest);
-            break;
-        case 2:
-            std::cout << "[-] You declined the quest.\n";
-            break;
-        case 0:
-            std::cout << "[*] You chose to exit conversation.\n";
-            return;
-        default:
-            std::cout << "[!] Invalid choice.\n";
-            break;
+    if (choice == 1) {
+        std::cout << CYAN << "┃ " << RESET << "\"Locals are the heart of any community. They have their own stories, traditions, and ways of life.\n"
+                  << CYAN << "┃ " << RESET << " It's important to respect and understand them, as they can offer valuable insights and assistance.\"\n";
     }
-    
-    std::cout << "========================================\n\n";
-}
-}
+    else if (choice == 2) {
+        std::cout << CYAN << "┃ " << RESET << "\"My profession has taught me discipline, skill, and the importance of continuous learning.\n"
+                  << CYAN << "┃ " << RESET << " No matter what path you choose, dedication and passion will lead to mastery.\"\n";
+    }
+    else if (choice == 3) {
+        std::cout << CYAN << "┃ " << RESET << "\"Life is a series of choices and experiences. Embrace both the good and the bad, for they shape who you are.\n"
+                  << CYAN << "┃ " << RESET << " Always strive to be better than you were yesterday.\"\n";
+    }
+    else if (choice == 4) {
+        std::cout << DIM << "┃ \"Farewell, traveler. May your journey be safe and your adventures grand.\"" << RESET << "\n";
+    }
+    else if (choice == 5) {
+        quest.RandomizeQuest(difficulty);
+
+        std::cout << YELLOW << "╔══════════════════════════════════════════╗\n"
+                  << "║             " << BOLD << "AVAILABLE QUEST" << RESET << YELLOW << "              ║\n"
+                  << "╠══════════════════════════════════════════╣" << RESET << "\n";
+        quest.DisplayQuestInfo();
+        std::cout << YELLOW << "╟──────────────────────────────────────────╢\n"
+                  << "║ " << RESET << "Would you like to take this quest?       " << YELLOW << "║\n"
+                  << "║   " << GREEN << "[1]" << RESET << " Yes, accept quest                  " << YELLOW << "║\n"
+                  << "║   " << RED   << "[2]" << RESET << " No, decline                        " << YELLOW << "║\n"
+                  << "║   " << DIM   << "[0]" << RESET << " Exit conversation                  " << YELLOW << "║\n"
+                  << "╚══════════════════════════════════════════╝" << RESET << "\n";
+
+        int questChoice = ChoiceFunction<int>();
+        std::cout << "\n";
+
+        switch (questChoice) {
+            case 1:
+                std::cout << GREEN << "[+] You have accepted the quest!" << RESET << "\n";
+                quest.AddQuest(&quest);
+                break;
+            case 2:
+                std::cout << YELLOW << "[-] You declined the quest." << RESET << "\n";
+                break;
+            case 0:
+                std::cout << DIM << "[*] You chose to exit conversation." << RESET << "\n";
+                return;
+            default:
+                std::cout << RED << "[!] Invalid choice." << RESET << "\n";
+                break;
+        }
+    }
+    else {
+        std::cout << RED << "[!] Invalid choice." << RESET << "\n";
+    }
 }
