@@ -702,7 +702,7 @@ void SetObjectDescribtion(std::string describtion_object1) { describtion_object=
 };
 
 //==================================================================Additional_Functions================================================
-class SimpleException : public std::exception
+class SimpleExceptionOutput : public std::exception
 {
     public:
     const char* what() const noexcept override {
@@ -719,14 +719,14 @@ T ChoiceFunction() {
             std::cout << "Enter your choice: ";
             std::cin >> inputVariable1;
             if (std::cin.fail()) {
-            throw SimpleException();
+            throw SimpleExceptionOutput();
             }
-            
+
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             return inputVariable1;
 
         }
-        catch (const std::exception& BadInputVariable) {  
+        catch (const SimpleExceptionOutput& BadInputVariable) {  
             std::cerr << "Invalid input: " << BadInputVariable.what() << '\n';
             
             std::cin.clear();

@@ -36,37 +36,6 @@ namespace UI {
     }
 }
 
-//=============================Input Validation=============================
-class SimpleException : public std::exception {
-public:
-    const char* what() const noexcept override {
-        return "Put invalid input type.";
-    }
-};
-
-template <typename T = int>
-T ChoiceFunction() { 
-    T inputVariable1{};
-    while (true) {
-        try {
-            std::cout << UI::CYAN << "❯ " << UI::RESET << "Enter your choice: ";
-            std::cin >> inputVariable1;
-
-            if (std::cin.fail() || std::cin.peek() != '\n') {
-                throw SimpleException();
-            }
-
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            return inputVariable1;
-        }
-        catch (const std::exception& BadInputVariable) {  
-            std::cerr << UI::RED << "[!] Invalid input: " << BadInputVariable.what() << UI::RESET << '\n';
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        }
-    }
-}
-
 //=============================Main functions=============================
 void Character::DisplayStats() 
 {
