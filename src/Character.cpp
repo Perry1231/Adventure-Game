@@ -614,8 +614,8 @@ std::cout << "|| " << "Your total attack = " << GetTotalAttack() << "  ||  " << 
 std::cout << "|| " << "Your total defense = " << GetTotalDefense() << "  ||  " << "Enemy total attack = " << enemy.GetTotalAttack() << " ||" << std::endl;
 std::cout << "||\t\t\t\t\t\t\t\t||" << std::endl;
 std::cout << "||"  << "Attack - 1" << std::endl;
-std::cout << "||"  << "Look in your inventory" << std::endl;
-std::cout << "||"  << "Leave battle - 2" << std::endl;
+std::cout << "||"  << "Look in your inventory - 2" << std::endl;
+std::cout << "||"  << "Leave battle - 3" << std::endl;
 int choice = ChoiceFunction();
 switch (choice)
 {
@@ -623,10 +623,10 @@ switch (choice)
         std::cout << "You are going to attack enemy" << std::endl;
         Attack(*this, enemy);
         break;
-    case 2:
+    case 3:
         std::cout << "You left the battle!" << std::endl;
         break;
-    case 3:
+    case 2:
         if (inventory) {
             inventory->DisplayInventory();
         } else {

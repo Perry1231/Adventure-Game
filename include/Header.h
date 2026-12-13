@@ -714,8 +714,6 @@ class SimpleException : public std::exception
 template <typename T = int>
 T ChoiceFunction() { 
     T inputVariable1{};
-    std::cin.exceptions(std::ios::failbit | std::ios::badbit);
-
     while (true) {
         try {
             std::cout << "Enter your choice: ";
@@ -723,6 +721,10 @@ T ChoiceFunction() {
             if (std::cin.fail()) {
             throw SimpleException();
             }
+            
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            return inputVariable1;
+
         }
         catch (const std::exception& BadInputVariable) {  
             std::cerr << "Invalid input: " << BadInputVariable.what() << '\n';
