@@ -42,7 +42,6 @@ void Chest::RandomizeChest(Character& hero, Item* item)
     }
     isOpen = false;
     
-    std::cout << "Chest randomized with type: " << chestType << "\n";
 }
 
 void Chest::Open(Character* target, Chest& chest, Item* item)
@@ -60,7 +59,7 @@ void Chest::Open(Character* target, Chest& chest, Item* item)
         return;
     }
     else{
-    ShowItems(*target, *target->GetInventory(), chest);
+    ShowItems(*target, *target->GetInventory(), chest, item);
     }
 }
 
@@ -81,21 +80,14 @@ void Chest::ShowInfo() const
     std::cout << "└───────────────────────────────────────────────────┘\n";
 }
 
-void Chest::ShowItems(Character& hero, MyInventory& inv1, Chest& chest) const
+void Chest::ShowItems(Character& hero, MyInventory& inv1, Chest& chest, Item* item) const
 {
     constexpr const char* CYAN   = "\033[36m";
     constexpr const char* YELLOW = "\033[33m";
     constexpr const char* GRAY   = "\033[90m";
     constexpr const char* RED    = "\033[31m";
     constexpr const char* RESET  = "\033[0m";
-
-    
-    if (items.empty())
-    {
-        std::cout << RED << "\n[!] Chest is completely empty.\n" << RESET;
-        return;
-    }
-
+    chest.RandomizeChest(hero, item); 
     std::cout << CYAN << "\n================ CHEST ITEMS (" << items.size()
               << " items) ================\n" << RESET;
 
