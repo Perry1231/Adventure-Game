@@ -3,45 +3,55 @@
 
 void Chest::RandomizeChest(Character& hero, Item* item)
 {
+    (void)hero;
+    (void)item; // параметр більше не потрібен: предмети створюємо тут
+
+    // Прибираємо старі предмети, якщо скриню перегенеровують
+    for (Item* oldItem : items) delete oldItem;
+    items.clear();
+
     int randType = rand() % 4;
     ChestType types[] = {COMMON, RARE, EPIC, LEGENDARY};
     chestType = types[randType];
-    
-    
-    capacity = 5 + randType; // Higher rarity = more capacity
-    for(int i=0; i<capacity; i++)
-    {
+
+    capacity = 5 + randType;
+
+    for (int i = 0; i < capacity; ++i) {
         Item* newItem = nullptr;
-        
-            int randomIndex = rand() % 4;
-            if(randomIndex == 0) {
-                if (auto* weapon = dynamic_cast<Weapon*>(item)) 
-                {
-                weapon->RandomizeWeapon(); 
-                }
-            } else if(randomIndex == 1) {
-                if (auto* armor = dynamic_cast<Armory*>(item)) 
-                {
-                armor->RandomizeArmor(); 
-                }
-            } else if(randomIndex == 2) {
-                if (auto* potion = dynamic_cast<Potion*>(item)) 
-                {
-                potion->RandomizePotion(); 
-                }
-            } else if(randomIndex == 3) {
-                if (auto* artifact = dynamic_cast<Artifact*>(item)) 
-                {
-                artifact->RandomizeArtifact(); 
-                }
+
+        switch (rand() % 4) {
+            case 0: {
+                auto* weapon = new Weapon();
+                weapon->RandomizeWeapon();
+                newItem = weapon;
+                break;
             }
-        if(newItem)
-        {
+            case 1: {
+                auto* armor = new Armory();
+                armor->RandomizeArmor();
+                newItem = armor;
+                break;
+            }
+            case 2: {
+                auto* potion = new Potion();
+                potion->RandomizePotion();
+                newItem = potion;
+                break;
+            }
+            default: {
+                auto* artifact = new Artifact();
+                artifact->RandomizeArtifact();
+                newItem = artifact;
+                break;
+            }
+        }
+
+        if (newItem) {
             items.push_back(newItem);
         }
     }
+
     isOpen = false;
-    
 }
 
 void Chest::Open(Character* target, Chest& chest, Item* item)
@@ -87,7 +97,6 @@ void Chest::ShowItems(Character& hero, MyInventory& inv1, Chest& chest, Item* it
     constexpr const char* GRAY   = "\033[90m";
     constexpr const char* RED    = "\033[31m";
     constexpr const char* RESET  = "\033[0m";
-    chest.RandomizeChest(hero, item); 
     std::cout << CYAN << "\n================ CHEST ITEMS (" << items.size()
               << " items) ================\n" << RESET;
 
@@ -109,17 +118,20 @@ void Chest::ShowItems(Character& hero, MyInventory& inv1, Chest& chest, Item* it
     int choice = ChoiceFunction();
     if(choice == 1)
     {
-        std::cout << "Enter the item number you want to take: ";
-        int itemIndex = ChoiceFunction() - 1; // Convert to 0-based index
-        if (itemIndex >= 0 && itemIndex < (int)items.size())
-        {
-            std::cout << "You have taken: " << items[itemIndex]->GetName() << "\n";
-            
-            chest.TakeFromChest(hero, itemIndex, inv1);
-        }
-        else
-        {
-            std::cout << "Invalid item number!\n";
+        while(true) {
+            std::cout << "Enter the item number you want to take: ";
+            int itemIndex = ChoiceFunction() - 1; // Convert to 0-based index
+            if (itemIndex >= 0 && itemIndex < (int)items.size())
+            {
+                std::cout << "You have taken: " << items[itemIndex]->GetName() << "\n";
+                
+                chest.TakeFromChest(hero, itemIndex, inv1);
+                break; // Exit the loop after taking an item
+            }
+            else
+            {
+                std::cout << "Invalid item number! Please try again.\n";
+            }
         }
     }
     else if(choice == 2)
