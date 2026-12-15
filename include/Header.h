@@ -481,14 +481,15 @@ protected :
 
 public:
     Chest() : isOpen(false),  chestType(COMMON) , capacity(0){}
-    void RandomizeChest(Character& hero, Item* item);
-    void Open(Character* target, Chest& chest, Item* item);
+// Header.h
+    void RandomizeChest(Character& hero, Item* item = nullptr);
+    void Open(Character* target, Item* item = nullptr);
+    void ShowItems(Character& hero, MyInventory& inv1, Item* item = nullptr);
     bool IsOpen() const{ return isOpen && capacity > 0; };
     void Close();
     void ShowInfo() const;
-    void ShowItems(Character& hero, MyInventory& inv1, Chest& chest, Item* item) const;
     void TakeFromChest(Character& hero, int itemIndex, MyInventory& inv1);
-    void AppereanceForEvents(ChestType chestType, Character& hero, Chest& chest, Item* item);
+    void AppereanceForEvents(ChestType chestType, Character& hero, Item* item);
 
     
     int GetItemCount() const { return items.size(); }

@@ -313,7 +313,7 @@ void ConstrictorVines(GameContext& ctx) {
         PrintEventCard("🌿", "CONSTRICTOR VINES", "Predatory vines squeeze tight around you!");
         DamageHero(ctx.hero, 3);
     }
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.01);
 }
 
@@ -353,7 +353,7 @@ void PoacherTrapTrigger(GameContext& ctx) {
 void WillWispAttraction(GameContext& ctx) {
     PrintEventCard("👻", "WILL-O'-WISP", "Mysterious glowing lights attempt to lead you astray.", Color::MAGENTA);
     std::cout << Color::CYAN << "You follow the lights and find a hidden treasure!" << Color::RESET << std::endl;
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero , nullptr);
 
     if (ctx.hero.GetIntelligence() > 10) {
         std::cout << Color::GREEN << "Your intelligence helps you resist the lure of the lights." << Color::RESET << std::endl;
@@ -381,7 +381,7 @@ void PollenHallucinations(GameContext& ctx) {
         ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.02);
     }
 
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero , nullptr);
 }
 
 void EnemyPatrol(GameContext& ctx) {
@@ -407,7 +407,7 @@ void EnemyPatrol(GameContext& ctx) {
         DamageHero(ctx.hero, 10);
         ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.01);
     }
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero , nullptr);
 }
 
 void MonsterAmbush(GameContext& ctx) {
@@ -452,7 +452,7 @@ void FakeDistressCall(GameContext& ctx) {
         switch (event_fake_diss_call) {
             case 1:
                 std::cout << "It's only your tired imagination" << std::endl;
-                ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+                ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero , nullptr);
                 ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.01);
                 break;
             case 2:
@@ -479,21 +479,21 @@ void MoneyFind(GameContext& ctx) {
     int gold = rand() % 100 + 1;
     std::cout << Color::YELLOW << " 💰 [EVENT] " << Color::RESET << "You stumbled upon a hidden stash!\n";
     GainGold(ctx.hero, gold);
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero , nullptr);
     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.01);
 }
 
 void GoodStranger(GameContext& ctx) {
     std::cout << Color::CYAN << " 🤝 [EVENT] " << Color::RESET << "A Good Stranger shares a warm meal with you. You feel refreshed!\n";
     GainHealth(ctx.hero, 5);
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero , nullptr);
     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.01);
 }
 
 void GoodWeather(GameContext& ctx) {
     std::cout << Color::CYAN << " ☀️  [EVENT] " << Color::RESET << "Good Weather! The clear skies rejuvenate your spirit.\n";
     GainHealth(ctx.hero, 5);
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero , nullptr);
     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.03);
 }
 
@@ -501,7 +501,7 @@ void GoodRest(GameContext& ctx) {
     int health = rand() % 20 + 10;
     std::cout << Color::GREEN << " ⛺ [EVENT] " << Color::RESET << "You found a safe, cozy place to rest.\n";
     GainHealth(ctx.hero, health);
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero , nullptr);
     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.01);
 }
 
@@ -510,7 +510,7 @@ void Tavern(GameContext& ctx) {
     std::cout << "You can rest here and regain some health." << std::endl;
     std::cout << "Or you can talk to the locals and gather information about your next adventure." << std::endl;
     std::cout << "You can also play a game of chance with the tavern patrons." << std::endl;
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero , nullptr);
 
     std::cout << "What would you like to do?" << std::endl;
     std::cout << "1. Rest and regain health" << std::endl;
@@ -568,7 +568,7 @@ void Tavern(GameContext& ctx) {
             break;
     }
 
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 }
 
 void Hostel(GameContext& ctx) {
@@ -577,7 +577,7 @@ void Hostel(GameContext& ctx) {
     std::cout << Color::DARK_GRAY << "----------------------------------------\n" << Color::RESET;
     std::cout << " You step into a warm, dimly lit room. The air smells of woodsmoke and stale ale.\n";
     std::cout << " A weary innkeeper nods from behind the counter, and travelers murmur in corners.\n\n";
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 
     std::cout << Color::BOLD << " What would you like to do?\n" << Color::RESET;
     std::cout << "  " << Color::YELLOW << "1." << Color::RESET << " Rent a room to rest and recover health\n";
@@ -641,12 +641,12 @@ void Hostel(GameContext& ctx) {
             break;
     }
 
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 }
 
 void Castle(GameContext& ctx) {
     std::cout << "You enter a grand castle. The halls are adorned with tapestries and the air smells of incense." << std::endl;
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
     std::cout << "Select what you want to do: " << std::endl;
     std::cout << "1. Rest in the royal chambers" << std::endl;
     std::cout << "2. Search for hidden treasures" << std::endl;
@@ -692,19 +692,19 @@ void Castle(GameContext& ctx) {
             break;
     }
 
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 }
 
 void Dungeon(GameContext& ctx) {
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 }
 
 void Cave(GameContext& ctx) {
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 }
 
 void Forest(GameContext& ctx) {
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 }
 
 void Desert(GameContext& ctx) {
@@ -712,25 +712,25 @@ void Desert(GameContext& ctx) {
 }
 
 void Village(GameContext& ctx) {
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 }
 
 void Bastion(GameContext& ctx) {
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 }
 
 void TowerPlace(GameContext& ctx) {
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 }
 
 void SimpleHouse(GameContext& ctx) {
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
 }
 
 void GoodPlace(GameContext& ctx) {
     std::cout << "You enter a peaceful place. The atmosphere is calm and serene." << std::endl;
     std::cout << "You can rest here and regain some health." << std::endl;
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.01);
     ctx.hero.SetHealth(ctx.hero.GetHealth() + 7);
 }
@@ -792,7 +792,7 @@ void ArcheryContest(GameContext& ctx) {
                 std::cout << "You successfully hit the bullseye!" << std::endl;
                 ctx.hero.SetGold(ctx.hero.GetGold() + ctx.levelDificulty.GetDifficultyLevel() * 10);
                 ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.4);
-                ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+                ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
             } else {
                 std::cout << "You miss the bullseye. You lose 2 health." << std::endl;
                 ctx.hero.SetHealth(ctx.hero.GetHealth() - 2);
@@ -806,7 +806,7 @@ void ArcheryContest(GameContext& ctx) {
                 std::cout << "You achieve the highest score!" << std::endl;
                 ctx.hero.SetGold(ctx.hero.GetGold() + ctx.levelDificulty.GetDifficultyLevel() * 10);
                 ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.4);
-                ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+                ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
             } else {
                 std::cout << "You fail to achieve a high score. You lose 3 health." << std::endl;
                 ctx.hero.SetHealth(ctx.hero.GetHealth() - 3);
@@ -825,7 +825,7 @@ void ArcheryContest(GameContext& ctx) {
 
 void StrangeStone(GameContext& ctx) {
     std::cout << "You find a strange stone with mysterious markings." << std::endl;
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
     std::cout << "Enter your choice:\n1. Decipher the markings\n2. Leave it alone\n";
     int choice = ChoiceFunction();
 
@@ -908,7 +908,7 @@ void Wendigo_Encounter_Event(GameContext& ctx) {
 void TalkToLocals(GameContext& ctx) {
     std::cout << "You engage in conversation with the locals.\n";
     std::cout << "They share rumors of hidden treasures and dangerous creatures in the area.\n";
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
     std::cout << "You gain valuable information for your next adventure!\n";
     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.02);
 
@@ -1010,6 +1010,6 @@ void LostCity(GameContext& ctx) {
     ctx.hero.SetGold(ctx.hero.GetGold() + 100);
     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.05);
     std::cout << "You found chest!" << std::endl;
-    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, ctx.chest, nullptr);
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
     std::cout << "You decide to explore the ruins further, hoping to uncover more secrets and treasures." << std::endl;
 }
