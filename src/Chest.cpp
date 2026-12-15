@@ -124,9 +124,18 @@ void Chest::ShowItems(Character& hero, MyInventory& inv1, Item* item)
             if (itemIndex >= 0 && itemIndex < (int)items.size())
             {
                 std::cout << "You have taken: " << items[itemIndex]->GetName() << "\n";
-                
-                TakeFromChest(hero, itemIndex, inv1);
-                break; // Exit the loop after taking an item
+                while (true) {
+                    std::cout << "Do you want to take this item? (1 for Yes, 2 for No): ";
+                    int takeChoice = ChoiceFunction();
+                    if (takeChoice == 1) {
+                        TakeFromChest(hero, itemIndex, inv1);
+                        break; // Exit the inner loop after taking the item
+                    } else if (takeChoice == 2) {
+                        std::cout << "You decided not to take the item.\n";
+                        break; // Exit the inner loop without taking the item
+                    } else {
+                        std::cout << "Invalid choice! Please enter 1 or 2.\n";
+                    }
             }
             else
             {
@@ -173,7 +182,7 @@ void Chest::TakeFromChest(Character& hero, int itemIndex, MyInventory& inv1) {
 void Chest::AppereanceForEvents(ChestType chestType, Character& hero, Item* item)
 {
     int chance = rand() % 100;
-    if (chance < 20) { // 20% chance to find a chest
+    if (chance < 8) { // 8% chance to find a chest
         std::cout << "You stumble upon a mysterious chest!\n"; 
     RandomizeChest(hero, item);
 
