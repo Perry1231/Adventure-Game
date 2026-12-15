@@ -54,7 +54,7 @@ void Chest::RandomizeChest(Character& hero, Item* item)
     isOpen = false;
 }
 
-void Chest::Open(Character* target, Chest& chest, Item* item)
+void Chest::Open(Character* target, Item* item)
 {
     if (IsOpen()) {
         std::cout << "Chest is already open!\n";
@@ -69,7 +69,7 @@ void Chest::Open(Character* target, Chest& chest, Item* item)
         return;
     }
     else{
-    ShowItems(*target, *target->GetInventory(), chest, item);
+    ShowItems(*target, *target->GetInventory(), item);
     }
 }
 
@@ -90,7 +90,7 @@ void Chest::ShowInfo() const
     std::cout << "└───────────────────────────────────────────────────┘\n";
 }
 
-void Chest::ShowItems(Character& hero, MyInventory& inv1, Chest& chest, Item* item) const
+void Chest::ShowItems(Character& hero, MyInventory& inv1, Item* item)
 {
     constexpr const char* CYAN   = "\033[36m";
     constexpr const char* YELLOW = "\033[33m";
@@ -125,7 +125,7 @@ void Chest::ShowItems(Character& hero, MyInventory& inv1, Chest& chest, Item* it
             {
                 std::cout << "You have taken: " << items[itemIndex]->GetName() << "\n";
                 
-                chest.TakeFromChest(hero, itemIndex, inv1);
+                TakeFromChest(hero, itemIndex, inv1);
                 break; // Exit the loop after taking an item
             }
             else
@@ -136,12 +136,12 @@ void Chest::ShowItems(Character& hero, MyInventory& inv1, Chest& chest, Item* it
     }
     else if(choice == 2)
     {
-        chest.Close();
+        Close();
     }
     else
     {
         std::cout << "Invalid choice! Closing chest.\n";
-        chest.Close();
+        Close();
     }
 }
 
@@ -170,18 +170,18 @@ void Chest::TakeFromChest(Character& hero, int itemIndex, MyInventory& inv1) {
         ChestRemoveItem(itemIndex);
 }
 
-void Chest::AppereanceForEvents(ChestType chestType, Character& hero, Chest& chest, Item* item)
+void Chest::AppereanceForEvents(ChestType chestType, Character& hero, Item* item)
 {
     int chance = rand() % 100;
-    if (chance < 10) { // 30% chance to find a chest
+    if (chance < 20) { // 20% chance to find a chest
         std::cout << "You stumble upon a mysterious chest!\n"; 
-    chest.RandomizeChest(hero, item);
+    RandomizeChest(hero, item);
 
     std::cout << "You found a chest! You can open it to find treasures." << std::endl;
     std::cout << "Do you want to open the chest? (1 for Yes, 2 for No)" << std::endl;
     int choice = ChoiceFunction();
     if (choice == 1) {
-        chest.Open(&hero, chest, nullptr);
+        Open(&hero, item);
     } else if (choice == 2) {
         std::cout << "You continue your journey without opening the chest." << std::endl;
     }
