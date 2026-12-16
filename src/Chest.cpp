@@ -136,6 +136,7 @@ void Chest::ShowItems(Character& hero, MyInventory& inv1, Item* item)
                     } else {
                         std::cout << "Invalid choice! Please enter 1 or 2.\n";
                     }
+                }
             }
             else
             {
@@ -153,6 +154,9 @@ void Chest::ShowItems(Character& hero, MyInventory& inv1, Item* item)
         Close();
     }
 }
+
+
+
 
 
 void Chest::ChestRemoveItem(int index) {
