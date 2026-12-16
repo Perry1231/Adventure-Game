@@ -167,15 +167,53 @@ void RandomizerEvent(GameContext& ctx)
 
 // ANSI Colors for Console
 namespace Color {
-    const std::string RESET     = "\033[0m";
-    const std::string RED       = "\033[31m";
-    const std::string GREEN     = "\033[32m";
-    const std::string YELLOW    = "\033[33m";
-    const std::string BLUE      = "\033[34m";
-    const std::string MAGENTA   = "\033[35m";
-    const std::string CYAN      = "\033[36m";
-    const std::string BOLD      = "\033[1m";
-    const std::string DARK_GRAY = "\033[90m";
+    inline const std::string RESET     = "\033[0m";
+    inline const std::string RED       = "\033[31m";
+    inline const std::string GREEN     = "\033[32m";
+    inline const std::string YELLOW    = "\033[33m";
+    inline const std::string BLUE      = "\033[34m";
+    inline const std::string MAGENTA   = "\033[35m";
+    inline const std::string CYAN      = "\033[36m";
+    inline const std::string BOLD      = "\033[1m";
+    inline const std::string DARK_GRAY = "\033[90m";
+    inline const std::string WHITE     = "\033[37m";
+    inline const std::string GRAY      = "\033[90m";
+}
+
+namespace UI {
+    // Заголовок локації або події
+    inline void PrintHeader(const std::string& title) {
+        std::cout << "\n" << Color::CYAN << Color::BOLD << "=== " << title << " ===" << Color::RESET << "\n";
+    }
+
+    // Тонкий розділювач
+    inline void PrintDivider() {
+        std::cout << Color::DARK_GRAY << "----------------------------------------" << Color::RESET << "\n";
+    }
+
+    // Повідомлення про нагороду або зміну статів
+    inline void PrintReward(const std::string& text) {
+        std::cout << Color::GREEN << Color::BOLD << "  [+] " << text << Color::RESET << "\n";
+    }
+
+    // Повідомлення про помилку або попередження
+    inline void PrintWarning(const std::string& text) {
+        std::cout << Color::RED << "  [!] " << text << Color::RESET << "\n";
+    }
+
+    // Репліка персонажа з підсвіткою імені
+    inline void PrintDialogue(const std::string& speaker, const std::string& text) {
+        std::cout << Color::YELLOW << Color::BOLD << speaker << ": " << Color::RESET << "\"" << text << "\"\n";
+    }
+
+    // Атмосферний текст із затримкою (ефект друкарської машинки)
+    inline void Typewriter(const std::string& text, int delay_ms = 20) {
+        for (char c : text) {
+            std::cout << c << std::flush;
+            std::this_thread::sleep_for(std::chrono::milliseconds(delay_ms));
+        }
+        std::cout << "\n";
+    }
 }
 
 void SleepMs(int ms) {
@@ -905,57 +943,75 @@ void Wendigo_Encounter_Event(GameContext& ctx) {
     // TODO: додай логіку зустрічі з Вендіго
 }
 
+// Попереднє оголошення функцій
+void BardStory(GameContext& ctx);
+void TalkStrangers(GameContext& ctx);
+
 void TalkToLocals(GameContext& ctx) {
-    std::cout << "You engage in conversation with the locals.\n";
-    std::cout << "They share rumors of hidden treasures and dangerous creatures in the area.\n";
+    UI::PrintHeader("TOWN SQUARE: LOCALS");
+    UI::Typewriter("You engage in conversation with the locals.");
+    std::cout << "They share rumors of hidden treasures and dangerous creatures in the area.\n\n";
+
     ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
-    std::cout << "You gain valuable information for your next adventure!\n";
+
+    UI::PrintReward("Valuable information gained (+0.02 XP)");
     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.02);
 
     int choice = 0;
     while (choice != 4) {
-        std::cout << "\nWhat would you like to get to know?\n";
-        std::cout << "1. Gain some info about treasures\n";
-        std::cout << "2. What is going on here?\n";
-        std::cout << "3. Where can I find a job?\n";
-        std::cout << "4. Exit talk\n";
-        std::cout << "Choice: ";
+        UI::PrintDivider();
+        std::cout << Color::BOLD << "What would you like to ask about?" << Color::RESET << "\n"
+                  << "  " << Color::CYAN << "[1]" << Color::RESET << " Gain some info about treasures\n"
+                  << "  " << Color::CYAN << "[2]" << Color::RESET << " What is going on here?\n"
+                  << "  " << Color::CYAN << "[3]" << Color::RESET << " Where can I find a job?\n"
+                  << "  " << Color::RED  << "[4]" << Color::RESET << " Exit talk\n"
+                  << Color::BOLD << "\nChoice > " << Color::RESET;
 
         if (!(std::cin >> choice)) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Invalid input. Please enter a number.\n";
+            std::cout << Color::RED << "  [!] Invalid input. Please enter a number (1-4)." << Color::RESET << "\n";
             continue;
         }
+
+        std::cout << "\n"; // Відступ перед відповіддю
 
         switch (choice) {
             case 1:
                 if (ctx.hero.GetLevel() > 1.0) {
-                    std::cout << "The locals tell you about a hidden treasure in the nearby forest.\n";
+                    UI::PrintDialogue("Villager", "There's a hidden stash deep in the nearby forest. Take this advance.");
                     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.05);
                     ctx.hero.SetGold(ctx.hero.GetGold() + 20);
-                    std::cout << "[REWARD]: +20 Gold (Total: " << ctx.hero.GetGold() << ")\n";
+                    UI::PrintReward("+20 Gold (Total: " + std::to_string(ctx.hero.GetGold()) + ")");
+                    UI::PrintReward("+0.05 Level");
                 } else {
-                    std::cout << "The locals are hesitant to share information with you.\n";
+                    UI::PrintDialogue("Villager", "We don't know you well enough to share our secrets, stranger.");
+                    std::cout << Color::GRAY << "  (Requires Level > 1.0)" << Color::RESET << "\n";
                 }
                 break;
+
             case 2:
                 TalkStrangers(ctx);
                 ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.02);
+                UI::PrintReward("+0.02 Level");
                 break;
+
             case 3:
                 if (ctx.hero.GetLevel() > 1.0) {
-                    std::cout << "The locals suggest checking the village board for high-paying contracts.\n";
+                    UI::PrintDialogue("Local", "Check the village board — there are high-paying contracts for someone of your skill.");
                     ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.02);
+                    UI::PrintReward("+0.02 Level");
                 } else {
-                    std::cout << "The locals suggest checking the village for basic odd jobs.\n";
+                    UI::PrintDialogue("Local", "Start with basic odd jobs around the village to make a name for yourself.");
                 }
                 break;
+
             case 4:
-                std::cout << "You end the conversation with the locals.\n";
+                std::cout << Color::GRAY << "You nod farewell and end the conversation." << Color::RESET << "\n";
                 break;
+
             default:
-                std::cout << "Invalid choice. Please choose options 1 through 4.\n";
+                std::cout << Color::RED << "  [!] Invalid choice. Please select 1 through 4." << Color::RESET << "\n";
                 break;
         }
     }
@@ -963,45 +1019,68 @@ void TalkToLocals(GameContext& ctx) {
 
 void TalkStrangers(GameContext& ctx) {
     int talk_random = rand() % 6 + 1;
+    std::cout << Color::MAGENTA << "* You strike up a conversation with someone in the crowd... *" << Color::RESET << "\n";
+    
     switch (talk_random) {
         case 1:
-            std::cout << "You meet a wandering bard who shares tales of ancient heroes." << std::endl;
+            std::cout << "You meet a wandering bard who shares tales of ancient heroes.\n";
             BardStory(ctx);
             break;
         case 2:
-            std::cout << "A mysterious traveler offers you a cryptic riddle to solve." << std::endl;
+            UI::PrintDialogue("Mysterious Traveler", "Answer me this, wanderer... (A cryptic riddle echoes in your mind)");
             break;
         case 3:
-            std::cout << "You encounter a merchant who offers rare items for trade." << std::endl;
+            UI::PrintDialogue("Merchant", "Psst! Looking for rare goods? I have items you won't find in regular shops.");
             break;
         case 4:
-            std::cout << "A local farmer tells you about the best fishing spots nearby." << std::endl;
+            UI::PrintDialogue("Local Farmer", "If you ever need a quiet afternoon, the river bend east of here has the best fish.");
             break;
         case 5:
-            std::cout << "You meet a retired adventurer who shares tips for surviving in the wild." << std::endl;
+            UI::PrintDialogue("Retired Adventurer", "Always pack extra torches and watch the tree line at dusk.");
             break;
         case 6:
-            std::cout << "A wandering scholar discusses the history of the region and its legends." << std::endl;
+            UI::PrintDialogue("Wandering Scholar", "These lands hold ruins older than the kingdom itself...");
             break;
     }
 }
 
 void BardStory(GameContext& ctx) {
     int story_random = rand() % 4 + 1;
+    std::cout << Color::CYAN << "  ♪ The bard strums a lute and begins to sing: ♪" << Color::RESET << "\n  ";
+    
     switch (story_random) {
         case 1:
-            std::cout << "The bard sings of a legendary sword that can vanquish any foe." << std::endl;
+            UI::Typewriter("\"Of a legendary blade forged in starfire, able to vanquish any foe...\"", 25);
             break;
         case 2:
-            std::cout << "The bard tells a tale of an arrogant emperor and cursed dancing shoes." << std::endl;
+            UI::Typewriter("\"Of an arrogant emperor trapped forever in cursed dancing shoes...\"", 25);
             break;
         case 3:
-            std::cout << "The bard recounts a story of two travelers protecting a winter hamlet." << std::endl;
+            UI::Typewriter("\"Of two brave travelers standing guard over a snowbound winter hamlet...\"", 25);
             break;
         case 4:
-            std::cout << "The bard sings the legend of the Scorpion Sword." << std::endl;
+            UI::Typewriter("\"The ancient, whispered legend of the Scorpion Sword...\"", 25);
             break;
     }
+}
+
+void LostCity(GameContext& ctx) {
+    UI::PrintHeader("DISCOVERY: THE LOST CITY");
+    UI::Typewriter("You stumble upon the ruins of a lost city, its streets overgrown with vines and crumbling stone.");
+    UI::Typewriter("Behind a collapsed archway, you uncover a hidden chamber filled with ancient artifacts and gold!");
+    
+    std::cout << "\n";
+    ctx.hero.SetGold(ctx.hero.GetGold() + 100);
+    ctx.hero.SetLevel(ctx.hero.GetLevel() + 0.05);
+    
+    UI::PrintReward("+100 Gold (Total: " + std::to_string(ctx.hero.GetGold()) + ")");
+    UI::PrintReward("+0.05 Level");
+
+    std::cout << "\n" << Color::YELLOW << Color::BOLD << "  [!] You found an ancient chest!" << Color::RESET << "\n";
+    ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
+    
+    UI::PrintDivider();
+    std::cout << "You decide to explore the ruins further, hoping to uncover more secrets...\n";
 }
 
 void LostCity(GameContext& ctx) {

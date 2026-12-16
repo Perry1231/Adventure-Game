@@ -606,7 +606,7 @@ void Character::ProcessEffects()
 char Character::GetType(AuraType type)
 {
     this->auraType = type;
-    std::cout << UI::MAGENTA << "[✦] Aura: " << auraType << UI::RESET << "\n";
+    std::cout << Color::MAGENTA << "[✦] Aura: " << auraType << Color::RESET << "\n";
     return auraType;
 }
 
