@@ -26,7 +26,7 @@ Fix creator for Task_Generator_For_Character
 
 
 //Plot===============================================
-Add creates appearance!!!!! and other things (objects , artifacts...)
+Add  appearance for other things (objects , artifacts...)
 
 
 
@@ -43,7 +43,7 @@ Add usage of objects
 Add functions to create them as object = items
 add object rarity
 Add main function and end them
-
+Edit database (with repetition bg of keys)
 
 //Additional_Functions=============================
 Add more functions except these in code       Example : char Choice()   ->>><<<- int choice ...
