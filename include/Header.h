@@ -22,6 +22,7 @@ class GameHard;
 class Quest;
 class Objects;
 
+enum ObjectType { COMMON_OBJECT, QUEST_OBJECT, TREASURE, MISC };
 enum ChestType { COMMON = 52, RARE = 28, EPIC=15, LEGENDARY=5 };
 enum EffectType { HEALTH, DEFENSE, AGILITY, INTELLIGENCE, GOLD, STRENGTH }; 
 enum AuraType {WORST,BAD,MEDIUM,GOOD,EXCELLENT};
@@ -644,23 +645,33 @@ class Quest
 //================================================================================================================================
 class Object : public Item
 {
+    ObjectType objectType;
     Object** objects;
 protected:
 
 int price_object;
 std::string name_object;
 std::string describtion_object;
-bool isQuest;
-int count_object;
-std::string rarityType_object; 
-Character* owner_p;                          //how many
+int health_object;
+int strength_object;
+int agility_object;
+int intelligence_object;
+int defense_object;
+bool isQuest_object;                                //is quest item or not
+int count_object;                                   //how many
+Character* owner_p;                          
 
 public:
 
-Object() : price_object(0), name_object("Default name object"), describtion_object("Default describtion object"),
- isQuest("false"), count_object(0) , rarityType_object("Common") {};
-Object(int price_object1, std::string name_object1, std::string describtion_object1, bool isQuest1, int count1, std::string RarityType_object1): price_object(price_object1),
- name_object(name_object1), describtion_object(describtion_object1), isQuest(isQuest1), count_object(count1), rarityType_object(RarityType_object1) {}
+Object() : price_object(0), name_object("Default name object"), describtion_object("Default describtion object"), health_object(0),
+ strength_object(0), agility_object(0), intelligence_object(0), defense_object(0),
+ objectType(COMMON_OBJECT), isQuest_object(false), count_object(0) {};
+Object(int price_object1, std::string name_object1, std::string describtion_object1, int health_object1, 
+    int strength_object1, int agility_object1, int intelligence_object1, int defense_object1, 
+    bool isQuest1, int count1, std::string RarityType_object1): price_object(price_object1),
+ name_object(name_object1), describtion_object(describtion_object1), health_object(health_object1), 
+ strength_object(strength_object1), agility_object(agility_object1), intelligence_object(intelligence_object1),
+  defense_object(defense_object1), isQuest_object(isQuest1), count_object(count1){}
 
 
 //Main functions
@@ -668,7 +679,7 @@ Object(int price_object1, std::string name_object1, std::string describtion_obje
 int AddObject(MyInventory& inv1, Item* item);
 void CreateObjectConstructor();
 void DisplayObjectStats();
-std::string RandomizeObject(GameHard& difficulty);
+std::string RandomizeObject(GameHard& difficulty, Character& hero, Item* item);
 
 Character* GetOwner() const { return owner_p; } 
 void SetOwner(Character* c) { owner_p = c; }  

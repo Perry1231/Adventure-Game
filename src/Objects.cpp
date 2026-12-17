@@ -8,122 +8,169 @@ struct ObjectStructBasic
     std::string name_object;
     std::string describtion_object;
     int gold_object;
-    int rarityType_object;
+    int objectType; // COMMON_OBJECT, QUEST_OBJECT, TREASURE, MISC 
     int health_object;
     int strength_object;
     int agility_object;
     int intelligence_object;
     int defense_object;
+    bool isQuest_object;
     
 };
 
+
+static std::string ObjectTypeToString(int type) {
+    switch (type) {
+        case COMMON_OBJECT: return "Common"; break;
+        case QUEST_OBJECT: return "Quest"; break;
+        case TREASURE: return "Treasure"; break;
+        case MISC: return "Miscellaneous"; break;
+        default: return "Unknown"; break;
+    }
+}
+ 
 static std::map<std::string, ObjectStructBasic>& GetObjectDB() {
     static std::map<std::string, ObjectStructBasic> gtodb;        //name of get object db
     if (gtodb.empty()) {
         gtodb = 
         {
             
-            {"Amulet of Strength", {"Amulet of Strength", "A powerful amulet that enhances strength.", 50, 3, 10, 10, 10, 10}}, 
-            {"Ring of Agility", {"Ring of Agility", "A ring that increases agility.", 70, 3, 5, 5, 5, 5}}, 
-            {"Cloak of Invisibility", {"Cloak of Invisibility", "A cloak that makes the wearer invisible.", 100, 3, 0, 0, 0, 0}}, 
-            {"Boots of Speed", {"Boots of Speed", "Boots that increase movement speed.", 50, 3, 0, 0, 0, 0}}, 
-            {"Staff of Wisdom", {"Staff of Wisdom", "A staff that enhances wisdom.", 200, 3, 15, 15, 15, 15}}, 
-            {"Sword of Flames", {"Sword of Flames", "A sword that deals fire damage.", 50, 2, 20, 20, 20, 20}},
-            {"Shield of Protection", {"Shield of Protection", "A shield that provides protection.", 40, 2, 0, 0, 0, 0}}, 
-            {"Helmet of Insight", {"Helmet of Insight", "A helmet that grants insight.", 40, 3, 0, 0, 0, 0}}, 
-            {"Gloves of Dexterity", {"Gloves of Dexterity", "Gloves that enhance dexterity.", 50, 3, 0, 0, 0, 0}}, 
-            {"Belt of Vitality", {"Belt of Vitality", "A belt that boosts vitality.", 40, 3, 0, 0, 0, 0}},
+            {"Amulet of Strength", {"Amulet of Strength", "A powerful amulet that enhances strength.", 50, COMMON_OBJECT, 10, 10, 10, 10, false}}, 
+            {"Ring of Agility", {"Ring of Agility", "A ring that increases agility.", 70, COMMON_OBJECT, 5, 5, 5, 5, false}}, 
+            {"Cloak of Invisibility", {"Cloak of Invisibility", "A cloak that makes the wearer invisible.", 100, COMMON_OBJECT, 0, 0, 0, 0, false}}, 
+            {"Boots of Speed", {"Boots of Speed", "Boots that increase movement speed.", 50, COMMON_OBJECT, 0, 0, 0, 0, false}}, 
+            {"Staff of Wisdom", {"Staff of Wisdom", "A staff that enhances wisdom.", 200, COMMON_OBJECT, 15, 15, 15, 15, false}}, 
+            {"Sword of Flames", {"Sword of Flames", "A sword that deals fire damage.", 50, COMMON_OBJECT, 20, 20, 20, 20, false}},
+            {"Shield of Protection", {"Shield of Protection", "A shield that provides protection.", 40, COMMON_OBJECT, 0, 0, 0, 0, false}}, 
+            {"Helmet of Insight", {"Helmet of Insight", "A helmet that grants insight.", 40, COMMON_OBJECT, 0, 0, 0, 0, false}}, 
+            {"Gloves of Dexterity", {"Gloves of Dexterity", "Gloves that enhance dexterity.", 50, COMMON_OBJECT, 0, 0, 0, 0, false}}, 
+            {"Belt of Vitality", {"Belt of Vitality", "A belt that boosts vitality.", 40, COMMON_OBJECT, 0, 0, 0, 0, false}},
 
             //name + description + gold + rarity + health + strength + agility + intelligence + defense
-            {"Apple", {"Basic apple", "A simple apple that restores health.", 1, 1, 5, 0, 0, 0}},
-            {"Bread", {"Basic bread", "A simple bread.", 2, 1, 2, 0, 0, 0}},
-            {"Banana", {"Simple banana", "A simple banana from warm counties", 3, 1, 4, 0, 0, 0}},
-            {"Orrange", {"Simple orange", "A simple orange from warm counties", 4, 1, 6, 0, 0, 0}},
-            {"Sausage", {"Simple sausage", "A simple sausage.", 5, 1, 3, 0, 0, 0}},
-            {"Meat of deer", {"Meat of deer", "A simple meat from a deer.", 10, 1, 10, 0, 0, 0}},
-            {"Meat of boar", {"Meat of boar", "A simple meat from a boar.", 15, 1, 15, 0, 0, 0}},
+            {"Apple", {"Basic apple", "A simple apple that restores health.", 1, COMMON_OBJECT, 5, 0, 0, 0, false}},
+            {"Bread", {"Basic bread", "A simple bread.", 2, COMMON_OBJECT, 2, 0, 0, 0, false}},
+            {"Banana", {"Simple banana", "A simple banana from warm counties", 3, COMMON_OBJECT, 4, 0, 0, 0, false}},
+            {"Orrange", {"Simple orange", "A simple orange from warm counties", 4, COMMON_OBJECT, 6, 0, 0, 0, false}},
 
-            {"Magic grass", {"Magic grass", "A rare grass with magical properties.", 20, 2, 0, 0, 0, 0}},
-            {"Magic flower", {"Magic flower", "A rare flower with magical properties.", 25, 2, 0, 0, 0, 0}},
-            {"Magic stone", {"Magic stone", "A rare stone with magical properties.", 30, 2, 0, 0, 0, 0}},
-            {"Magic stick", {"Magic stick", "A rare stick with magical properties.", 35, 2, 0, 0, 0, 0}},
-            {"Rare ore", {"Rare ore", "A rare ore used for crafting.", 40, 2, 0, 0, 0, 0}},
-            {"Broken portal fragment", {"Broken portal fragment", "A fragment of a broken portal.", 45, 2, 0, 0, 0, 0}},
-            {"Festival ingredient", {"Festival ingredient", "An ingredient used in festivals.", 50, 2, 0, 0, 0, 0}},
+            {"Sausage", {"Simple sausage", "A simple sausage.", 5, COMMON_OBJECT, 3, 0, 0, 0, false}},
+            {"Meat of deer", {"Meat of deer", "A simple meat from a deer.", 10, COMMON_OBJECT, 10, 0, 0, 0, false}},
+            {"Meat of boar", {"Meat of boar", "A simple meat from a boar.", 15, COMMON_OBJECT, 15, 0, 0, 0, false}},
 
-            {"Ancient relic", {"Ancient relic", "A relic from ancient times.", 100, 3, 0, 0, 0, 0}},
-            {"Enchanted amulet", {"Enchanted amulet", "An amulet with enchantments.", 150, 3, 0, 0, 0, 0}},
-            {"Mystic orb", {"Mystic orb", "An orb with mystical powers.", 200, 3, 0, 0, 0, 0}},
-            {"Legendary sword", {"Legendary sword", "A sword of legendary status.", 250, 3, 0, 0, 0, 0}},
-            {"Dragon scale", {"Dragon scale", "A scale from a dragon.", 300, 3, 0, 0, 0, 0}},
-            {"Phoenix feather", {"Phoenix feather", "A feather from a phoenix.", 350, 3, 0, 0, 0, 0}},
-            {"Celestial crystal", {"Celestial crystal", "A crystal with celestial energy.", 400, 3, 0, 0, 0, 0}},
+            {"Magic grass", {"Magic grass", "A rare grass with magical properties.", 20, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Magic flower", {"Magic flower", "A rare flower with magical properties.", 25, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Magic stone", {"Magic stone", "A rare stone with magical properties.", 30, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Magic stick", {"Magic stick", "A rare stick with magical properties.", 35, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Rare ore", {"Rare ore", "A rare ore used for crafting.", 40, COMMON_OBJECT, 0, 0,
+            {"Broken portal fragment", {"Broken portal fragment", "A fragment of a broken portal.", 45,
 
-            {"Ancient tome", {"Ancient tome", "A tome containing ancient knowledge.", 500, 4, 0, 0, 0, 0}},
-            {"Mythical artifact", {"Mythical artifact", "An artifact of mythical origin.", 600, 4, 0, 0, 0, 0}},
-            {"Divine relic", {"Divine relic", "A relic with divine power.", 700, 4, 0, 0, 0, 0}},
-            {"Legendary crown", {"Legendary crown", "A crown of legendary kings.", 800, 4, 0, 0, 0, 0}},
-            {"Ethereal essence", {"Ethereal essence", "An essence from the ethereal plane.", 900, 4, 0, 0, 0, 0}},
-            {"Celestial blade", {"Celestial blade", "A blade forged in celestial fires.", 1000, 4, 0, 0, 0, 0}},
-            {"Time-worn relic", {"Time-worn relic", "A relic that has withstood the test of time.", 1100, 4, 0, 0, 0, 0}},
-            {"Alchemist's supplies", {"Alchemist's supplies", "A set of tools for alchemical experiments.", 1200, 4, 0, 0, 0, 0}},
-            {"Enchanted gemstone", {"Enchanted gemstone", "A gemstone imbued with magical properties.", 1300, 4, 0, 0, 0, 0}},
-            {"Runic tablet", {"Runic tablet", "A tablet inscribed with ancient runes.", 1400, 4, 0, 0, 0, 0}},
-            {"Mystical amulet", {"Mystical amulet", "An amulet that channels mystical energies.", 1500, 4, 0, 0, 0, 0}},
-            {"Ancient artifact", {"Ancient artifact", "An artifact from a long-lost civilization.", 1600, 4, 0, 0, 0, 0}},
-            {"Legendary relic", {"Legendary relic", "A relic of legendary significance.", 1700, 4, 0, 0, 0, 0}},
-            {"Divine talisman", {"Divine talisman", "A talisman blessed by the divine.", 1800, 4, 0, 0, 0, 0}},
-            {"Celestial orb", {"Celestial orb", "An orb that holds celestial power.", 1900, 4, 0, 0, 0, 0}},
-            {"Mythical crown", {"Mythical crown", "A crown worn by mythical rulers.", 2000, 4, 0, 0, 0, 0}},
-            {"Ancient scroll", {"Ancient scroll", "A scroll containing ancient wisdom.", 2100, 4, 0, 0, 0, 0}},
-            {"Enchanted staff", {"Enchanted staff", "A staff imbued with magical energy.", 2200, 4, 0, 0, 0, 0}},
-            {"Legendary amulet", {"Legendary amulet", "An amulet of legendary power.", 2300, 4, 0, 0, 0, 0}},
-            {"Divine relic", {"Divine relic", "A relic blessed by the divine.", 2400, 4, 0, 0, 0, 0}},
-            {"Celestial crown", {"Celestial crown", "A crown that channels celestial energy.", 2500, 4, 0, 0, 0, 0}},
-            {"Mythical blade", {"Mythical blade", "A blade of mythical origin.", 2600, 4, 0, 0, 0, 0}},
-            {"Ancient artifact", {"Ancient artifact", "An artifact from an ancient civilization.", 2700, 4, 0, 0, 0, 0}},
-            {"Legendary talisman", {"Legendary talisman", "A talisman of legendary significance.", 2800, 4, 0, 0, 0, 0}},
-            {"Divine orb", {"Divine orb", "An orb blessed by the divine.", 2900, 4, 0, 0, 0, 0}},
-            {"Celestial amulet", {"Celestial amulet", "An amulet that channels celestial power.", 3000, 4, 0, 0, 0, 0}},
-            {"Mythical relic", {"Mythical relic", "A relic of mythical origin.", 3100, 4, 0, 0, 0, 0}},
-            {"Ancient crown", {"Ancient crown", "A crown from an ancient civilization.", 3200, 4, 0, 0, 0, 0}},
-            {"Legendary scroll", {"Legendary scroll", "A scroll of legendary knowledge.", 3300, 4, 0, 0, 0, 0}},
-            {"Divine staff", {"Divine staff", "A staff blessed by the divine.", 3400, 4, 0, 0, 0, 0}},
-            {"Celestial talisman", {"Celestial talisman", "A talisman that channels celestial energy.", 3500, 4, 0, 0, 0, 0}},
-            {"Mythical orb", {"Mythical orb", "An orb of mythical power.", 3600, 4, 0, 0, 0, 0}},
-            {"Ancient amulet", {"Ancient amulet", "An amulet from an ancient civilization.", 3700, 4, 0, 0, 0, 0}},
-            {"Legendary blade", {"Legendary blade", "A blade of legendary craftsmanship.", 3800, 4, 0, 0, 0, 0}},
-            {"Divine crown", {"Divine crown", "A crown blessed by the divine.", 3900, 4, 0, 0, 0, 0}},
-            {"Celestial scroll", {"Celestial scroll", "A scroll that channels celestial knowledge.", 4000, 4, 0, 0, 0, 0}}
+            {"Festival ingredient", {"Festival ingredient", "An ingredient used in festivals.", 50, "Common", 0, 0, 0, 0, false}},
+
+            {"Ancient relic", {"Ancient relic", "A relic from ancient times.", 100, "Common", 0, 0, 0, 0, false}},
+            {"Enchanted amulet", {"Enchanted amulet", "An amulet with enchantments.", 150, "Common", 0, 0, 0, 0, false}},
+            {"Mystic orb", {"Mystic orb", "An orb with mystical powers.", 200, "Common", 0, 0, 0, 0, false}},
+            {"Legendary sword", {"Legendary sword", "A sword of legendary status.", 250, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Dragon scale", {"Dragon scale", "A scale from a dragon.", 300, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Phoenix feather", {"Phoenix feather", "A feather from a phoenix.", 350, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Celestial crystal", {"Celestial crystal", "A crystal with celestial energy.", 400, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Mythical artifact", {"Mythical artifact", "An artifact of mythical origin.", 600, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Divine relic", {"Divine relic", "A relic with divine power.", 700, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Legendary crown", {"Legendary crown", "A crown of legendary kings.", 800, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Ethereal essence", {"Ethereal essence", "An essence from the ethereal plane.", 900, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Celestial blade", {"Celestial blade", "A blade forged in celestial fires.", 1000, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Mythical talisman", {"Mythical talisman", "A talisman of mythical significance.", 1100, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Ancient tome", {"Ancient tome", "A tome containing ancient knowledge.", 1200, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Legendary staff", {"Legendary staff", "A staff of legendary power.", 1300, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Divine amulet", {"Divine amulet", "An amulet blessed by the divine.", 1400, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Celestial crown", {"Celestial crown", "A crown that channels celestial energy.", 1500, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Time-worn relic", {"Time-worn relic", "A relic that has withstood the test of time.", 1500, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Ancient relic shard", {"Ancient relic shard", "A shard from an ancient relic.", 1600, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Legendary talisman", {"Legendary talisman", "A talisman of legendary significance.", 1700, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Divine orb", {"Divine orb", "An orb blessed by the divine.", 1800, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Celestial amulet", {"Celestial amulet", "An amulet that channels celestial power.", 1900, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Mythical relic", {"Mythical relic", "A relic of mythical origin.", 2000, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Ancient crown", {"Ancient crown", "A crown from an ancient civilization.", 2100, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Ancient amulet", {"Ancient amulet", "An amulet from an ancient civilization.", 2600, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Legendary scroll", {"Legendary scroll", "A scroll of legendary knowledge.", 2200, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Divine staff", {"Divine staff", "A staff blessed by the divine.", 2300, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Celestial talisman", {"Celestial talisman", "A talisman that channels celestial energy.", 2400, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Mythical orb", {"Mythical orb", "An orb of mythical power.", 2500, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Ancient amulet", {"Ancient amulet", "An amulet from an ancient civilization.", 2600, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Legendary blade", {"Legendary blade", "A blade of legendary craftsmanship.", 2700, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Divine crown", {"Divine crown", "A crown blessed by the divine.", 2800, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Celestial scroll", {"Celestial scroll", "A scroll that channels celestial knowledge.", 2900, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Ancient tome", {"Ancient tome", "A tome containing ancient knowledge.", 3100, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Legendary amulet", {"Legendary amulet", "An amulet of legendary power.", 3200, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Divine relic", {"Divine relic", "A relic blessed by the divine.", 3300, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Celestial orb", {"Celestial orb", "An orb that holds celestial power.", 1900, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Mythical crown", {"Mythical crown", "A crown worn by mythical rulers.", 2000, COMMON_OBJECT, 0, 0, 0, 0, false}},
+            {"Ancient scroll", {"Ancient scroll", "A scroll containing ancient wisdom.", 2100, COMMON_OBJECT, 0, 0, 0, 0, false}},
+
+            {"Enchanted staff", {"Enchanted staff", "A staff imbued with magical energy.", 2200, 4, 0, 0, 0, 0, false}},
+            {"Legendary amulet", {"Legendary amulet", "An amulet of legendary power.", 2300, 4, 0, 0, 0, 0, false}},
+            {"Divine relic", {"Divine relic", "A relic blessed by the divine.", 2400, 4, 0, 0, 0, 0, false}},
+            {"Celestial crown", {"Celestial crown", "A crown that channels celestial energy.", 2500, 4, 0, 0, 0, 0, false}},
+            {"Mythical blade", {"Mythical blade", "A blade of mythical origin.", 2600, 4, 0, 0, 0, 0, false}},
+            {"Ancient artifact", {"Ancient artifact", "An artifact from an ancient civilization.", 2700, 4, 0, 0, 0, 0, false}},
+            {"Legendary talisman", {"Legendary talisman", "A talisman of legendary significance.", 2800, 4, 0, 0, 0, 0, false}},
+            {"Divine orb", {"Divine orb", "An orb blessed by the divine.", 2900, 4, 0, 0, 0, 0, false}},
+            {"Celestial amulet", {"Celestial amulet", "An amulet that channels celestial power.", 3000, 4, 0, 0, 0, 0, false}},
+            {"Mythical relic", {"Mythical relic", "A relic of mythical origin.", 3100, 4, 0, 0, 0, 0, false}},
+            {"Ancient crown", {"Ancient crown", "A crown from an ancient civilization.", 3200, "Common", 0, 0, 0, 0, false}},
+            {"Legendary scroll", {"Legendary scroll", "A scroll of legendary knowledge.", 3300, "Legendary", 0, 0, 0, 0, false}},
+            {"Divine staff", {"Divine staff", "A staff blessed by the divine.", 3400, "Divine", 0, 0, 0, 0, false}},
+            {"Celestial talisman", {"Celestial talisman", "A talisman that channels celestial energy.", 3500, "Celestial", 0, 0, 0, 0, false}},
+            {"Mythical orb", {"Mythical orb", "An orb of mythical power.", 3600, "Mythical", 0, 0, 0, 0, false}},
+            {"Ancient amulet", {"Ancient amulet", "An amulet from an ancient civilization.", 3700, "Ancient", 0, 0, 0, 0, false}},
+            {"Legendary blade", {"Legendary blade", "A blade of legendary craftsmanship.", 3800, "Legendary", 0, 0, 0, 0, false}},
+            {"Divine crown", {"Divine crown", "A crown blessed by the divine.", 3900, "Divine", 0, 0, 0, 0, false}},
+            {"Celestial scroll", {"Celestial scroll", "A scroll that channels celestial knowledge.", 4000, "Celestial", 0, 0, 0, 0, false}}
         };
     }
      return gtodb;
 }
 
-std::string Object::RandomizeObject(GameHard& difficulty) 
+std::string Object::RandomizeObject(GameHard& difficulty, Character& hero, Item* item) 
 {
-
+    (void)hero;
+    (void)item;
     auto& gtodb = GetObjectDB();
 
-    std::string task_ob_ch[] = {   //List of tasks
-       "Collect Magic Sticks" , "Collect Magic Stones", "ColLect Magic Items", "ColLect Magic Grass", "Collect Magic Flowers",
-        "Collect Rare Ores", "Collect Broken Portal Fragments", "Collect Festival Ingredients"
-    };
+    std::string task_ob_ch[] = {   //List of obkects
+       "Amulet of Strength", "Ring of Agility", "Cloak of Invisibility", "Boots of Speed", "Staff of Wisdom",
+        "Sword of Flames", "Shield of Protection", "Helmet of Insight", "Gloves of Dexterity", "Belt of Vitality",
+        "Apple", "Bread", "Banana", "Orrange", "Sausage", "Meat of deer", "Meat of boar",
+        "Magic grass", "Magic flower", "Magic stone", "Magic stick", "Rare ore", 
+        "Broken portal fragment", "Festival ingredient",
+        "Ancient relic", "Enchanted amulet", "Mystic orb", "Legendary sword",
+        "Dragon scale", "Phoenix feather", "Celestial crystal",
+        "Ancient tome", "Mythical artifact", "Divine relic", "Legendary crown",
+        "Ethereal essence", "Celestial blade", "Time-worn relic", "Alchemist's supplies", "Enchanted gemstone", "Runic tablet", "Mystical amulet",
+        "Ancient artifact", "Legendary relic", "Divine talisman", "Celestial orb", "Mythical crown", "Ancient scroll", "Enchanted staff", "Legendary amulet", "Divine relic",
+        "Celestial crown", "Mythical blade", "Ancient artifact", "Legendary talisman", "Divine orb", "Celestial amulet", "Mythical relic", "Ancient crown", "Legendary scroll", "Divine staff", "Celestial talisman", "Mythical orb",
+        "Ancient amulet", "Legendary blade", "Divine crown", "Celestial scroll", "Mythical relic", "Ancient crown", "Legendary scroll", "Divine staff", "Celestial talisman", "Mythical orb", "Ancient amulet", "Legendary blade", "Divine crown", "Celestial scroll", 
+        "Mythical relic", "Ancient crown", "Legendary scroll", "Divine staff", "Celestial talisman",    
+        "Mythical orb", "Ancient amulet", "Legendary blade", "Divine crown", "Celestial scroll ",
+         "Mythical relic", "Ancient crown", "Legendary scroll", "Divine staff", "Celestial talisman", 
+         "Mythical orb", "Ancient amulet", "Legendary blade", "Divine crown", "Celestial scroll  "
+        };
 
-    std::string chosen_name_t;
-    name_object = task_ob_ch[rand() % std::size(task_ob_ch)];    
-    
-    auto it = gtodb.find(chosen_name_t);
-    if (it != gtodb.end()) {
-        price_object = it->second.gold_object;                     
-        
-  
-        price_object = price_object / difficulty.GetDifficultyLevel();
+        this -> name_object = task_ob_ch[rand() % (sizeof(task_ob_ch) / sizeof(task_ob_ch[0]))];
+        auto it = gtodb.find(name_object);
+        if (it != gtodb.end()) {
+        name_object = it->second.name_object;  
+        describtion_object = it->second.describtion_object; 
+        price_object = it->second.gold_object;
+        objectType = static_cast<ObjectType>(it->second.objectType);
+        health_object = it->second.health_object;
+        strength_object = it->second.strength_object;
+        agility_object = it->second.agility_object;
+        intelligence_object = it->second.intelligence_object;
+        defense_object = it->second.defense_object;
+        isQuest_object = it->second.isQuest_object;
     }
-
-    chosen_name_t = name_object;
-    return chosen_name_t;
+return name_object;
 }
+
 
 
 
@@ -133,8 +180,6 @@ void Object::CreateObjectConstructor()
 }
 
 
-
-
 void Object::DisplayObjectStats()
 {
 std::cout << "\n┌───────────────────────────────────────────────────┐\n";
@@ -142,7 +187,7 @@ std::cout << "\n┌────────────────────�
     std::cout << "├───────────────────────────────────────────────────┤\n";
     std::cout << "│  Object : " << name_object << "\n";
     std::cout << "│  Description: " << describtion_object << "\n";
-    std::cout << "│  Rarity   : " << rarityType_object << "\n";
+    std::cout << "│  Type     : " << ObjectTypeToString(objectType) << "\n";
     std::cout << "│  Value    : " << price_object << " gold\n";
     std::cout << "└───────────────────────────────────────────────────┘\n\n";
 }
@@ -155,7 +200,7 @@ void Object::ShowInfo() const {
     std::cout << "├───────────────────────────────────────────────────┤\n";
     std::cout << "│  Artifact : " << name_object << "\n";
     std::cout << "│  Description: " << describtion_object << "\n";
-    std::cout << "│  Type     : " << GetType() << "\n";
+    std::cout << "│  Type     : " << ObjectTypeToString(objectType) << "\n";
     std::cout << "│  Value    : " << price_object << " gold\n";
     std::cout << "└───────────────────────────────────────────────────┘\n\n";
 }
