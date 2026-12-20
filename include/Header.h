@@ -658,7 +658,7 @@ int agility_object;
 int intelligence_object;
 int defense_object;
 bool isQuest_object;                                //is quest item or not
-int count_object;                                   //how many
+int count_object;                                   //how many                              //Rarity of object
 Character* owner_p;                          
 
 public:
