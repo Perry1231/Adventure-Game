@@ -606,31 +606,32 @@ void Character::ProcessEffects()
 char Character::GetType(AuraType type)
 {
     this->auraType = type;
-    std::cout << Color::MAGENTA << "[✦] Aura: " << auraType << Color::RESET << "\n";
+    std::cout << UI::MAGENTA << "[✦] Aura: " << auraType << UI::RESET << "\n";
     return auraType;
 }
 
 int Character::GetDamage(Character& hero, int damage, MyInventory& inv1, GameHard& difficultyLevel) const
 {
     using namespace UI;
-    damage = hero.GetTotalDefense() - damage;  
-    if (damage < GetTotalDefense())
+    int finalDamage = damage - GetTotalDefense();
+    if (finalDamage < 0)
     {
-        std::cout << RED << "[-] You take " << damage << " damage! (HP: " << health << ")" << RESET << "\n";
+        
+        std::cout << UI::RED << "[-] You take " << damage << " damage! (HP: " << health << ")" << UI::RESET << "\n";
     }
-    else if (damage >= GetTotalDefense())
+    if (health <= 0)
     {
-        std::cout << "\n" << RED << "╔══════════════════════════════════════════╗\n"
-                  << "║           " << BOLD << "💀 YOU ARE DEAD! 💀" << RESET << RED << "            ║\n"
+        std::cout << "\n" << UI::RED << "╔══════════════════════════════════════════╗\n"
+                  << "║           " << UI::BOLD << "💀 YOU ARE DEAD! 💀" << UI::RESET << UI::RED << "            ║\n"
                   << "║               GAME OVER                  ║\n"
-                  << "╚══════════════════════════════════════════╝" << RESET << "\n";
-        std::cout << YELLOW << "Do you want to restart the game? ([1] Yes, [2] No)" << RESET << "\n";
+                  << "╚══════════════════════════════════════════╝" << UI::RESET << "\n";
+        std::cout << UI::YELLOW << "Do you want to restart the game? ([1] Yes, [2] No)" << UI::RESET << "\n";
         int restartGameVariable = ChoiceFunction();
         if (restartGameVariable == 1) {
-            std::cout << GREEN << "[*] Restarting the game..." << RESET << "\n";
+            std::cout << UI::GREEN << "[*] Restarting the game..." << UI::RESET << "\n";
             Reseter(hero, inv1, difficultyLevel);
         } else {
-            std::cout << DIM << "Exiting the game. Goodbye!" << RESET << "\n";
+            std::cout << UI::DIM << "Exiting the game. Goodbye!" << UI::RESET << "\n";
             std::exit(0);
         }
     }
@@ -649,11 +650,11 @@ void Character::Attack(Character& hero, Enemy& enemy)
     using namespace UI;
     enemy.SetAttitude(-1);
 
-    std::cout << YELLOW << "⚔  You attack the " << enemy.GetName() << "!" << RESET << "\n";
-    int damage = enemy.GetTotalDefense() - hero.GetTotalAttack();
+    std::cout << UI::YELLOW << "⚔  You attack the " << enemy.GetName() << "!" << UI::RESET << "\n";
+    int damage = hero.GetTotalAttack() - enemy.GetTotalDefense();
     if (damage < 0) damage = 0;
     enemy.ApplyPotionEffect(0, -damage);
-    std::cout << RED << "💥 " << enemy.GetName() << " takes " << damage << " damage! (HP: " << enemy.GetHealth() << ")" << RESET << "\n";
+    std::cout << UI::RED << "💥 " << enemy.GetName() << " takes " << damage << " damage! (HP: " << enemy.GetHealth() << ")" << UI::RESET << "\n";
 }
 
 void Character::DamageSystem(Enemy& enemy)
@@ -661,10 +662,10 @@ void Character::DamageSystem(Enemy& enemy)
     using namespace UI;
     const int colW = 26;
 
-    std::cout << "\n" << RED << "╔" << Repeat("═", colW) << "╦" << Repeat("═", colW) << "╗\n";
-    std::cout << "║ " << BOLD << GREEN << std::left << std::setw(colW - 1) << name << RESET
-              << RED << "║ " << BOLD << RED << std::left << std::setw(colW - 1) << enemy.GetName() << RESET << RED << "║\n";
-    std::cout << "╠" << Repeat("═", colW) << "╬" << Repeat("═", colW) << "╣\n";
+    std::cout << "\n" << UI::RED << "╔" << UI::Repeat("═", colW) << "╦" << UI::Repeat("═", colW) << "╗\n";
+    std::cout << "║ " << UI::BOLD << UI::GREEN << std::left << std::setw(colW - 1) << name << UI::RESET
+              << UI::RED << "║ " << UI::BOLD << UI::RED << std::left << std::setw(colW - 1) << enemy.GetName() << UI::RESET << UI::RED << "║\n";
+    std::cout << "╠" << UI::Repeat("═", colW) << "╬" << UI::Repeat("═", colW) << "╣\n";
 
     std::string pHP  = "HP:      " + std::to_string(health);
     std::string eHP  = "HP:      " + std::to_string(enemy.GetHealth());
@@ -858,7 +859,7 @@ void Character::Fight(Enemy& enemy)
             std::cout << "\n" << GREEN << "🏆 You have defeated " << enemy.GetName() << "!" << RESET << "\n";
             break;
         }
-        int damage = GetTotalAttack() - enemy.GetTotalDefense();
+        int damage = enemy.GetTotalAttack() - GetTotalDefense();
         if (damage < 0) damage = 0;
         health -= damage;
         std::cout << RED << "💥 " << enemy.GetName() << " attacks you for " << damage << " damage! (HP: " << health << ")" << RESET << "\n";
