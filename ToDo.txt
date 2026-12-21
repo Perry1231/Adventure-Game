@@ -1,0 +1,52 @@
+Charcter.cpp=========================================
+Implement Character::Talk(Enemy& enemy)
+Implement Character::Trade(Enemy& enemy)
+Implement Character::Attack(Enemy& enemy)    +-
+Implement Character::Menu(function)
+Perfect Character::DmageSystem(function)     +-
+
+//Buggs
+Fix gamestart                   ~~~!!!!!!!!~~~
+
+
+//check all functions (actions)
+Add level uprade to all functions
+Add strenght uprade to all functions
+Add inteligence uprade to all functions
+
+
+Events.cpp============================================
+Implement Events.cpp +-
+Impelents events in events (like fishing chakenge in talk or other)
+Tavern in Events.cpp
+Events.cpp and functions
+Add more events
+Use all parametrs to launch game
+
+
+Loader.cpp===========================================
+Add game dificult load + in Header
+Implement Loader.cpp (read from files that had been created from saver) +- Only wothout accurate weapon , armor stats
+
+
+
+AdditionalGames.cpp===================================
+Add functional for games 
+Multiply for HowToPlayFunction()
+CardDraw() write
+
+
+Armory.cpp============================================
+RandomizeArmorSpecial() not ended
+
+
+Future==================================================
+Optimize process
+Better function / variables other (readable and view)
+
+Add better vizualization methods
+Add more weapon and armor (future)
+Add more events
+Check Invenctory.cpp
+
+Checker + tests

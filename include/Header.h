@@ -158,8 +158,8 @@ Character(int health_, std::string name_, int age_, std::string race_, std::stri
     void Fight(Enemy& enemy);
     int Trade(Enemy& enemy, MyInventory& inv1, GameHard& difficulty, Objects* object, Item* item);
     int Talk(Enemy& enemy, Quest& quest, GameHard& difficulty);
-    void Attack(Character& hero, Enemy& enemy);
-    void DamageSystem(Enemy& enemy);
+    void Attack(Enemy& enemy);
+    bool DamageSystem(Enemy& enemy);
 
     ~Character(){};
 };

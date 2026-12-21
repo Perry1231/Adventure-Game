@@ -645,19 +645,19 @@ int Character::GetTotalHealth() const
 
 //============================================================Actions_with_others================================================================================
 
-void Character::Attack(Character& hero, Enemy& enemy)
+void Character::Attack(Enemy& enemy)
 {
     using namespace UI;
     enemy.SetAttitude(-1);
 
     std::cout << UI::YELLOW << "⚔  You attack the " << enemy.GetName() << "!" << UI::RESET << "\n";
-    int damage = hero.GetTotalAttack() - enemy.GetTotalDefense();
+    int damage = GetTotalAttack() - enemy.GetTotalDefense();
     if (damage < 0) damage = 0;
     enemy.ApplyPotionEffect(0, -damage);
     std::cout << UI::RED << "💥 " << enemy.GetName() << " takes " << damage << " damage! (HP: " << enemy.GetHealth() << ")" << UI::RESET << "\n";
 }
 
-void Character::DamageSystem(Enemy& enemy)
+bool Character::DamageSystem(Enemy& enemy)
 {
     using namespace UI;
     const int colW = 26;
@@ -688,21 +688,18 @@ void Character::DamageSystem(Enemy& enemy)
     switch (choice)
     {
         case 1:
-            Attack(*this, enemy);
-            break;
+            Attack(enemy);
+            return true;
         case 2:
-            if (inventory) {
-                inventory->DisplayInventory();
-            } else {
-                std::cout << DIM << "[!] Inventory is empty or not linked." << RESET << "\n";
-            }
-            break;
+            if (inventory) inventory->DisplayInventory();
+            else std::cout << DIM << "[!] Inventory is empty or not linked." << RESET << "\n";
+            return true; 
         case 3:
             std::cout << CYAN << "🏃 You left the battle!" << RESET << "\n";
-            break;
+            return false; 
         default:
             std::cout << RED << "[!] Invalid choice." << RESET << "\n";
-            break;
+            return true;
     }
 }
 
