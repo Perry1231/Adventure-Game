@@ -336,6 +336,19 @@ void Character::RandomizeStats()
     }
 }
 
+
+std::string MakeHPBar(int hp, int maxHp = 100, int width = 12)
+{
+    if (hp < 0) hp = 0;
+    if (maxHp <= 0) maxHp = 1;
+    int filled = (hp * width) / maxHp;
+    if (filled > width) filled = width;
+
+    std::string bar;
+    for (int i = 0; i < width; ++i)
+        bar += (i < filled ? "█" : "░");
+    return bar;
+}
 std::string GetEffectName(int type) {
     switch (type) {
         case 0: return "Health";
@@ -650,39 +663,50 @@ void Character::Attack(Enemy& enemy)
     using namespace UI;
     enemy.SetAttitude(-1);
 
-    std::cout << UI::YELLOW << "⚔  You attack the " << enemy.GetName() << "!" << UI::RESET << "\n";
     int damage = GetTotalAttack() - enemy.GetTotalDefense();
     if (damage < 0) damage = 0;
     enemy.ApplyPotionEffect(0, -damage);
-    std::cout << UI::RED << "💥 " << enemy.GetName() << " takes " << damage << " damage! (HP: " << enemy.GetHealth() << ")" << UI::RESET << "\n";
+
+    std::cout << "\n" << YELLOW << "  ⚔  You strike " << BOLD << enemy.GetName() << RESET << YELLOW << "!" << RESET << "\n";
+    if (damage > 0) {
+        std::cout << RED << "  💥 Dealt " << BOLD << damage << RESET << RED << " damage! "
+                  << DIM << "(Enemy HP: " << enemy.GetHealth() << ")" << RESET << "\n";
+    } else {
+        std::cout << DIM << "  🛡  Blocked! " << enemy.GetName() << " took 0 damage." << RESET << "\n";
+    }
 }
 
 bool Character::DamageSystem(Enemy& enemy)
 {
     using namespace UI;
-    const int colW = 26;
+    const int colW = 28;
+    const int totalW = colW * 2 + 3; // 28 + 28 + рамки
 
-    std::cout << "\n" << UI::RED << "╔" << UI::Repeat("═", colW) << "╦" << UI::Repeat("═", colW) << "╗\n";
-    std::cout << "║ " << UI::BOLD << UI::GREEN << std::left << std::setw(colW - 1) << name << UI::RESET
-              << UI::RED << "║ " << UI::BOLD << UI::RED << std::left << std::setw(colW - 1) << enemy.GetName() << UI::RESET << UI::RED << "║\n";
-    std::cout << "╠" << UI::Repeat("═", colW) << "╬" << UI::Repeat("═", colW) << "╣\n";
+    std::cout << "\n" << RED << "╔" << Repeat("═", colW) << "╦" << Repeat("═", colW) << "╗\n";
+    std::cout << "║ " << BOLD << GREEN << std::left << std::setw(colW - 1) << name << RESET
+              << RED << "║ " << BOLD << RED << std::left << std::setw(colW - 1) << enemy.GetName() << RESET << RED << "║\n";
+    std::cout << "╠" << Repeat("═", colW) << "╬" << Repeat("═", colW) << "╣\n";
 
-    std::string pHP  = "HP:      " + std::to_string(health);
-    std::string eHP  = "HP:      " + std::to_string(enemy.GetHealth());
-    std::string pAtk = "Attack:  " + std::to_string(GetTotalAttack());
-    std::string eAtk = "Attack:  " + std::to_string(enemy.GetTotalAttack());
-    std::string pDef = "Defense: " + std::to_string(GetTotalDefense());
-    std::string eDef = "Defense: " + std::to_string(enemy.GetTotalDefense());
+    std::string pHP  = "HP: " + std::to_string(health) + " " + MakeHPBar(health);
+    std::string eHP  = "HP: " + std::to_string(enemy.GetHealth()) + " " + MakeHPBar(enemy.GetHealth());
+    std::string pAtk = "ATK: " + std::to_string(GetTotalAttack());
+    std::string eAtk = "ATK: " + std::to_string(enemy.GetTotalAttack());
+    std::string pDef = "DEF: " + std::to_string(GetTotalDefense());
+    std::string eDef = "DEF: " + std::to_string(enemy.GetTotalDefense());
 
-    std::cout << "║ " << GREEN  << std::left << std::setw(colW - 1) << pHP  << RED << "║ " << YELLOW << std::left << std::setw(colW - 1) << eHP  << RED << "║\n";
-    std::cout << "║ " << YELLOW << std::left << std::setw(colW - 1) << pAtk << RED << "║ " << YELLOW << std::left << std::setw(colW - 1) << eAtk << RED << "║\n";
-    std::cout << "║ " << CYAN   << std::left << std::setw(colW - 1) << pDef << RED << "║ " << CYAN   << std::left << std::setw(colW - 1) << eDef << RED << "║\n";
+    std::cout << "║ " << GREEN  << std::left << std::setw(colW - 1) << pHP  << RED << "║ "
+              << YELLOW << std::left << std::setw(colW - 1) << eHP  << RED << "║\n";
+    std::cout << "║ " << YELLOW << std::left << std::setw(colW - 1) << pAtk << RED << "║ "
+              << YELLOW << std::left << std::setw(colW - 1) << eAtk << RED << "║\n";
+    std::cout << "║ " << CYAN   << std::left << std::setw(colW - 1) << pDef << RED << "║ "
+              << CYAN   << std::left << std::setw(colW - 1) << eDef << RED << "║\n";
 
     std::cout << "╠" << Repeat("═", colW) << "╩" << Repeat("═", colW) << "╣\n";
-    std::cout << "║ " << BOLD << WHITE << "[1]" << RESET << " Attack enemy"   << std::string(colW * 2 - 17, ' ') << RED << "║\n";
-    std::cout << "║ " << BOLD << WHITE << "[2]" << RESET << " Open inventory" << std::string(colW * 2 - 19, ' ') << RED << "║\n";
-    std::cout << "║ " << BOLD << WHITE << "[3]" << RESET << " Leave battle"   << std::string(colW * 2 - 17, ' ') << RED << "║\n";
-    std::cout << "╚" << Repeat("═", colW * 2 + 1) << "╝" << RESET << "\n";
+    PrintBoxLine(BOLD + WHITE + "[1]" + RESET + " Attack enemy",   16, totalW, RED);
+    PrintBoxLine(BOLD + WHITE + "[2]" + RESET + " Open inventory", 18, totalW, RED);
+    PrintBoxLine(BOLD + WHITE + "[3]" + RESET + " Leave battle",   16, totalW, RED);
+    std::cout << RED << "╚" << Repeat("═", colW * 2 + 1) << "╝" << RESET << "\n";
+    std::cout << DIM << "Your choice > " << RESET;
 
     int choice = ChoiceFunction();
     switch (choice)
@@ -691,66 +715,59 @@ bool Character::DamageSystem(Enemy& enemy)
             Attack(enemy);
             return true;
         case 2:
-            if (inventory) inventory->DisplayInventory();
-            else std::cout << DIM << "[!] Inventory is empty or not linked." << RESET << "\n";
-            return true; 
+            if (inventory) {
+                inventory->DisplayInventory();
+            } else {
+                std::cout << DIM << "  [!] Inventory is empty or not linked." << RESET << "\n";
+            }
+            return true;
         case 3:
-            std::cout << CYAN << "🏃 You left the battle!" << RESET << "\n";
+            std::cout << CYAN << "\n  🏃 You retreated from the battle!\n" << RESET;
             return false; 
         default:
-            std::cout << RED << "[!] Invalid choice." << RESET << "\n";
+            std::cout << RED << "  [!] Invalid choice.\n" << RESET;
             return true;
     }
 }
 
-void Menu(Enemy& enemy, Character& hero, MyInventory& inv1, GameHard& difficulty, Quest& quest, Objects* object, Item* item, Object* object_enemy)
+void Character::Fight(Enemy& enemy)
 {
     using namespace UI;
-    const int width = 42;
+    std::cout << "\n" << RED << "  ⚔  COMBAT STARTED: " << BOLD << name
+              << RESET << RED << " vs " << BOLD << enemy.GetName() << RESET << "\n";
 
-    std::cout << "\n" << YELLOW << "┌" << Repeat("─", width - 2) << "┐\n";
-    PrintBoxLine(BOLD + WHITE + "INTERACTION: " + YELLOW + enemy.GetName() + RESET, 13 + static_cast<int>(enemy.GetName().length()), width, YELLOW);
-    std::cout << YELLOW << "├" << Repeat("─", width - 2) << "┤" << RESET << "\n";
-    PrintBoxLine(CYAN  + "[1]" + RESET + " Talk",   8, width, YELLOW);
-    PrintBoxLine(RED   + "[2]" + RESET + " Attack", 10, width, YELLOW);
-    PrintBoxLine(GREEN + "[3]" + RESET + " Trade",  9, width, YELLOW);
-    PrintBoxLine(DIM   + "[4]" + RESET + " Leave",  9, width, YELLOW);
-    std::cout << YELLOW << "└" << Repeat("─", width - 2) << "┘" << RESET << "\n";
+    while (health > 0 && enemy.GetHealth() > 0) {
+        if (!DamageSystem(enemy)) {
+            break; 
+        }
 
-    int choice = ChoiceFunction();
-    std::cout << "\n";
+        if (enemy.GetHealth() <= 0) {
+            std::cout << "\n" << GREEN << "  🏆 VICTORY! You defeated " << BOLD << enemy.GetName() << RESET << GREEN << "!\n" << RESET;
+            break;
+        }
 
-    switch (choice)
-    {
-        case 1:
-            std::cout << CYAN << "💬 You talk to the " << enemy.GetName() << "." << RESET << "\n";
-            hero.Talk(enemy, quest, difficulty);
-            break;
-        case 2:
-            std::cout << RED << "⚔  You attack the " << enemy.GetName() << "!" << RESET << "\n";
-            hero.DamageSystem(enemy);
-            break;
-        case 3:
-            std::cout << GREEN << "🪙 You start trading with the " << enemy.GetName() << "." << RESET << "\n";
-            hero.Trade(enemy, inv1, difficulty, object, item);
-            break;
-        case 4:
-            std::cout << DIM << "🚪 You leave the area." << RESET << "\n";
-            break;
-        default:
-            std::cout << RED << "[!] Invalid choice. Please select an option between 1 and 4." << RESET << "\n";
-            break;
+        int damage = enemy.GetTotalAttack() - GetTotalDefense();
+        if (damage < 0) damage = 0;
+        health -= damage;
+
+        std::cout << RED << "  🩸 " << enemy.GetName() << " strikes back for " << BOLD << damage
+                  << RESET << RED << " damage! " << DIM << "(Your HP: " << health << ")" << RESET << "\n";
+
+        if (health <= 0) {
+            std::cout << "\n" << RED << "  💀 DEFEAT! You were slain by " << enemy.GetName() << ".\n" << RESET;
+            std::exit(0);
+        }
     }
 }
-
 int Character::Trade(Enemy& enemy, MyInventory& inv1, GameHard& difficulty, Objects* object, Item* item)
 {
     using namespace UI;
     if (enemy.GetAttitude() < 1)
     {
-        std::cout << RED << "┌──────────────────────────────────────────────────┐\n"
-                  << "│ [!] Hostile attitude! You can't talk or trade.   │\n"
-                  << "└──────────────────────────────────────────────────┘" << RESET << "\n";
+        const int w = 52;
+        std::cout << "\n" << RED << "┌" << Repeat("─", w - 2) << "┐\n";
+        PrintBoxLine(BOLD + RED + "[!] Hostile attitude! Trading unavailable." + RESET, 42, w, RED);
+        std::cout << RED << "└" << Repeat("─", w - 2) << "┘" << RESET << "\n";
         return 0;
     }
 
@@ -758,113 +775,71 @@ int Character::Trade(Enemy& enemy, MyInventory& inv1, GameHard& difficulty, Obje
     inv2.SetOwner(&enemy);
     enemy.SetInventory(&inv2);
 
+    // Зберігаємо всі створені предмети, щоб гарантовано очистити некуплені
+    std::vector<Object*> spawnedItems;
     int randomNumber = rand() % 11 + 1;
+    spawnedItems.reserve(randomNumber);
+
     for (int i = 0; i < randomNumber; ++i) {
         Object* object_enemy = new Object();
         object_enemy->CreateObjectConstructor();
         inv2.AddItem(object_enemy);
+        spawnedItems.push_back(object_enemy);
     }
 
-    const int width = 48;
+    auto cleanup = [&](Item* keptItem) {
+        enemy.SetInventory(nullptr); 
+        for (Object* obj : spawnedItems) {
+            if (obj != keptItem) {
+                delete obj;
+            }
+        }
+    };
+
+    const int width = 50;
     std::cout << "\n" << GREEN << "╔" << Repeat("═", width - 2) << "╗\n";
-    PrintBoxLine(BOLD + GREEN + enemy.GetName() + "'s MERCHANDISE" + RESET, static_cast<int>(enemy.GetName().length()) + 14, width, GREEN);
+    PrintBoxLine(BOLD + GREEN + enemy.GetName() + "'S SHOP" + RESET,
+                 static_cast<int>(enemy.GetName().length()) + 7, width, GREEN);
     std::cout << GREEN << "╠" << Repeat("═", width - 2) << "╣" << RESET << "\n";
 
     for (int i = 0; i < inv2.GetCount(); ++i) {
-        std::cout << GREEN << "  [" << (i + 1) << "] " << RESET;
+        std::cout << GREEN << "  [" << std::setw(2) << (i + 1) << "] " << RESET;
         inv2.GetItem(i)->ShowInfo();
     }
-    std::cout << DIM << "  [0] Cancel trade" << RESET << "\n";
+    std::cout << GREEN << "├" << Repeat("─", width - 2) << "┤" << RESET << "\n";
+    PrintBoxLine(DIM + "[0] Cancel trade" + RESET, 16, width, GREEN);
     std::cout << GREEN << "╚" << Repeat("═", width - 2) << "╝" << RESET << "\n";
+    std::cout << DIM << "Select item > " << RESET;
 
     int choice = ChoiceFunction();
     if (choice == 0) {
-        std::cout << DIM << "[*] Trade canceled." << RESET << "\n";
+        std::cout << DIM << "  [*] Trade canceled.\n" << RESET;
+        cleanup(nullptr);
         return 0;
     }
-    else if (choice < 1 || choice > inv2.GetCount()) {
-        std::cout << RED << "[!] Invalid choice." << RESET << "\n";
+    if (choice < 1 || choice > inv2.GetCount()) {
+        std::cout << RED << "  [!] Invalid choice.\n" << RESET;
+        cleanup(nullptr);
         return 0;
     }
-    else {
-        Item* selectedItem = inv2.GetItem(choice - 1);
-        std::cout << YELLOW << "\nSelected item: " << RESET;
-        selectedItem->ShowInfo();
-        std::cout << CYAN << "Do you want to trade this item? ([1] Yes, [2] No)" << RESET << "\n";
-        int tradeChoice = ChoiceFunction();
-        if (tradeChoice == 1) {
-            inv1.AddItem(selectedItem);
-            inv2.DelItem(choice - 1); 
-            std::cout << GREEN << "[✓] Trade successful!" << RESET << "\n";
-        } else {
-            std::cout << DIM << "[*] Trade canceled." << RESET << "\n";
-        }
+
+    Item* selectedItem = inv2.GetItem(choice - 1);
+    std::cout << "\n" << YELLOW << "  Selected: " << RESET;
+    selectedItem->ShowInfo();
+    std::cout << CYAN << "  Confirm trade? " << WHITE << "[1] Yes  [2] No > " << RESET;
+
+    int tradeChoice = ChoiceFunction();
+    if (tradeChoice == 1) {
+        inv1.AddItem(selectedItem);
+
+        std::cout << GREEN << "  [✓] Trade successful! Item added to your inventory.\n" << RESET;
+        cleanup(selectedItem);
+    } else {
+        std::cout << DIM << "  [*] Trade canceled.\n" << RESET;
+        cleanup(nullptr);
     }
+
     return 0;
-}
-
-int Character::Talk(Enemy& enemy, Quest& quest, GameHard& difficulty)
-{
-    using namespace UI;
-    if (enemy.GetAttitude() < 1)
-    {
-        std::cout << RED << "┌──────────────────────────────────────────────────┐\n"
-                  << "│ [!] Hostile attitude! You can't talk or trade.   │\n"
-                  << "└──────────────────────────────────────────────────┘" << RESET << "\n";
-        return 0;
-    }
-
-    const int width = 40;
-    std::cout << "\n" << CYAN << "┌" << Repeat("─", width - 2) << "┐\n";
-    PrintBoxLine(BOLD + WHITE + "DIALOGUE OPTIONS" + RESET, 16, width, CYAN);
-    std::cout << CYAN << "├" << Repeat("─", width - 2) << "┤" << RESET << "\n";
-    PrintBoxLine(YELLOW + "[1]" + RESET + " Take a task",     15, width, CYAN);
-    PrintBoxLine(GREEN  + "[2]" + RESET + " Talk about life", 19, width, CYAN);
-    PrintBoxLine(DIM    + "[3]" + RESET + " Leave",           9, width, CYAN);
-    std::cout << CYAN << "└" << Repeat("─", width - 2) << "┘" << RESET << "\n";
-
-    int choice = ChoiceFunction();
-    switch (choice)
-    {
-        case 1:
-            for (int i = 0; i < 3; ++i) {
-                std::cout << YELLOW << "\n--- Task #" << (i + 1) << " ---" << RESET << "\n";
-                quest.RandomizeQuest(difficulty);
-                quest.DisplayQuestInfo();
-            }
-            break;
-        case 2:
-            Character::Talk_About_Life(quest, difficulty);
-            break;
-        case 3:
-            std::cout << DIM << "You ended the conversation." << RESET << "\n";
-            break;
-        default:
-            std::cout << RED << "[!] Wrong choice!" << RESET << "\n";
-            break;
-    }
-    return 0;
-}
-
-void Character::Fight(Enemy& enemy)
-{
-    using namespace UI;
-    std::cout << "\n" << RED << "⚔  You engage in combat with " << BOLD << enemy.GetName() << RESET << RED << "!" << RESET << "\n";
-    while (health > 0 && enemy.GetHealth() > 0) {
-        DamageSystem(enemy);
-        if (enemy.GetHealth() <= 0) {
-            std::cout << "\n" << GREEN << "🏆 You have defeated " << enemy.GetName() << "!" << RESET << "\n";
-            break;
-        }
-        int damage = enemy.GetTotalAttack() - GetTotalDefense();
-        if (damage < 0) damage = 0;
-        health -= damage;
-        std::cout << RED << "💥 " << enemy.GetName() << " attacks you for " << damage << " damage! (HP: " << health << ")" << RESET << "\n";
-        if (health <= 0) {
-            std::cout << RED << "\n💀 You have been defeated by " << enemy.GetName() << "! Game over!" << RESET << "\n";
-            std::exit(0);
-        }
-    }
 }
 
 void Character::Talk_About_Life(Quest& quest, GameHard& difficulty)
@@ -939,4 +914,90 @@ void Character::Talk_About_Life(Quest& quest, GameHard& difficulty)
     else {
         std::cout << RED << "[!] Invalid choice." << RESET << "\n";
     }
+}
+
+
+void Menu(Enemy& enemy, Character& hero, MyInventory& inv1, GameHard& difficulty, Quest& quest, Objects* object, Item* item, Object* object_enemy)
+{
+    using namespace UI;
+    const int width = 44;
+
+    std::cout << "\n" << YELLOW << "┌" << Repeat("─", width - 2) << "┐\n";
+    PrintBoxLine(BOLD + WHITE + "INTERACTION: " + YELLOW + enemy.GetName() + RESET,
+                 13 + static_cast<int>(enemy.GetName().length()), width, YELLOW);
+    std::cout << YELLOW << "├" << Repeat("─", width - 2) << "┤" << RESET << "\n";
+    PrintBoxLine(CYAN  + "[1]" + RESET + " Talk",   8, width, YELLOW);
+    PrintBoxLine(RED   + "[2]" + RESET + " Attack", 10, width, YELLOW);
+    PrintBoxLine(GREEN + "[3]" + RESET + " Trade",  9, width, YELLOW);
+    PrintBoxLine(DIM   + "[4]" + RESET + " Leave",  9, width, YELLOW);
+    std::cout << YELLOW << "└" << Repeat("─", width - 2) << "┘" << RESET << "\n";
+    std::cout << DIM << "Action > " << RESET;
+
+    int choice = ChoiceFunction();
+    std::cout << "\n";
+
+    switch (choice)
+    {
+        case 1:
+            hero.Talk(enemy, quest, difficulty);
+            break;
+        case 2:
+            hero.Fight(enemy); // або DamageSystem(enemy), якщо треба лише 1 хід
+            break;
+        case 3:
+            hero.Trade(enemy, inv1, difficulty, object, item);
+            break;
+        case 4:
+            std::cout << DIM << "  🚪 You leave the area.\n" << RESET;
+            break;
+        default:
+            std::cout << RED << "  [!] Invalid choice (1-4).\n" << RESET;
+            break;
+    }
+}
+
+int Character::Talk(Enemy& enemy, Quest& quest, GameHard& difficulty)
+{
+    using namespace UI;
+    if (enemy.GetAttitude() < 1)
+    {
+        const int w = 52;
+        std::cout << "\n" << RED << "┌" << Repeat("─", w - 2) << "┐\n";
+        PrintBoxLine(BOLD + RED + "[!] Hostile attitude! You can't talk right now." + RESET, 46, w, RED);
+        std::cout << RED << "└" << Repeat("─", w - 2) << "┘" << RESET << "\n";
+        return 0;
+    }
+
+    const int width = 42;
+    std::cout << "\n" << CYAN << "┌" << Repeat("─", width - 2) << "┐\n";
+    PrintBoxLine(BOLD + WHITE + "DIALOGUE: " + CYAN + enemy.GetName() + RESET,
+                 10 + static_cast<int>(enemy.GetName().length()), width, CYAN);
+    std::cout << CYAN << "├" << Repeat("─", width - 2) << "┤" << RESET << "\n";
+    PrintBoxLine(YELLOW + "[1]" + RESET + " Take a task",     15, width, CYAN);
+    PrintBoxLine(GREEN  + "[2]" + RESET + " Talk about life", 19, width, CYAN);
+    PrintBoxLine(DIM    + "[3]" + RESET + " Leave",           9, width, CYAN);
+    std::cout << CYAN << "└" << Repeat("─", width - 2) << "┘" << RESET << "\n";
+    std::cout << DIM << "Reply > " << RESET;
+
+    int choice = ChoiceFunction();
+    switch (choice)
+    {
+        case 1:
+            for (int i = 0; i < 3; ++i) {
+                std::cout << YELLOW << "\n  ─── Task #" << (i + 1) << " ───" << RESET << "\n";
+                quest.RandomizeQuest(difficulty);
+                quest.DisplayQuestInfo();
+            }
+            break;
+        case 2:
+            Character::Talk_About_Life(quest, difficulty);
+            break;
+        case 3:
+            std::cout << DIM << "  You ended the conversation.\n" << RESET;
+            break;
+        default:
+            std::cout << RED << "  [!] Wrong choice!\n" << RESET;
+            break;
+    }
+    return 0;
 }
