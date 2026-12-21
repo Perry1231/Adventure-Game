@@ -1,112 +1,102 @@
-Charcter.cpp=========================================
-Implement Character::Trade(Enemy& enemy)
-Implement Character::Attack(Enemy& enemy)    +-
-Implement Character::Menu(function)
-Perfect Character::DmageSystem(function)     +-
-Escape battle
+# Project TODO & Roadmap
 
+**Legend:**
+- `[ ]` — Not started
+- `[~]` — In progress / partially done
+- `[x]` — Done
 
+---
 
-Chest.cpp==============================================
-Add end functional for Chest
-Ceck properly all functions
+## Core Gameplay & Characters
 
+### `Character.cpp`
+- [ ] Implement `Character::Trade(Enemy& enemy)`
+- [~] Implement `Character::Attack(Enemy& enemy)`
+- [ ] Implement `Character::Menu()`
+- [~] Polish `Character::DamageSystem()`
+- [ ] Implement escape battle mechanic
 
+### `OtherCharacter.cpp`
+- [ ] Implement `OtherCharacter` functions
 
-Things_Appereance_Random===============================
-Finish it
+### `Events.cpp`
+- [~] Implement core `Events.cpp` logic
+- [~] Implement Tavern event
+- [ ] Add events related to quests/tasks
+- [ ] Finish started events structure
+- [ ] Add final event to end the game
 
+### `AdditionalGames.cpp`
+- [ ] Add mini-games
+- [ ] Add randomizer for game placement (randomize games in taverns)
+- [ ] Expand `HowToPlay()` for multiple games
 
+---
 
+## Items, Loot & Quests
 
-Header.h==================(Task.class)=================
-Fix creator for Task_Generator_For_Character
+### `Chest.cpp`
+- [ ] Finish end-to-end functionality for chests
+- [ ] Thoroughly review and verify all chest functions
 
+### `Objects.cpp`
+- [ ] Add collectible items (e.g., magic grass, herbs, etc.)
+- [ ] Implement object usage logic
+- [ ] Add functions to create objects as items (`Object` -> `Item`)
+- [ ] Add object rarity system
+- [ ] Finish and polish main functions
+- [ ] Fix database (duplicate keys bug)
 
+### `Armory.cpp`
+- [ ] Finish `RandomizeArmorSpecial()`
 
+### `Artifacts.cpp`
+- [ ] Add artifact rarity system
 
-//Plot===============================================
-Add  appearance for other things (objects , artifacts...)
+### `Things_Appearance_Random`
+- [ ] Finish random appearance generation
 
+### `Header.h` (`Task` class)
+- [ ] Fix constructor for `Task_Generator_For_Character`
 
+### `Task_Generator_For_Character`
+- [ ] Implement all remaining functions
+- [ ] Integrate main `Quest` class functions with `Inventory`
 
+### `Plot`
+- [ ] Add appearance/discovery logic for other entities (objects, artifacts, etc.)
 
-Task_Generator_For_Character========================
-Implement all functions
-Add main functions for Quest class from Invenctory
+---
 
+## Persistence & Utilities
 
+### `Saver.cpp`
+- [ ] Add quest saving functionality
 
-Objects======================
-Add magic grass or else to collect
-Add usage of objects
-Add functions to create them as object = items
-add object rarity
-Add main function and end them
-Edit database (with repetition bg of keys)
+### `Loader.cpp`
+- [ ] Add game difficulty loading (also update `Header.h`)
+- [~] Implement `Loader.cpp` to read files created by `Saver` *(remaining: exact weapon and armor stats)*
 
-//Additional_Functions=============================
-Add more functions except these in code       Example : char Choice()   ->>><<<- int choice ...
+### `Additional_Functions`
+- [ ] Add more helper functions (e.g., `char Choice()` -> `int Choice()` overloads/alternatives)
 
+---
 
+## Bugs & Stat Progression
 
-//Buggs=============================================
-//check all functions (actions)
-Add level uprade to all functions
-Add strenght uprade to all functions
-Add inteligence uprade to all functions
+- [ ] Review and test all actions/functions
+- [ ] Apply **level** upgrades across all relevant functions
+- [ ] Apply **strength** upgrades across all relevant functions
+- [ ] Apply **intelligence** upgrades across all relevant functions
 
+---
 
+## Future / Backlog
 
-Events.cpp============================================
-Implement Events.cpp +-
-Tavern in Events.cpp +-
-Events.cpp and functions
-Add events related to tasks 
-End started evnts structure
-Add last evemt to finalize game
-
-
-Saver.cpp============================================
-Add quests saver 
-
-
-
-
-Loader.cpp===========================================
-Add game dificult load + in Header
-Implement Loader.cpp (read from files that had been created from saver) +- Only wothout accurate weapon , armor stats
-
-
-
-OtherCharacter.cpp=======================================
-Implement othar character function
-
-
-
-AdditionalGames.cpp===================================
-Add games + add randomizer for places games (it randomize games in tavers)
-Multiply for HowToPlayFunction()
-
-
-
-Armory.cpp============================================
-RandomizeArmorSpecial() not ended
-
-
-
-Artifacts.cpp========================================
-Add artifact rarity
-
-
-
-Future==================================================
-Optimize process
-Better function / variables other (readable and view)
-
-Add better vizualization methods
-Add more weapon and armor (future)
-Add more events
-Check Invenctory.cpp
-
-Checker + tests
+- [ ] Optimize overall code and execution flow
+- [ ] Refactor function and variable names for better readability
+- [ ] Improve console visualization and UI methods
+- [ ] Add more weapons and armor
+- [ ] Add more events
+- [ ] Review and audit `Inventory.cpp`
+- [ ] Add checker/validation utilities and tests
