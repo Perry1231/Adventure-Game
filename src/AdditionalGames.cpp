@@ -13,15 +13,36 @@
 
 void HowToPlayRollDiceFunction()
 {
-    std::cout << CYAN << "\n========================================\n" << RESET;
-    std::cout << BOLD << "         HOW TO PLAY: DICE ROLL         \n" << RESET;
-    std::cout << CYAN << "========================================\n" << RESET;
-    std::cout << "1. You roll a 10-sided die twice.\n";
-    std::cout << "2. If your second roll is " << GREEN << "higher or equal" << RESET << "\n";
-    std::cout << "   to the first roll, you win " << YELLOW << "10 Gold" << RESET << "!\n";
-    std::cout << CYAN << "========================================\n\n" << RESET;
-}
+    std::cout << CYAN << "\n==============================================\n" << RESET;
+    std::cout << BOLD << "          HOW TO PLAY: DICE ROLL              \n" << RESET;
+    std::cout << CYAN << "==============================================\n" << RESET;
 
+    std::cout << BOLD << "\n[ OBJECTIVE ]\n" << RESET;
+    std::cout << "Roll a 10-sided die (d10) twice and beat—or match—\n";
+    std::cout << "your opening roll to earn Gold.\n\n";
+
+    std::cout << BOLD << "[ STEP-BY-STEP ]\n" << RESET;
+    std::cout << "  1. " << CYAN << "First Roll:" << RESET << "  This sets the target number to beat (1-10).\n";
+    std::cout << "  2. " << CYAN << "Second Roll:" << RESET << " Your attempt to match or surpass the target.\n\n";
+
+    std::cout << BOLD << "[ OUTCOMES ]\n" << RESET;
+    std::cout << "  * " << GREEN << "WIN:" << RESET << "  Second roll is " << GREEN << "HIGHER or EQUAL" << RESET << " to the first.\n";
+    std::cout << "          Reward: " << YELLOW << "+10 Gold\n" << RESET;
+    std::cout << "  * " << RED << "LOSE:" << RESET << " Second roll is " << RED << "LOWER" << RESET << " than the first.\n";
+    std::cout << "          Reward: 0 Gold\n\n";
+
+    std::cout << BOLD << "[ EXAMPLE ]\n" << RESET;
+    std::cout << "  Roll 1: " << YELLOW << "[ 6 ]" << RESET << "  |  Roll 2: " << YELLOW << "[ 8 ]" << RESET << "  -> " << GREEN << "WIN (+10 Gold!)\n" << RESET;
+    std::cout << "  Roll 1: " << YELLOW << "[ 5 ]" << RESET << "  |  Roll 2: " << YELLOW << "[ 5 ]" << RESET << "  -> " << GREEN << "WIN (+10 Gold!)\n" << RESET;
+    std::cout << "  Roll 1: " << YELLOW << "[ 9 ]" << RESET << "  |  Roll 2: " << YELLOW << "[ 4 ]" << RESET << "  -> " << RED << "LOSE (No Gold)\n" << RESET;
+
+    std::cout << CYAN << "\n==============================================\n" << RESET;
+    std::cout << "Press " << BOLD << "[Enter]" << RESET << " to return to the menu...";
+    
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cin.get(); 
+    std::cout << "\n";
+}
 void DiceRoll(Character& hero)
 {
     int choice;
