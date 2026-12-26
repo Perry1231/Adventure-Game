@@ -128,8 +128,9 @@ std::string Quest::RandomizeQuest(GameHard& difficulty) {                       
     auto& yar = GetQuestTaskDB(difficulty);
 
     std::string task_ar[] = {   //List of tasks
-       "Collect Magic Sticks" , "Collect Magic Stones", "ColLect Magic Items", "ColLect Magic Grass", "Collect Magic Flowers",
-        "Collect Rare Ores", "Collect Broken Portal Fragments", "Collect Festival Ingredients", "Collect Magic White moss", "Collect Mandragora", "Collect Magic Mirror", "Collect Magic Pages from Book",
+        "Collect Magic Sticks" , "Collect Magic Stones", "Collect Magic Items", "Collect Magic Grass", "Collect Magic Flowers",
+        "Collect Rare Ores", "Collect Broken Portal Fragments", "Collect Festival Ingredients", "Collect Magic White moss", "Collect Mandragora", 
+        "Collect Magic Mirror", "Collect Magic Pages from Book",
         "Collect Magic Pages from Evil Book", "Collect Magical Herb for village", "Collect pinocones for magic squirrel", "Collect leaves for small dwarf's house",
         "Rescue girl form goblin", "Rescue village form orks", "Rescue boy form orks camp", "Rescue dog form misfortune", "Rescue a herd pf pigs for farmer",
         "Explore new lands for farmers", "Explore new lands for king", "Explore new lands for farmers", "Explore new lands for farmers",

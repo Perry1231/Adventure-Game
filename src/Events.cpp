@@ -1092,3 +1092,41 @@ void LostCity(GameContext& ctx) {
     ctx.chest.AppereanceForEvents(ChestType::COMMON, ctx.hero, nullptr);
     std::cout << "You decide to explore the ruins further, hoping to uncover more secrets and treasures." << std::endl;
 }
+
+
+void Forest_Apperence(GameContext& ctx)
+{
+    std::cout << "You can collect here magic sticks and stones" << std::endl;
+    std::cout << "white moss, mandragora, ";
+    if(0);
+}
+
+void Glade_Appereance(GameContext& ctx)
+{
+    std::cout << "You can collect here magic grass and flowers" << std::endl;
+    if(0);
+}
+
+void OldMine_Appereance(GameContext& ctx)
+{
+    std::cout << "You can collect here magic orres" << std::endl;
+    if(0);
+}
+
+void BrokenPortal_Appereance(GameContext& ctx)
+{
+    std::cout << "You can collect here mbroken portal fragments" << std::endl;
+    if(0);
+}
+
+void Festival_Appereance(GameContext& ctx)
+{
+    std::cout << "You can collect here festival ingredients" << std::endl;
+    if(0);
+}
+
+void Library_Appereance(GameContext& ctx)
+{
+    std::cout << "You can collect here magic pages for book and mirror and magic pages for evil book" << std::endl;
+    if(0);
+}
