@@ -10,11 +10,11 @@
 ## Core Gameplay & Characters
 
 ### `Character.cpp`
-- [ ] Implement `Character::Trade(Enemy& enemy)`
+- [~] Implement `Character::Trade(Enemy& enemy)`
 - [~] Implement `Character::Attack(Enemy& enemy)`
-- [ ] Implement `Character::Menu()`
+- [~] Implement `Character::Menu()`
 - [~] Polish `Character::DamageSystem()`
-- [ ] Implement escape battle mechanic
+
 
 ### `OtherCharacter.cpp`
 - [ ] Implement `OtherCharacter` functions
@@ -49,9 +49,6 @@
 
 ### `Armory.cpp`
 - [ ] Finish `RandomizeArmorSpecial()`
-
-### `Artifacts.cpp`
-- [ ] Add artifact rarity system
 
 ### `Things_Appearance_Random`
 - [ ] Finish random appearance generation
