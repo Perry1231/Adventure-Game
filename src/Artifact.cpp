@@ -67,6 +67,8 @@ static int GetArtifactEffectType(const std::string& name) {
     return (it != effects.end()) ? it->second : HEALTH;
 }
 
+
+
 std::string Artifact::RandomizeArtifact() {
     auto& ar = GetWeaponArtifactDB();
 

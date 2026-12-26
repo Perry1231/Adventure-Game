@@ -4,7 +4,7 @@ OtherCharacter OtherCharacter::CreateQuestGiver()
 {
     OtherCharacter oc;
     oc.ctype = QUESTGIVERS;
-    return oc;
+    return oc;                    
 }
 
 OtherCharacter OtherCharacter::CreateMerchant()
